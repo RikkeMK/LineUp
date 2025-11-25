@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS Messages;
 DROP TABLE IF EXISTS Threads;
 DROP TABLE IF EXISTS Replies;
 DROP TABLE IF EXISTS Comments;
@@ -6,6 +7,8 @@ DROP TABLE IF EXISTS Notes;
 DROP TABLE IF EXISTS Musician;
 DROP TABLE IF EXISTS Not_A_Musician;
 DROP TABLE IF EXISTS Users;
+DROP TYPE IF EXISTS user_type;
+DROP TYPE IF EXISTS theme;
 
 CREATE TYPE user_type AS ENUM('musician','not_a_musician');
 
@@ -48,18 +51,18 @@ CREATE TABLE musician (
 
 CREATE TABLE notes (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id INT NOT NULL,
+    user_id uuid NOT NULL,
     people JSON,
     title TEXT NOT NULL,
     description TEXT,
     media TEXT,
     tags JSON,
-    FOREIGN KEY (id) REFERENCES Users(user_id)
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );
 
 CREATE TABLE requests (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    user_id INT NOT NULL,
+    user_id uuid NOT NULL,
     title TEXT,
     description TEXT,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
@@ -67,7 +70,7 @@ CREATE TABLE requests (
     location TEXT,
     media TEXT,
     genres JSON,
-    FOREIGN KEY (id) REFERENCES Users(user_id)
+    FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );
 
 CREATE TABLE comments (
