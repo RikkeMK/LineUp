@@ -13,3 +13,33 @@ body {
     color-scheme: dark;
   }
 }
+
+/* Globale variabler */
+
+:root {
+  --primary-color-crocus-yellow: #FFCF70;
+  --primary-color-blackberry-harvest: #4D3F54;
+
+  --secondary-header-bg-1: #575252;
+  --secondary-header-bg-2: #3F4D54;
+  --secondary-header-bg-3: #3F4254;
+  --secondary-header-bg-4: #543F40;
+  --secondary-header-bg-5: #5D4C43;
+
+  --neutral-black: #1E1E1E;
+  --neutral-white: #FFFFFF;
+  --neutral-light-grey: #F7F6F6;
+  --neutral-grey: #555555;
+  --neutral-melting-glacier: #EDEDED;
+
+  --accent-error: #800000;
+  --accent-success: #40826D; 
+
+  --font-family: Helvetica, Arial, sans-serif;
+
+  --h1: 24px; 
+  --h2: 20px; 
+  --h3: 18px;
+  --body-text: 16px; 
+  
+}
