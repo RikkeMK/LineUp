@@ -1,6 +1,7 @@
 // === Import dependencies ===
 import express from "express";
 import cors from "cors";
+import sql from "./db";
 
 // === Set up Express app ===
 const app = express();
