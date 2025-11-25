@@ -41,5 +41,14 @@ body {
   --h2: 20px; 
   --h3: 18px;
   --body-text: 16px; 
+
+  --spacing-xxxs-spacing: 2;
+  --spacing-xxs-spacing: 5;
+  --spacing-xs-spacing: 10;
+  --spacing-s-spacing: 15;
+  --spacing-m-spacing: 30;
+
+  --cornerradius-m-cornerradius: 25;
+  --cornerradius-l-cornerradius: 45;
   
 }
