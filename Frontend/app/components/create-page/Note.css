@@ -1,0 +1,56 @@
+.active {
+  background-color: var(--primary-color-crocus-yellow);
+  padding: 2px 14px;
+  border-radius: 31px;
+}
+
+.create-page-nav {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  padding: 0 82px;
+}
+
+.people {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.user {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: var(--neutral-grey);
+
+  img {
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+  }
+}
+
+input {
+  background-color: var(--neutral-light-grey);
+  color: var(--neutral-grey);
+  padding: 10px;
+  border-radius: 8px;
+  width: 100%;
+}
+input:focus {
+  outline: none;
+}
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.content {
+  padding: 10px 15px 150px 15px;
+}
