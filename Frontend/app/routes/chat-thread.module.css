@@ -1,13 +1,12 @@
 /* Chat Thread Container */
 .chatThreadContainer {
   width: 100%;
-  max-width: 600px;
-  margin: 0 auto;
   background-color: var(--neutral-white);
   height: 100vh;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  flex: 1;
 }
 
 /* Header */
@@ -254,4 +253,65 @@
 .messageInput::placeholder {
   color: var(--neutral-grey);
   opacity: 0.6;
+}
+
+/* Media Query for Laptop/Desktop */
+@media (min-width: 768px) {
+  .chatThreadContainer {
+    flex: 1;
+    width: auto;
+  }
+
+  .backButton {
+    display: none;
+  }
+
+  .chatThreadHeader {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--neutral-melting-glacier);
+  }
+
+  .messagesArea {
+    padding: 24px 32px;
+  }
+
+  .message.received,
+  .message.sent {
+    max-width: 55%;
+  }
+
+  .messageAvatar {
+    width: 28px;
+    height: 28px;
+  }
+
+  .messageAvatarPlaceholder {
+    font-size: 12px;
+  }
+
+  .messageBubble {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+
+  .messageInputArea {
+    padding: 16px 24px;
+  }
+
+  .attachButton,
+  .sendButton {
+    width: 36px;
+    height: 36px;
+  }
+
+  .attachButton svg,
+  .sendButton svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .messageInput {
+    padding: 10px 16px;
+    font-size: 15px;
+  }
 }
