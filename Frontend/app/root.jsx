@@ -8,7 +8,7 @@ import {
 } from "react-router";
 
 import "./app.css";
-import "./components/create-page/Note.css";
+import "./components/create-page/create-page.css";
 
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
