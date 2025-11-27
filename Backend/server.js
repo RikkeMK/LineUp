@@ -1,7 +1,7 @@
 // === Import dependencies ===
 import express from "express";
 import cors from "cors";
-import sql from "./db";
+import sql from "./db.js";
 
 // === Set up Express app ===
 const app = express();
@@ -16,7 +16,10 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
-// Get a user by ID
+// GET /api/users/:id
+// Retrieves a user by their UUID from the users table.
+// Validates the ID format before querying the database.
+// Returns the user if found, otherwise returns a 404 "User not found".
 app.get("/api/users/:id", async (req, res) => {
   try {
     const { id } = req.params;
@@ -75,7 +78,11 @@ app.get("/api/users/:id", async (req, res) => {
   }
 });
 
-// Create a new musician user
+// POST /api/users/musician
+// Creates a new musician user in the database.
+// Expects musician profile data in the request body.
+// Only takes first_name, last_name, phone_number, birth_date, location, and wants, rest are null.
+// Responds with the created musician's details or an error if creation fails.
 app.post("/api/users/musician", async (req, res) => {
   try {
     const {
@@ -131,12 +138,7 @@ app.post("/api/users/musician", async (req, res) => {
         birth_date,
         phone_number,
         location,
-        profile_picture_url,
-        biography,
-        about_me,
-        wants,
-        genres,
-        theme
+        wants
       ) VALUES (
         ${user.user_id},
         ${first_name},
@@ -164,7 +166,11 @@ app.post("/api/users/musician", async (req, res) => {
   }
 });
 
-// Create a new not_a_musician user
+// POST /api/users/not-a-musician 
+// Creates a new user with the user_type 'not-a-musician' in the database.
+// Expects user profile data in the request body.
+// Only takes company_name, phone_number, remote, location, and wants, rest are null.
+// Responds with the created user's details or an error if creation fails.
 app.post("/api/users/not-a-musician", async (req, res) => {
   try {
     const {
