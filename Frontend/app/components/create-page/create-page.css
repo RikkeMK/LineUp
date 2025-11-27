@@ -4,12 +4,6 @@
 
 .people-btn {
   background-color: var(--primary-color-crocus-yellow);
-  padding: 2px 15px;
-  border-radius: 31px;
-}
-
-.active {
-  background-color: var(--primary-color-crocus-yellow);
   padding: 2px 14px;
   border-radius: 31px;
 }
@@ -22,6 +16,19 @@
   border-bottom: 2px solid var(--neutral-light-grey);
   margin-inline: 40px;
   padding-bottom: 8px;
+}
+
+.create-page-nav button {
+  padding: 2px 15px;
+  border-radius: 31px;
+  cursor: pointer;
+}
+
+.active {
+  background-color: var(--primary-color-crocus-yellow);
+  transition: 0.3s;
+  /* padding: 2px 14px;
+  border-radius: 31px; */
 }
 
 .people {
@@ -75,7 +82,7 @@ textarea:focus {
 }
 
 .content {
-  padding: 10px 30px 150px 30px;
+  padding: 10px 40px 107px 40px;
 }
 
 .post-btn {

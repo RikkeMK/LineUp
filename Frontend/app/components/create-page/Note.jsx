@@ -1,11 +1,11 @@
 export default function Note() {
   return (
     <div>
-      <article className="create-page-nav">
+      {/* <article className="create-page-nav">
         <p className="active">Note</p>
         <p>Story</p>
         <p>Request</p>
-      </article>
+      </article> */}
       <form className="content">
         <article className="people">
           <div className="user">

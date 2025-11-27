@@ -16,6 +16,8 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
+app.get();
+
 app.post();
 
 // === Start the server ===

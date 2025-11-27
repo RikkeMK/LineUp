@@ -1,11 +1,11 @@
 export default function Request() {
   return (
     <div>
-      <article className="create-page-nav">
+      {/* <article className="create-page-nav">
         <p>Note</p>
         <p>Story</p>
         <p className="active">Request</p>
-      </article>
+      </article> */}
       <form className="content">
         <article className="people">
           <div className="user">
