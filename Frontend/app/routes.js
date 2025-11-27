@@ -4,3 +4,4 @@ export default [
   index("routes/home.jsx"),
   route("profile", "routes/profile.jsx"),
 ];
+
