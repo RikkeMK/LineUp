@@ -1,3 +1,7 @@
-import { index } from "@react-router/dev/routes";
+import { index, route } from "@react-router/dev/routes";
 
-export default [index("routes/home.tsx")];
+export default [
+  index("routes/home.jsx"),
+  route("chats", "routes/chats.jsx"),
+  route("chats/:threadId", "routes/chat-thread.jsx"),
+];
