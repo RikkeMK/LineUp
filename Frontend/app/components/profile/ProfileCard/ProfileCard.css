@@ -1,0 +1,102 @@
+.profileCard {
+  width: 100%; /*ændres senere*/
+  height: 100%; /*ændres senere*/
+  padding-top: 25px;
+  padding-bottom: 25px;
+  border-radius: 45px;
+  background-color: var(--card-bg);
+  background-color: var(--secondary-header-bg-2); /* midlertidig */
+  color: var(--neutral-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+.profileCardOptions {
+  position: absolute;
+  width: 22px;
+  top: 0;
+  right: 0;
+  margin: 20px 30px 0 0;
+  cursor: pointer;
+}
+
+.profileCardHeader {
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  text-align: center;
+}
+
+.profileCardConnections,
+.profileCardNotes {
+  flex: 1;
+}
+
+.profileCardHeader h4 {
+  font-size: var(--body-text);
+}
+
+.profileCardHeader p {
+  font-size: 12px; /*skal det i variabler?*/
+  opacity: 0.5; /* skal måske have en anden farve */
+}
+
+.profileCardImage img {
+  width: 150px;
+  height: 150px;
+  border-radius: 100px;
+  border: 2px solid var(--neutral-white);
+}
+
+.profileCardUser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profileCardName {
+  display: flex;
+  gap: 8px;
+}
+
+.profileCardName img {
+  width: 20px;
+  height: 20px;
+}
+
+.profileCardBio {
+  font-size: 12px; /*skal det i variabler?*/
+  opacity: 0.5; /* skal måske have en anden farve */
+}
+
+.profileCardButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.profileCardButton {
+  width: 100%;
+  height: 36px;
+  padding: 8px 38px;
+  border-radius: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background-color: rgba(107.83, 107.83, 107.83, 0.7);
+  color: var(--neutral-white);
+  font-size: var(--body-text);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+
+  /* Glasmorphism effekt */
+  backdrop-filter: blur(15px) brightness(1.1);
+  -webkit-backdrop-filter: blur(15px) brightness(1.1);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.3),
+    inset 0 0.5px 0 rgb(255, 255, 255);
+}

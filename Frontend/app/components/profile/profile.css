@@ -1,0 +1,16 @@
+* {
+  font-family: var(--font-family);
+  letter-spacing: 0.5px;
+}
+
+.card {
+  background-color: var(--card-bg);
+}
+
+.pill {
+  background-color: var(--pill-bg);
+}
+
+.see-all {
+  background-color: var(--see-all-bg);
+}
