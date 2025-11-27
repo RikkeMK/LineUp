@@ -6,24 +6,26 @@ export default function Note() {
         <p>Story</p>
         <p>Request</p>
       </article>
-      <div className="content">
+      <form className="content">
         <article className="people">
           <div className="user">
             <img src="/users/freja.png" alt="" />
             <p>Freja</p>
           </div>
-          <button>+ Add people</button>
+          <button className="people-btn">+ Add people</button>
         </article>
-        <article className="input-section">
-          <button>+ Add Tags</button>
-          <input type="text" placeholder="Write a title..." />
-        </article>
-        <article className="input-section">
-          <button>+ Add Media</button>
-          <input type="text" placeholder="Write a description..." />
-        </article>
-        <button>Post</button>
-      </div>
+        <button>+ Add Tags</button>
+        <input type="text" placeholder="Write a title..." />
+        <button className="media-btn">+ Add Media</button>
+        <textarea
+          className="input-description"
+          type="text"
+          placeholder="Write a description..."
+        />
+        <div className="post-button-section">
+          <button className="post-btn">Post</button>
+        </div>
+      </form>
     </div>
   );
 }

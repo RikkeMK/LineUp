@@ -1,3 +1,13 @@
+.content > * {
+  margin-bottom: 25px;
+}
+
+.people-btn {
+  background-color: var(--primary-color-crocus-yellow);
+  padding: 2px 15px;
+  border-radius: 31px;
+}
+
 .active {
   background-color: var(--primary-color-crocus-yellow);
   padding: 2px 14px;
@@ -9,6 +19,9 @@
   flex-direction: row;
   justify-content: space-around;
   padding: 0 82px;
+  border-bottom: 2px solid var(--neutral-light-grey);
+  margin-inline: 40px;
+  padding-bottom: 8px;
 }
 
 .people {
@@ -27,21 +40,31 @@
 
   img {
     border-radius: 50%;
-    width: 32px;
-    height: 32px;
-    margin-right: 8px;
+    width: 35px;
+    height: 35px;
+    margin-right: 10px;
   }
 }
 
-input {
+input,
+textarea {
   background-color: var(--neutral-light-grey);
   color: var(--neutral-grey);
-  padding: 10px;
+  padding: 11px;
   border-radius: 8px;
   width: 100%;
 }
+
 input:focus {
   outline: none;
+}
+
+textarea:focus {
+  outline: none;
+}
+
+.input-description {
+  height: 114px;
 }
 
 .input-section {
@@ -52,5 +75,27 @@ input:focus {
 }
 
 .content {
-  padding: 10px 15px 150px 15px;
+  padding: 10px 30px 150px 30px;
 }
+
+.post-btn {
+  background-color: var(--primary-color-crocus-yellow);
+  padding: 2px 32px;
+  border-radius: 31px;
+}
+
+.post-button-section {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.media-btn {
+  color: var(--neutral-grey);
+  border: solid 1px var(--neutral-grey);
+  border-radius: 31px;
+  padding: 2px 10px;
+}
+
+/* button {
+  margin-bottom: 10px;
+} */
