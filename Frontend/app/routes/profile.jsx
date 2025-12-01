@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
-
+import { supabase } from "../supabaseClient";
 // Skal muligvis ændres til MyProfile
 
 // Define theme styles as CSS variables for easy application of themes on the profile page
@@ -44,41 +44,74 @@ const themes = {
 };
 
 // Function to apply theme styles to the document root by setting CSS variables
-// const applyTheme = (themeColor) => {
-//   const theme = themes[themeColor];
-//   Object.keys(theme).forEach((key) => {
-//     document.documentElement.style.setProperty(key, theme[key]);
-//   });
-// };
+const applyTheme = (themeColor) => {
+  const theme = themes[themeColor];
+  Object.keys(theme).forEach((key) => {
+    document.documentElement.style.setProperty(key, theme[key]);
+  });
+};
 
 export default function Profile() {
-  //   const [musician, setMusician] = useState(null);
-  //   const currentUser = "freja"; // Placeholder for current user ID
+  const [musician, setMusician] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  //   useEffect(() => {
-  //     async function fetchMusician() {
-  //       const { data } = await supabase
-  //         .from("musicians")
-  //         .select("*")
-  //         .eq("user_id", currentUser.id)
-  //         .single();
+  useEffect(() => {
+    async function fetchMusician() {
+      try {
+        // TEMPORARY: Skip auth and fetch first musician from database
+        const { data, error } = await supabase
+          .from("musician")
+          .select("*")
+          .limit(1)
+          .single();
 
-  //       if (data) {
-  //         setMusician(data);
-  //         applyTheme(data.theme);
-  //       }
-  //     }
-  //     fetchMusician();
-  //   }, [currentUser]);
+        // ORIGINAL AUTH CODE - Uncomment when ready to use auth:
+        // // Get current user
+        // const {
+        //   data: { user },
+        // } = await supabase.auth.getUser();
 
-  //   if (!musician) {
-  //     return <div>Loading...</div>;
-  //   }
+        // if (!user) {
+        //   console.log("No user logged in");
+        //   setLoading(false);
+        //   return;
+        // }
+
+        // // Fetch musician profile
+        // const { data, error } = await supabase
+        //   .from("musician")
+        //   .select("*")
+        //   .eq("musician_id", user.id)
+        //   .single();
+
+        if (error) {
+          console.error("Error fetching musician:", error);
+        } else if (data) {
+          console.log("Fetched musician data:", data);
+          setMusician(data);
+          applyTheme(data.theme);
+        }
+      } catch (error) {
+        console.error("Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMusician();
+  }, []);
+
+  if (loading) {
+    return <div>Loading...</div>;
+  }
+
+  if (!musician) {
+    return <div>No musician profile found</div>;
+  }
 
   return (
     <div className="">
-      {/* userId={musician.user_id}  */}
-      <ProfileCard />
+      <ProfileCard musician={musician} />
     </div>
   );
 }
