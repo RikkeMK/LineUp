@@ -2,6 +2,8 @@ import { Link, useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import styles from "./chat-thread.module.css";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
 export function meta({ params }) {
   return [
     { title: "Chat" },
@@ -9,54 +11,70 @@ export function meta({ params }) {
   ];
 }
 
-// Mock data - will be replaced with API calls
-const mockThreads = {
-  "1": {
-    name: "Jonas Jacobsen",
-    profilePic: null,
-    messages: [
-      {
-        id: "m1",
-        content: "we def gotta record that version",
-        sender: "other",
-        timestamp: "3:10 PM",
-      },
-      {
-        id: "m2",
-        content: "the one after the second chorus",
-        sender: "other",
-        timestamp: "3:10 PM",
-      },
-      {
-        id: "m3",
-        content: "yep! I'll clean up the synth line tonight and send you the file",
-        sender: "me",
-        timestamp: "3:12 PM",
-      },
-      {
-        id: "m4",
-        content: "perfect. I'll layer some guitar over it and see if we can make it a full track",
-        sender: "other",
-        timestamp: "3:14 PM",
-        unreadDivider: true,
-      },
-    ],
-  },
-};
-
 export default function ChatThread() {
   const { threadId } = useParams();
   const [message, setMessage] = useState("");
   const [showMenu, setShowMenu] = useState(false);
   const [showAttachMenu, setShowAttachMenu] = useState(false);
+  const [messages, setMessages] = useState([]);
+  const [threadDetails, setThreadDetails] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const messagesEndRef = useRef(null);
   const menuRef = useRef(null);
   const attachMenuRef = useRef(null);
-  
-  const thread = mockThreads[threadId] || {
-    name: "Unknown",
-    profilePic: null,
-    messages: [],
+
+  // TODO: Replace with actual user ID from authentication
+  const currentUserId = "11111111-1111-1111-1111-111111111111"; // Lars
+
+  useEffect(() => {
+    if (threadId) {
+      fetchThreadDetails();
+      fetchMessages();
+    }
+  }, [threadId]);
+
+  const fetchThreadDetails = async () => {
+    try {
+      const response = await fetch(`${API_URL}/api/threads/${threadId}/details`);
+      
+      if (!response.ok) {
+        throw new Error("Failed to fetch thread details");
+      }
+      
+      const data = await response.json();
+      setThreadDetails(data);
+    } catch (err) {
+      console.error("Error fetching thread details:", err);
+      setError(err.message);
+    }
+  };
+
+  const fetchMessages = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`);
+      
+      if (!response.ok) {
+        throw new Error("Failed to fetch messages");
+      }
+      
+      const data = await response.json();
+      setMessages(data);
+      setError(null);
+    } catch (err) {
+      console.error("Error fetching messages:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const getOtherUserName = () => {
+    if (!threadDetails) return "Unknown";
+    return threadDetails.user_id1 === currentUserId 
+      ? threadDetails.name_user2 
+      : threadDetails.name_user1;
   };
 
   const scrollToBottom = () => {
@@ -65,7 +83,7 @@ export default function ChatThread() {
 
   useEffect(() => {
     scrollToBottom();
-  }, [thread.messages]);
+  }, [messages]);
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -86,12 +104,32 @@ export default function ChatThread() {
     };
   }, [showMenu, showAttachMenu]);
 
-  const handleSendMessage = (e) => {
+  const handleSendMessage = async (e) => {
     e.preventDefault();
     if (message.trim()) {
-      // TODO: Send message to API
-      console.log("Sending message:", message);
-      setMessage("");
+      try {
+        const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            content: message.trim(),
+            userId: currentUserId,
+          }),
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to send message");
+        }
+
+        const newMessage = await response.json();
+        setMessages([...messages, newMessage]);
+        setMessage("");
+      } catch (err) {
+        console.error("Error sending message:", err);
+        alert("Failed to send message");
+      }
     }
   };
 
@@ -105,15 +143,11 @@ export default function ChatThread() {
         </Link>
         <div className={styles.chatThreadInfo}>
           <div className={styles.threadAvatar}>
-            {thread.profilePic ? (
-              <img src={thread.profilePic} alt={thread.name} />
-            ) : (
-              <div className={styles.threadAvatarPlaceholder}>
-                {thread.name.charAt(0)}
-              </div>
-            )}
+            <div className={styles.threadAvatarPlaceholder}>
+              {getOtherUserName().charAt(0)}
+            </div>
           </div>
-          <h2 className={styles.threadName}>{thread.name}</h2>
+          <h2 className={styles.threadName}>{getOtherUserName()}</h2>
         </div>
         <div className={styles.menuWrapper} ref={menuRef}>
           <button 
@@ -166,31 +200,38 @@ export default function ChatThread() {
       </header>
 
       <div className={styles.messagesArea}>
-        {thread.messages.map((msg, index) => (
-          <div key={msg.id}>
-            {msg.unreadDivider && (
-              <div className={styles.unreadDivider}>
-                <span>Unread messages</span>
-              </div>
-            )}
-            <div className={`${styles.message} ${msg.sender === "me" ? styles.sent : styles.received}`}>
-              {msg.sender === "other" && (
-                <div className={styles.messageAvatar}>
-                  {thread.profilePic ? (
-                    <img src={thread.profilePic} alt={thread.name} />
-                  ) : (
-                    <div className={styles.messageAvatarPlaceholder}>
-                      {thread.name.charAt(0)}
-                    </div>
-                  )}
-                </div>
-              )}
-              <div className="message-bubble">
-                <p>{msg.content}</p>
-              </div>
-            </div>
+        {loading ? (
+          <div style={{ textAlign: "center", padding: "20px", color: "var(--neutral-grey)" }}>
+            Loading messages...
           </div>
-        ))}
+        ) : error ? (
+          <div style={{ textAlign: "center", padding: "20px", color: "var(--accent-error)" }}>
+            Error: {error}
+          </div>
+        ) : messages.length === 0 ? (
+          <div style={{ textAlign: "center", padding: "20px", color: "var(--neutral-grey)" }}>
+            No messages yet. Start the conversation!
+          </div>
+        ) : (
+          messages.map((msg) => {
+            const isSentByMe = msg.user_id === currentUserId;
+
+            return (
+              <div key={msg.id} className={`${styles.message} ${isSentByMe ? styles.sent : styles.received}`}>
+                {!isSentByMe && (
+                  <div className={styles.messageAvatar}>
+                    <div className={styles.messageAvatarPlaceholder}>
+                      {getOtherUserName().charAt(0)}
+                    </div>
+                  </div>
+                )}
+                <div className={styles.messageBubble}>
+                  <p>{msg.content}</p>
+                </div>
+              </div>
+            );
+          })
+        )}
         <div ref={messagesEndRef} />
       </div>
 

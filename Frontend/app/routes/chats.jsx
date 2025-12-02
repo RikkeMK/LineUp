@@ -1,7 +1,9 @@
 import { Link, Outlet, useParams } from "react-router";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
+
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export function meta() {
   return [
@@ -10,48 +12,55 @@ export function meta() {
   ];
 }
 
-// Mock data - will be replaced with API calls
-const mockChats = [
-  {
-    id: "1",
-    name: "Jonas Jacobsen",
-    lastMessage: "perfect. I'll layer some gui...",
-    timestamp: "22:34",
-    profilePic: null,
-  },
-  {
-    id: "2",
-    name: "LunaVisuals",
-    lastMessage: "absolutely, i can do that fo...",
-    timestamp: "20:11",
-    profilePic: null,
-  },
-  {
-    id: "3",
-    name: "Lina Kozyrieva",
-    lastMessage: "Hey, I'm interested in joini...",
-    timestamp: "18:23",
-    profilePic: null,
-  },
-  {
-    id: "4",
-    name: "Victor Cretu",
-    lastMessage: "You: Thank you for your fee...",
-    timestamp: "10:23",
-    profilePic: null,
-  },
-  {
-    id: "5",
-    name: "Sveta Borisova",
-    lastMessage: "Sounds like a plan!",
-    timestamp: "08:14",
-    profilePic: null,
-  },
-];
-
 export default function Chats() {
   const [activeTab, setActiveTab] = useState("chats");
+  const [chats, setChats] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   const params = useParams();
+
+  // TODO: Replace with actual user ID from authentication
+  const currentUserId = "11111111-1111-1111-1111-111111111111"; // Lars
+
+  useEffect(() => {
+    fetchThreads();
+  }, []);
+
+  const fetchThreads = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(`${API_URL}/api/threads/${currentUserId}`);
+      
+      if (!response.ok) {
+        throw new Error("Failed to fetch threads");
+      }
+      
+      const data = await response.json();
+      
+      // Transform the data to match the component's expected format
+      const transformedChats = data.map(thread => ({
+        id: thread.id,
+        name: thread.other_user_name || "Unknown User",
+        lastMessage: thread.last_message || "No messages yet",
+        timestamp: thread.last_message_time 
+          ? new Date(thread.last_message_time).toLocaleTimeString('en-US', {
+              hour: '2-digit',
+              minute: '2-digit',
+              hour12: false
+            })
+          : "",
+        profilePic: null,
+      }));
+      
+      setChats(transformedChats);
+      setError(null);
+    } catch (err) {
+      console.error("Error fetching threads:", err);
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <div className={layoutStyles.chatsLayout}>
@@ -90,30 +99,44 @@ export default function Chats() {
 
         <div className={styles.chatList}>
           {activeTab === "chats" ? (
-            mockChats.map((chat) => (
-              <Link
-                key={chat.id}
-                to={`/chats/${chat.id}`}
-                className={`${styles.chatItem} ${params.threadId === chat.id ? styles.active : ''}`}
-              >
-                <div className={styles.chatAvatar}>
-                  {chat.profilePic ? (
-                    <img src={chat.profilePic} alt={chat.name} />
-                  ) : (
-                    <div className={styles.avatarPlaceholder}>
-                      {chat.name.charAt(0)}
-                    </div>
-                  )}
-                </div>
-                <div className={styles.chatContent}>
-                  <div className={styles.chatHeader}>
-                    <h3 className={styles.chatName}>{chat.name}</h3>
-                    <span className={styles.chatTimestamp}>{chat.timestamp}</span>
+            loading ? (
+              <div className={styles.emptyState}>
+                <p>Loading chats...</p>
+              </div>
+            ) : error ? (
+              <div className={styles.emptyState}>
+                <p>Error: {error}</p>
+              </div>
+            ) : chats.length === 0 ? (
+              <div className={styles.emptyState}>
+                <p>No chats yet</p>
+              </div>
+            ) : (
+              chats.map((chat) => (
+                <Link
+                  key={chat.id}
+                  to={`/chats/${chat.id}`}
+                  className={`${styles.chatItem} ${params.threadId === chat.id ? styles.active : ''}`}
+                >
+                  <div className={styles.chatAvatar}>
+                    {chat.profilePic ? (
+                      <img src={chat.profilePic} alt={chat.name} />
+                    ) : (
+                      <div className={styles.avatarPlaceholder}>
+                        {chat.name.charAt(0)}
+                      </div>
+                    )}
                   </div>
-                  <p className={styles.chatPreview}>{chat.lastMessage}</p>
-                </div>
-              </Link>
-            ))
+                  <div className={styles.chatContent}>
+                    <div className={styles.chatHeader}>
+                      <h3 className={styles.chatName}>{chat.name}</h3>
+                      <span className={styles.chatTimestamp}>{chat.timestamp}</span>
+                    </div>
+                    <p className={styles.chatPreview}>{chat.lastMessage}</p>
+                  </div>
+                </Link>
+              ))
+            )
           ) : (
             <div className={styles.emptyState}>
               <p>No groups yet</p>
