@@ -4,7 +4,7 @@ import styles from "./chat-thread.module.css";
 
 export function meta({ params }) {
   return [
-    { title: "Chat - Jumron Web" },
+    { title: "Chat" },
     { name: "description", content: "Conversation" },
   ];
 }

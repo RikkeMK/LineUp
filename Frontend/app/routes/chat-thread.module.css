@@ -37,7 +37,8 @@
   flex: 1;
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs-spacing);
+  justify-content: space-evenly;
+ 
 }
 
 .threadAvatar {
@@ -308,6 +309,7 @@
   font-family: var(--font-family);
   outline: none;
   background-color: var(--neutral-light-grey);
+  color: var(--neutral-black);
   min-width: 0;
 }
 

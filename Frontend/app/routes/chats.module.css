@@ -204,7 +204,7 @@
   }
 }
 
-/* Media Query for Laptop/Desktop */
+
 @media (min-width: 768px) {
   .messagesContainer {
     border-right: 1px solid var(--neutral-melting-glacier);

@@ -5,7 +5,7 @@ import layoutStyles from "./chats.layout.module.css";
 
 export function meta() {
   return [
-    { title: "Messages - Jumron Web" },
+    { title: "Messages" },
     { name: "description", content: "Chat with other musicians and collaborators" },
   ];
 }
