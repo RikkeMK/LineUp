@@ -16,9 +16,31 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
-app.get();
+// app.get();
 
-app.post();
+app.post("/api/notes", async (req, res) => {
+  try {
+    const user_id = "11111111-1111-1111-1111-111111111111";
+    const {
+      people = null,
+      title,
+      description,
+      media = null,
+      tags = null,
+    } = req.body;
+
+    const note = await sql`
+      INSERT INTO notes (user_id, people, title, description, media, tags)
+      VALUES (${user_id}, ${people}, ${title}, ${description}, ${media}, ${tags})
+      RETURNING *
+    `;
+
+    res.json(note[0]);
+  } catch (error) {
+    console.log("Error creating note:", error);
+    res.status(500).json({ error: "Failed to create note" });
+  }
+});
 
 // === Start the server ===
 app.listen(PORT, () => {

@@ -41,7 +41,7 @@ export default function Tabs() {
           Request
         </button>
       </nav>
-      <div style={{ marginTop: "1rem" }}>{renderTab()}</div>
+      <div>{renderTab()}</div>
     </div>
   );
 }
