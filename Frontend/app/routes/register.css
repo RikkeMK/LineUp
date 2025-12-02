@@ -1,0 +1,575 @@
+/* ========================================
+   REGISTER PAGE STYLES
+   ======================================== */
+
+/* ========================================
+   MAIN CONTAINERS
+   ======================================== */
+
+/* Standard Form Container (Steps 1 & 3) */
+.register-container {
+  width: 100%;
+  height: 852px;
+  position: relative;
+  border-radius: 56px;
+  background-color: var(--neutral-white);
+  overflow: hidden;
+  text-align: center;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  font-family: var(--font-family);
+}
+
+.register-card-wrapper {
+  position: absolute;
+  top: 182px;
+  left: calc(50% - 129.5px);
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.register-card {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+/* Mobile Onboarding Container (Steps 2 & 4) */
+.onboarding-mobile {
+  width: 100%;
+  height: 852px;
+  position: relative;
+  border-radius: 56px;
+  background-color: var(--neutral-white);
+  overflow: hidden;
+  text-align: center;
+  font-size: var(--h3);
+  color: var(--neutral-black);
+  font-family: 'SF Compact Display';
+}
+
+/* ========================================
+   PROGRESS BARS
+   ======================================== */
+
+/* Standard Progress Bar (Steps 1 & 3) */
+.progress-container {
+  position: absolute;
+  top: 116.8px;
+  left: calc(50% - 142.77px);
+  width: 300px;
+  height: 6px;
+}
+
+.progress-bar-bg {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  border-radius: 25px;
+  background-color: var(--neutral-melting-glacier);
+  width: 300px;
+  height: 6px;
+}
+
+.progress-bar-fill {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  border-radius: 25px;
+  background-color: var(--primary-color-crocus-yellow);
+  border: 1px solid var(--primary-color-crocus-yellow);
+  box-sizing: border-box;
+  height: 6px;
+  transition: width 0.3s ease;
+}
+
+.progress-bar-fill--step1 { width: 100px; }
+.progress-bar-fill--step2 { width: 200px; }
+.progress-bar-fill--step3 { width: 250px; }
+.progress-bar-fill--step4 { width: 300px; }
+
+/* Mobile Progress Bar (Steps 2 & 4) */
+.progressBar {
+  position: absolute;
+  top: 100px;
+  left: calc(50% - 150px);
+  width: 300px;
+  height: 6px;
+}
+
+.progressBarChild {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  border-radius: 25px;
+  background-color: var(--neutral-melting-glacier);
+  width: 300px;
+  height: 6px;
+}
+
+.progressBarItem {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  border-radius: 25px;
+  background-color: var(--primary-color-crocus-yellow);
+  border: 1px solid var(--primary-color-crocus-yellow);
+  box-sizing: border-box;
+  width: 120px;
+  height: 6px;
+}
+
+.progressBarItem--step4 {
+  width: 200px;
+}
+
+/* ========================================
+   FORM ELEMENTS (STEPS 1 & 3)
+   ======================================== */
+
+.form-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+
+.form-header {
+  align-self: stretch;
+  text-align: center;
+}
+
+.form-title {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--h1);
+  letter-spacing: 0.01em;
+  line-height: 24px;
+  font-family: Inter;
+  color: var(--primary-color-blackberry-harvest);
+}
+
+.form-title--secondary {
+  color: var(--primary-color-blackberry-harvest);
+}
+
+.form-subtitle {
+  margin-top: 0.5rem;
+  position: relative;
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+  text-align: center;
+}
+
+.form-subtitle--secondary {
+  color: var(--neutral-grey);
+}
+
+.form-fields {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+  color: var(--neutral-grey);
+}
+
+.form-grid {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  
+  .form-grid--full {
+    grid-column: span 2;
+  }
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-label {
+  position: relative;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+}
+
+.form-label--secondary {
+  color: var(--neutral-grey);
+}
+
+.form-input {
+  width: 260px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px;
+  position: relative;
+  letter-spacing: 0.5px;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  background-color: var(--neutral-white);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color-crocus-yellow);
+}
+
+.form-input::placeholder {
+  color: var(--neutral-grey);
+}
+
+.form-input--error {
+  border-color: var(--accent-error);
+}
+
+.form-error {
+  margin-top: 0.25rem;
+  font-size: 14px;
+  color: var(--accent-error);
+  letter-spacing: 0.5px;
+}
+
+.error-center {
+  text-align: center;
+  font-size: 14px;
+  color: var(--accent-error);
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   CHECKBOX ELEMENTS
+   ======================================== */
+
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary-color-crocus-yellow);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.checkbox-label {
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+}
+
+/* ========================================
+   BUTTON ELEMENTS
+   ======================================== */
+
+.button-group {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.button {
+  height: 34px;
+  border-radius: 400px;
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  transition: all 0.2s ease;
+  border: none;
+  outline: none;
+}
+
+.button--primary {
+  background-color: var(--primary-color-crocus-yellow);
+  color: var(--neutral-black);
+}
+
+.button--primary:hover {
+  opacity: 0.9;
+}
+
+.button--secondary {
+  border: 1px solid var(--neutral-grey);
+  background-color: var(--neutral-white);
+  color: var(--neutral-grey);
+}
+
+.button--secondary:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+.button--full {
+  width: 100%;
+  justify-content: center;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mobile Button Styles */
+.buttonYellow {
+  position: absolute;
+  top: 741px;
+  left: calc(50% - 53.5px);
+  border-radius: 400px;
+  background-color: var(--primary-color-crocus-yellow);
+  height: 34px;
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
+  box-sizing: border-box;
+  font-size: var(--body-text);
+  font-family: var(--font-family);
+}
+
+.buttonYellow .button {
+  position: relative;
+  letter-spacing: 0.5px;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+}
+
+.buttonYellowParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.skipForNow {
+  position: relative;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  color: var(--neutral-grey);
+  text-align: center;
+  cursor: pointer;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.skipForNow:hover {
+  color: var(--neutral-grey);
+}
+
+/* ========================================
+   STEP 2: USER TYPE SELECTION
+   ======================================== */
+
+.jgv1Parent {
+  position: absolute;
+  top: 169px;
+  left: 85px;
+  width: 223px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  font-size: var(--h2);
+  color: var(--neutral-grey);
+  font-family: 'Helvetica Now Display';
+}
+
+.jgv1Icon {
+  width: 46.3px;
+  position: relative;
+  max-height: 100%;
+}
+
+.typeOfUserSelection {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+.symbolParent,
+.symbolGroup {
+  align-self: stretch;
+  border-radius: 25px;
+  border: 1px solid var(--neutral-grey);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.symbolGroup {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 20px 30px;
+}
+
+.symbolParent:hover,
+.symbolGroup:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+.symbolParent--selected,
+.symbolGroup--selected {
+  border-color: var(--primary-color-crocus-yellow);
+  background-color: var(--neutral-light-grey); /* Using light grey instead of specific yellow tint */
+}
+
+.symbol,
+.symbol3 {
+  align-self: stretch;
+  position: relative;
+  letter-spacing: 0.5px;
+  line-height: 19px;
+  mix-blend-mode: linear-burn;
+}
+
+.symbol3 {
+  flex-shrink: 0;
+}
+
+.symbol2 {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  mix-blend-mode: linear-burn;
+}
+
+.symbol4 {
+  width: 179px;
+  position: relative;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  mix-blend-mode: linear-burn;
+  flex-shrink: 0;
+}
+
+.frameChild,
+.frameItem {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   STEP 4: WANTS SELECTION
+   ======================================== */
+
+.iAmLookingToParent {
+  position: absolute;
+  top: 169px;
+  left: 85px;
+  width: 223px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  font-size: var(--h2);
+  color: var(--neutral-grey);
+  font-family: 'Helvetica Now Display';
+}
+
+.iAmLooking {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--h2);
+  letter-spacing: 0.5px;
+  line-height: 19px;
+  color: var(--neutral-black);
+  text-align: center;
+}
+
+.alternativeSignUp {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.optionChoice {
+  align-self: stretch;
+  border-radius: 25px;
+  border: 1px solid var(--neutral-grey);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 15px 20px;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.optionChoice:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+.optionChoice--selected {
+  border-color: var(--primary-color-crocus-yellow);
+  background-color: var(--neutral-light-grey); /* Using light grey instead of specific yellow tint */
+}
+
+.optionChoiceChild {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.connectToFellow {
+  flex: 1;
+  position: relative;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  color: var(--neutral-grey);
+  text-align: left;
+}
