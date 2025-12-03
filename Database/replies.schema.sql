@@ -3,7 +3,7 @@ CREATE TABLE replies (
     comment_id uuid NOT NULL,
     message TEXT NOT NULL,
     likes INT DEFAULT 0,
-    id INT AUTO_INCREMENT PRIMARY KEY,
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (comment_id) REFERENCES comments(id),
     FOREIGN KEY (user_owner) REFERENCES users(user_id)
