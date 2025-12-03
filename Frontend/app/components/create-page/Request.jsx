@@ -1,45 +1,7 @@
-import { useState } from "react";
-
 export default function Request() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [genres, setGenre] = useState([]);
-  const [media, setMedia] = useState(null);
-  const [location, setLocation] = useState("");
-  const [paid_opp, setPaidOpp] = useState(null);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    try {
-      const response = await fetch("http://localhost:3000/api/request", {
-        method: "POST",
-        headers: { "content-Type": "application/json" },
-        body: JSON.stringify({
-          title,
-          description,
-          media,
-          genres,
-          location,
-          paid_opp,
-        }),
-      });
-      const data = await response.json();
-      console.log("Request created:", data);
-
-      setTitle("");
-      setDescription("");
-      // setPeople([]);
-      setGenre([]);
-      setMedia(null);
-      setLocation("");
-      setPaidOpp(null);
-    } catch (error) {
-      console.error("Error creating request:", error);
-    }
-  };
-
   return (
     <div>
+      <p>Hej</p>
       <form className="create-page-form" onSubmit={handleSubmit}>
         <article className="people-container">
           <div className="user">

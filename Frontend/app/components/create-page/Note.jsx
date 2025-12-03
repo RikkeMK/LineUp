@@ -1,41 +1,4 @@
-import { useState } from "react";
-
 export default function Note() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [people, setPeople] = useState([]);
-  const [tags, setTags] = useState([]);
-  const [media, setMedia] = useState(null);
-
-  const handleSubmit = async (event) => {
-    event.preventDefault();
-    try {
-      const response = await fetch("http://localhost:3000/api/notes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          people,
-          title,
-          description,
-          media,
-          tags,
-        }),
-      });
-      const data = await response.json();
-      console.log("Note created:", data);
-
-      setTitle("");
-      setDescription("");
-      setPeople([]);
-      setTags([]);
-      setMedia(null);
-    } catch (error) {
-      console.error("Error creating note:", error);
-    }
-  };
-
   return (
     <form className="create-page-form" onSubmit={handleSubmit}>
       <article className="people-container">
