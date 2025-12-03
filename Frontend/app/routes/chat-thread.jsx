@@ -24,8 +24,8 @@ export default function ChatThread() {
   const menuRef = useRef(null);
   const attachMenuRef = useRef(null);
 
-  // TODO: Replace with actual user ID from authentication
-  const currentUserId = "11111111-1111-1111-1111-111111111111"; // Lars
+  // Replace with actual user ID from authentication, det her er Lars
+  const currentUserId = "11111111-1111-1111-1111-111111111111"; 
 
   useEffect(() => {
     if (threadId) {

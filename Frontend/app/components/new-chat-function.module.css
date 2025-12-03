@@ -26,7 +26,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--spacing-s) var(--spacing-s);
+  padding: 20px 24px;
   border-bottom: 1px solid var(--neutral-light-grey);
 }
 
@@ -57,9 +57,12 @@
 .searchBox {
   display: flex;
   align-items: center;
-  gap: var(--spacing-xxs);
-  padding: var(--spacing-xxs) var(--spacing-s);
-  border-bottom: 1px solid var(--neutral-light-grey);
+  gap: 10px;
+  padding: 12px 16px;
+  margin: 20px 24px 12px;
+  border: 1px solid var(--neutral-light-grey);
+  border-radius: var(--corner-radius-s);
+  background-color: white;
 }
 
 .searchBox svg {
@@ -74,6 +77,7 @@
   font-size: var(--font-size-body);
   padding: var(--spacing-xxs) 0;
   color: var(--neutral-black);
+  background-color: transparent;
 }
 
 .searchBox input::placeholder {
@@ -83,20 +87,21 @@
 .usersList {
   flex: 1;
   overflow-y: auto;
-  padding: var(--spacing-xxs) 0;
+  padding: 0 12px 24px 0;
 }
 
 .userItem {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
-  padding: var(--spacing-xs) var(--spacing-s);
+  gap: 12px;
+  padding: 12px 8px 12px 12px;
   border: none;
   background: none;
   cursor: pointer;
   transition: background-color 0.2s;
   text-align: left;
+  border-radius: var(--corner-radius-s);
 }
 
 .userItem:hover {

@@ -17,7 +17,7 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
-// Get all users (musicians and non-musicians)
+// Get all users (musicians and non-musicians merges sammen til et samlet array) 
 app.get("/api/users", async (req, res) => {
   try {
     const musicians = await sql`
@@ -51,7 +51,7 @@ app.post("/api/threads", async (req, res) => {
   try {
     const { userId1, userId2, nameUser1, nameUser2 } = req.body;
     
-    // Check if thread already exists between these users
+    // Check if a thread already exists between these users
     const existingThread = await sql`
       SELECT * FROM Threads
       WHERE (user_id1 = ${userId1}::uuid AND user_id2 = ${userId2}::uuid)

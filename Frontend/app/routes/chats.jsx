@@ -2,7 +2,7 @@ import { Link, Outlet, useParams } from "react-router";
 import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
-import NewChatModal from "./new-chat-modal";
+import NewChatFunction from "../components/new-chat-function";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -39,7 +39,7 @@ export default function Chats() {
       
       const data = await response.json();
       
-      // Transform the data to match the component's expected format
+      
       const transformedChats = data.map(thread => ({
         id: thread.id,
         name: thread.other_user_name || "Unknown User",
@@ -157,7 +157,7 @@ export default function Chats() {
           <p>Select a conversation to start messaging</p>
         </div>
       )}
-      <NewChatModal 
+      <NewChatFunction 
         isOpen={showNewChatModal}
         onClose={() => setShowNewChatModal(false)}
         currentUserId={currentUserId}

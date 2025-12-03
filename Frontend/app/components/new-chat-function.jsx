@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styles from "./new-chat-modal.module.css";
+import styles from "./new-chat-function.module.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -17,8 +17,6 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      // For now, we'll fetch from the musician table
-      // You can extend this to include not_a_musician users as well
       const response = await fetch(`${API_URL}/api/users`);
       
       if (!response.ok) {
