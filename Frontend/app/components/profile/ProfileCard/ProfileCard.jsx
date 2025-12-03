@@ -142,6 +142,7 @@ export default function ProfileCard({ musician }) {
           <p>{musician.about_me}</p>
         </div>
       </div>
+      {/* Antal connections og notes kommer senere */}
       {/* <div className="profileCardStats">
         <div className="profileCardConnections">
           <h4>320</h4>
