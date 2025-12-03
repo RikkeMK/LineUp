@@ -23,6 +23,7 @@
 
 .wants,
 .genres,
+.reviews,
 .soMe,
 .artists,
 .pastCollabs,
@@ -33,6 +34,38 @@
   gap: 15px;
 }
 
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reviewListHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reviewListHeader p {
+  font-size: 14px;
+  color: var(--neutral-grey);
+}
+
+.reviewRating {
+  display: flex;
+  gap: 10px;
+}
+
+.reviewRating svg {
+  width: 17.12px;
+  height: 16.35px;
+}
+
+.reviewItem {
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+}
+
 .soMeIcons {
   display: flex;
   gap: 33.25px;
@@ -41,6 +74,7 @@
 .soMeIcons img {
   width: 40px;
   height: 40px;
+  cursor: pointer;
 }
 
 .artistList,
@@ -56,7 +90,6 @@
   position: relative;
 }
 
-/* shadow? */
 .artistIcons img,
 .collabItem img,
 .seeAllButton {
@@ -65,6 +98,7 @@
   border-radius: 100px;
   border: 3px solid var(--neutral-white);
   position: relative;
+  box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.1);
 }
 
 .artistIcons img:not(:first-child),
@@ -83,6 +117,12 @@
   justify-content: center;
 }
 
+.seeAllText,
+.seeMoreText {
+  color: var(--neutral-grey);
+  cursor: pointer;
+}
+
 .spotifyPlaylist {
   background:
     linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%),
@@ -92,6 +132,7 @@
   width: 333px;
   display: flex;
   flex-direction: column;
+  color: var(--neutral-white);
 }
 
 .spotifyPlaylist p {
