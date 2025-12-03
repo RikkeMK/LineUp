@@ -245,6 +245,29 @@ app.post("/api/users/not-a-musician", async (req, res) => {
   }
 });
 
+// === REQUESTS ENDPOINT ===
+
+// GET /api/requests
+// Retrieves all collaboration requests.
+// Returns requests ordered by creation date (newest first).
+// Can be used for both the home page preview and the full requests page.
+app.get("/api/requests", async (req, res) => {
+  try {
+    const requests = await sql`
+      SELECT * FROM requests
+      ORDER BY created_at DESC
+    `;
+
+    return res.status(200).json(requests);
+  } catch (error) {
+    console.error("Error fetching requests:", error);
+    return res.status(500).json({
+      error: "Internal server error",
+      details: error.message,
+    });
+  }
+});
+
 // === REPLIES ENDPOINT ===
 
 // GET /api/replies/:comment_id
