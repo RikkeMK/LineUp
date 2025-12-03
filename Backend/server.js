@@ -245,6 +245,28 @@ app.post("/api/users/not-a-musician", async (req, res) => {
   }
 });
 
+// === NOTES ENDPOINT ===
+
+// GET /api/notes
+// Retrieves all notes for the home page feed.
+// Returns notes ordered by creation date (newest first).
+app.get("/api/notes", async (req, res) => {
+  try {
+    const notes = await sql`
+      SELECT * FROM notes
+      ORDER BY created_at DESC
+    `;
+
+    return res.status(200).json(notes);
+  } catch (error) {
+    console.error("Error fetching notes:", error);
+    return res.status(500).json({
+      error: "Internal server error",
+      details: error.message,
+    });
+  }
+});
+
 // === REPLIES ENDPOINT ===
 
 // GET /api/replies/:comment_id
