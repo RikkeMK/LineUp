@@ -245,6 +245,40 @@ app.post("/api/users/not-a-musician", async (req, res) => {
   }
 });
 
+// === REPLIES ENDPOINT ===
+
+// GET /api/replies/:comment_id
+// Retrieves all replies for a specific comment.
+// Returns replies ordered by creation date (newest first).
+app.get("/api/replies/:comment_id", async (req, res) => {
+  try {
+    const { comment_id } = req.params;
+
+    // Validate UUID format
+    const uuidRegex =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuidRegex.test(comment_id)) {
+      return res.status(400).json({
+        error: "Invalid comment ID format",
+      });
+    }
+
+    const replies = await sql`
+      SELECT * FROM replies
+      WHERE comment_id = ${comment_id}
+      ORDER BY created_at DESC
+    `;
+
+    return res.status(200).json(replies);
+  } catch (error) {
+    console.error("Error fetching replies:", error);
+    return res.status(500).json({
+      error: "Internal server error",
+      details: error.message,
+    });
+  }
+});
+
 // === COMMENTS ENDPOINT ===
 
 // GET /api/comments/:note_id
