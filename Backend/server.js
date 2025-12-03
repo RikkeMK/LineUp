@@ -16,7 +16,30 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
-// app.get();
+app.post("/api/request", async (req, res) => {
+  try {
+    const user_id = "11111111-1111-1111-1111-111111111111";
+    const {
+      title,
+      description,
+      media = null,
+      genres = null,
+      paid_opp = null,
+      location,
+    } = req.body;
+
+    const request = await sql`
+      INSERT INTO requests (user_id, title, description, media, genres, location, paid_opp)
+      VALUES (${user_id}, ${title}, ${description}, ${media}, ${genres}, ${location}, ${paid_opp})
+      RETURNING *
+    `;
+
+    res.json(request[0]);
+  } catch (error) {
+    console.log("Error creating request:", error);
+    res.status(500).json({ error: "Failed to create request" });
+  }
+});
 
 app.post("/api/notes", async (req, res) => {
   try {
