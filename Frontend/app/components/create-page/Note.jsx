@@ -15,8 +15,6 @@ export default function Note() {
         className="create-input"
         type="text"
         placeholder="Write a title..."
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
       />
 
       <button className="media-btn">+ Add Media</button>
@@ -24,8 +22,6 @@ export default function Note() {
       <textarea
         className="input-description create-input"
         placeholder="Write a description..."
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
       />
 
       <div className="post-button-section">

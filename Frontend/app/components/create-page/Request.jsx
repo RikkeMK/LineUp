@@ -14,24 +14,18 @@ export default function Request() {
           className="create-input"
           type="text"
           placeholder="Write a title..."
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
         />
         <button className="media-btn">+ Add Media</button>
         <textarea
           className="input-description create-input"
           type="text"
           placeholder="Write a description..."
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
         />
         <button>+ Add genres</button>
         <input
           className="create-input"
           type="text"
           placeholder="Add location"
-          value={location}
-          onChange={(event) => setLocation(event.target.value)}
         />
         <div className="toggle">
           <label class="switch">
