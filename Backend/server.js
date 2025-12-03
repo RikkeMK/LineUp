@@ -17,6 +17,66 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
+// Get all users (musicians and non-musicians)
+app.get("/api/users", async (req, res) => {
+  try {
+    const musicians = await sql`
+      SELECT 
+        m.musician_id as id,
+        CONCAT(m.first_name, ' ', m.last_name) as name,
+        m.location,
+        'musician' as user_type
+      FROM musician m
+    `;
+    
+    const nonMusicians = await sql`
+      SELECT 
+        n.not_a_musician_id as id,
+        n.company_name as name,
+        n.location,
+        'not_a_musician' as user_type
+      FROM not_a_musician n
+    `;
+    
+    const allUsers = [...musicians, ...nonMusicians];
+    res.json(allUsers);
+  } catch (err) {
+    console.error("Error fetching users:", err);
+    res.status(500).json({ error: "Failed to fetch users" });
+  }
+});
+
+// Create a new thread
+app.post("/api/threads", async (req, res) => {
+  try {
+    const { userId1, userId2, nameUser1, nameUser2 } = req.body;
+    
+    // Check if thread already exists between these users
+    const existingThread = await sql`
+      SELECT * FROM Threads
+      WHERE (user_id1 = ${userId1}::uuid AND user_id2 = ${userId2}::uuid)
+         OR (user_id1 = ${userId2}::uuid AND user_id2 = ${userId1}::uuid)
+      LIMIT 1
+    `;
+    
+    if (existingThread.length > 0) {
+      return res.json(existingThread[0]);
+    }
+    
+    // Create new thread
+    const newThread = await sql`
+      INSERT INTO Threads (user_id1, user_id2, name_user1, name_user2)
+      VALUES (${userId1}::uuid, ${userId2}::uuid, ${nameUser1}, ${nameUser2})
+      RETURNING *
+    `;
+    
+    res.json(newThread[0]);
+  } catch (err) {
+    console.error("Error creating thread:", err);
+    res.status(500).json({ error: "Failed to create thread" });
+  }
+});
+
 // Get all threads for a specific user
 app.get("/api/threads/:userId", async (req, res) => {
   try {

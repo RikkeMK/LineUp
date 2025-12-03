@@ -2,6 +2,7 @@ import { Link, Outlet, useParams } from "react-router";
 import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
+import NewChatModal from "./new-chat-modal";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -17,6 +18,7 @@ export default function Chats() {
   const [chats, setChats] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [showNewChatModal, setShowNewChatModal] = useState(false);
   const params = useParams();
 
   // TODO: Replace with actual user ID from authentication
@@ -74,7 +76,11 @@ export default function Chats() {
                 <path d="m21 21-4.35-4.35"/>
               </svg>
             </button>
-            <button className={styles.iconButton} aria-label="New message">
+            <button 
+              className={styles.iconButton} 
+              aria-label="New message"
+              onClick={() => setShowNewChatModal(true)}
+            >
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 5v14M5 12h14"/>
               </svg>
@@ -151,6 +157,11 @@ export default function Chats() {
           <p>Select a conversation to start messaging</p>
         </div>
       )}
+      <NewChatModal 
+        isOpen={showNewChatModal}
+        onClose={() => setShowNewChatModal(false)}
+        currentUserId={currentUserId}
+      />
     </div>
   );
 }
