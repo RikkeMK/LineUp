@@ -279,6 +279,40 @@ app.get("/api/replies/:comment_id", async (req, res) => {
   }
 });
 
+// === COMMENTS ENDPOINT ===
+
+// GET /api/comments/:note_id
+// Retrieves all comments for a specific note.
+// Returns comments ordered by creation date (newest first).
+app.get("/api/comments/:note_id", async (req, res) => {
+  try {
+    const { note_id } = req.params;
+
+    // Validate UUID format
+    const uuidRegex =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    if (!uuidRegex.test(note_id)) {
+      return res.status(400).json({
+        error: "Invalid note ID format",
+      });
+    }
+
+    const comments = await sql`
+      SELECT * FROM comments
+      WHERE note_owner = ${note_id}
+      ORDER BY created_at DESC
+    `;
+
+    return res.status(200).json(comments);
+  } catch (error) {
+    console.error("Error fetching comments:", error);
+    return res.status(500).json({
+      error: "Internal server error",
+      details: error.message,
+    });
+  }
+});
+
 // === Start the server ===
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
