@@ -155,7 +155,7 @@ export default function ProfileCard({ musician }) {
       <div className="profileCardRight">
         <div className="profileCardWants">
           <h4>What I am looking for</h4>
-          <div className="profileCardPills">
+          <div className="profilePills">
             {musician.wants &&
               musician.wants.map((want, index) => (
                 <span key={index} className="pill">
@@ -166,7 +166,7 @@ export default function ProfileCard({ musician }) {
         </div>
         <div className="profileCardGenres">
           <h4>Genres</h4>
-          <div className="profileCardPills">
+          <div className="profilePills">
             {musician.genres &&
               musician.genres.map((genre, index) => (
                 <span key={index} className="pill">
