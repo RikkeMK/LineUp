@@ -1,13 +1,13 @@
-.content > * {
+/* === General === */
+.create-page-form > * {
   margin-bottom: 25px;
 }
 
-.people-btn {
-  background-color: var(--primary-color-crocus-yellow);
-  padding: 2px 14px;
-  border-radius: 31px;
+.create-page-form {
+  padding: 10px 40px 107px 40px;
 }
 
+/* === Nav === */
 .create-page-nav {
   display: flex;
   flex-direction: row;
@@ -27,16 +27,21 @@
 .active {
   background-color: var(--primary-color-crocus-yellow);
   transition: 0.3s;
-  /* padding: 2px 14px;
-  border-radius: 31px; */
 }
 
-.people {
+/* === User and add people === */
+.people-container {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 12px;
   justify-content: space-between;
+}
+
+.people-btn {
+  background-color: var(--primary-color-crocus-yellow);
+  padding: 2px 14px;
+  border-radius: 31px;
 }
 
 .user {
@@ -53,8 +58,8 @@
   }
 }
 
-input,
-textarea {
+/* === Inputs === */
+.create-input {
   background-color: var(--neutral-light-grey);
   color: var(--neutral-grey);
   padding: 11px;
@@ -62,27 +67,12 @@ textarea {
   width: 100%;
 }
 
-input:focus {
-  outline: none;
-}
-
-textarea:focus {
+.create-input:focus {
   outline: none;
 }
 
 .input-description {
   height: 114px;
-}
-
-.input-section {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: flex-start;
-}
-
-.content {
-  padding: 10px 40px 107px 40px;
 }
 
 .post-btn {
@@ -103,6 +93,8 @@ textarea:focus {
   padding: 2px 10px;
 }
 
+/* === Toggle === */
+/* https://www.w3schools.com/howto/howto_css_switch.asp */
 .switch {
   position: relative;
   display: inline-block;
@@ -110,14 +102,12 @@ textarea:focus {
   height: 30px;
 }
 
-/* Hide default HTML checkbox */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-/* The slider */
 .slider {
   position: absolute;
   cursor: pointer;
@@ -147,17 +137,12 @@ input:checked + .slider {
   background-color: var(--primary-color-crocus-yellow);
 }
 
-/* input:focus + .slider {
-  box-shadow: 0 0 1px #2196f3;
-} */
-
 input:checked + .slider:before {
   -webkit-transform: translateX(37px);
   -ms-transform: translateX(37px);
   transform: translateX(37px);
 }
 
-/* Rounded sliders */
 .slider.round {
   border-radius: 34px;
 }

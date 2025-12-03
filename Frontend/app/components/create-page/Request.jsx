@@ -3,7 +3,6 @@ import { useState } from "react";
 export default function Request() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
-  // const [people, setPeople] = useState([]);
   const [genres, setGenre] = useState([]);
   const [media, setMedia] = useState(null);
   const [location, setLocation] = useState("");
@@ -16,7 +15,6 @@ export default function Request() {
         method: "POST",
         headers: { "content-Type": "application/json" },
         body: JSON.stringify({
-          // people,
           title,
           description,
           media,
@@ -42,13 +40,8 @@ export default function Request() {
 
   return (
     <div>
-      {/* <article className="create-page-nav">
-        <p>Note</p>
-        <p>Story</p>
-        <p className="active">Request</p>
-      </article> */}
-      <form className="content" onSubmit={handleSubmit}>
-        <article className="people">
+      <form className="create-page-form" onSubmit={handleSubmit}>
+        <article className="people-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
             <p>Freja</p>
@@ -56,6 +49,7 @@ export default function Request() {
           <button className="people-btn">+ Add people</button>
         </article>
         <input
+          className="create-input"
           type="text"
           placeholder="Write a title..."
           value={title}
@@ -63,7 +57,7 @@ export default function Request() {
         />
         <button className="media-btn">+ Add Media</button>
         <textarea
-          className="input-description"
+          className="input-description create-input"
           type="text"
           placeholder="Write a description..."
           value={description}
@@ -71,6 +65,7 @@ export default function Request() {
         />
         <button>+ Add genres</button>
         <input
+          className="create-input"
           type="text"
           placeholder="Add location"
           value={location}
