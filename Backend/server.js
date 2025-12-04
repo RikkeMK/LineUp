@@ -245,6 +245,8 @@ app.post("/api/users/not-a-musician", async (req, res) => {
   }
 });
 
+// bla
+
 // === REPLIES ENDPOINT ===
 
 // GET /api/replies/:comment_id
@@ -324,7 +326,7 @@ app.get("/api/users", async (req, res) => {
         'musician' as user_type
       FROM musician m
     `;
-    
+
     const nonMusicians = await sql`
       SELECT 
         n.not_a_musician_id as id,
@@ -333,7 +335,7 @@ app.get("/api/users", async (req, res) => {
         'not_a_musician' as user_type
       FROM not_a_musician n
     `;
-    
+
     const allUsers = [...musicians, ...nonMusicians];
     res.json(allUsers);
   } catch (err) {
@@ -346,7 +348,7 @@ app.get("/api/users", async (req, res) => {
 app.post("/api/threads", async (req, res) => {
   try {
     const { userId1, userId2, nameUser1, nameUser2 } = req.body;
-    
+
     // - Check if thread already exists between these users
     const existingThread = await sql`
       SELECT * FROM Threads
@@ -354,18 +356,18 @@ app.post("/api/threads", async (req, res) => {
          OR (user_id1 = ${userId2}::uuid AND user_id2 = ${userId1}::uuid)
       LIMIT 1
     `;
-    
+
     if (existingThread.length > 0) {
       return res.json(existingThread[0]);
     }
-    
+
     // - Create new thread
     const newThread = await sql`
       INSERT INTO Threads (user_id1, user_id2, name_user1, name_user2)
       VALUES (${userId1}::uuid, ${userId2}::uuid, ${nameUser1}, ${nameUser2})
       RETURNING *
     `;
-    
+
     res.json(newThread[0]);
   } catch (err) {
     console.error("Error creating thread:", err);
@@ -377,7 +379,7 @@ app.post("/api/threads", async (req, res) => {
 app.get("/api/threads/:userId", async (req, res) => {
   try {
     const { userId } = req.params;
-    
+
     const threads = await sql`
       SELECT 
         t.id,
@@ -406,7 +408,7 @@ app.get("/api/threads/:userId", async (req, res) => {
       WHERE t.user_id1 = ${userId}::uuid OR t.user_id2 = ${userId}::uuid
       ORDER BY m.created_at DESC NULLS LAST
     `;
-    
+
     res.json(threads);
   } catch (error) {
     console.error("Error fetching threads:", error);
@@ -418,7 +420,7 @@ app.get("/api/threads/:userId", async (req, res) => {
 app.get("/api/threads/:threadId/messages", async (req, res) => {
   try {
     const { threadId } = req.params;
-    
+
     const messages = await sql`
       SELECT 
         m.id,
@@ -430,7 +432,7 @@ app.get("/api/threads/:threadId/messages", async (req, res) => {
       WHERE m.thread_id = ${threadId}::uuid
       ORDER BY m.created_at ASC
     `;
-    
+
     res.json(messages);
   } catch (error) {
     console.error("Error fetching messages:", error);
@@ -442,7 +444,7 @@ app.get("/api/threads/:threadId/messages", async (req, res) => {
 app.get("/api/threads/:threadId/details", async (req, res) => {
   try {
     const { threadId } = req.params;
-    
+
     const thread = await sql`
       SELECT 
         id,
@@ -453,11 +455,11 @@ app.get("/api/threads/:threadId/details", async (req, res) => {
       FROM Threads
       WHERE id = ${threadId}::uuid
     `;
-    
+
     if (thread.length === 0) {
       return res.status(404).json({ error: "Thread not found" });
     }
-    
+
     res.json(thread[0]);
   } catch (error) {
     console.error("Error fetching thread details:", error);
@@ -470,17 +472,17 @@ app.post("/api/threads/:threadId/messages", async (req, res) => {
   try {
     const { threadId } = req.params;
     const { content, userId } = req.body;
-    
+
     if (!content || !userId) {
       return res.status(400).json({ error: "Content and userId are required" });
     }
-    
+
     const newMessage = await sql`
       INSERT INTO Messages (content, user_id, thread_id)
       VALUES (${content}, ${userId}::uuid, ${threadId}::uuid)
       RETURNING id, content, created_at, user_id, thread_id
     `;
-    
+
     res.status(201).json(newMessage[0]);
   } catch (error) {
     console.error("Error creating message:", error);
