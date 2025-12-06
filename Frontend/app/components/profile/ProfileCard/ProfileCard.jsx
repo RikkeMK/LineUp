@@ -1,9 +1,13 @@
 import { useState, useEffect } from "react";
 import "./ProfileCard.css";
 
-export default function ProfileCard({ musician }) {
+export default function ProfileCard({ musician, notAMusician }) {
   const [isDesktop, setIsDesktop] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
+
+  // Determine which profile to use
+  const profile = musician || notAMusician;
+  const isMusician = !!musician;
 
   useEffect(() => {
     const checkScreenSize = () => {
@@ -16,10 +20,18 @@ export default function ProfileCard({ musician }) {
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
 
-  // Fallback to default image if profile_picture_url is null
+  // Get display name
+  const displayName = isMusician
+    ? `${profile.first_name} ${profile.last_name}`
+    : profile.company_name;
+
+  // Fallback to default image if profile_image_url is null
   const profileImage =
-    musician.profile_picture_url ||
-    `/users/${musician.first_name.toLowerCase()}.png`;
+    profile.profile_picture_url ||
+    profile.profile_image ||
+    (isMusician
+      ? `/users/${profile.first_name.toLowerCase()}.png`
+      : "/icons/company-placeholder.png");
 
   // Mobile version
   if (!isDesktop) {
@@ -55,10 +67,7 @@ export default function ProfileCard({ musician }) {
             <p>Connections</p>
           </div>
           <div className="profileCardImage">
-            <img
-              src={profileImage}
-              alt={`${musician.first_name} ${musician.last_name} profile image`}
-            />
+            <img src={profileImage} alt={`${displayName} profile image`} />
           </div>
           <div className="profileCardNotes">
             <h4>512</h4>
@@ -67,13 +76,11 @@ export default function ProfileCard({ musician }) {
         </div>
         <div className="profileCardUser">
           <div className="profileCardName">
-            <h4>
-              {musician.first_name} {musician.last_name}
-            </h4>
+            <h4>{displayName}</h4>
             <img src="/icons/verified-badge.png" alt="verified badge" />
           </div>
           <div className="profileCardBio">
-            <p>{musician.biography}</p>
+            <p>{profile.biography || profile.bio}</p>
           </div>
         </div>
         <div className="profileCardButtons">
@@ -114,10 +121,7 @@ export default function ProfileCard({ musician }) {
       {/* Customize desktop layout here */}
       <div className="profileCardLeft">
         <div className="profileCardImage">
-          <img
-            src={profileImage}
-            alt={`${musician.first_name} ${musician.last_name} profile image`}
-          />
+          <img src={profileImage} alt={`${displayName} profile image`} />
         </div>
         <div className="profileCardButtons">
           <button className="profileCardButton">Edit profile</button>
@@ -128,18 +132,16 @@ export default function ProfileCard({ musician }) {
       <div className="profileCardUser">
         <div className="profileCardUserHeader">
           <div className="profileCardName">
-            <h4>
-              {musician.first_name} {musician.last_name}
-            </h4>
+            <h4>{displayName}</h4>
             <img src="/icons/verified-badge.png" alt="verified badge" />
           </div>
           <div className="profileCardBio">
-            <p>{musician.biography}</p>
+            <p>{profile.biography || profile.bio}</p>
           </div>
         </div>
 
         <div className="profileCardAbout">
-          <p>{musician.about_me}</p>
+          <p>{profile.about_me}</p>
         </div>
       </div>
       {/* Antal connections og notes kommer senere */}
@@ -156,9 +158,9 @@ export default function ProfileCard({ musician }) {
       <div className="profileCardRight">
         <div className="profileCardWants">
           <h4>What I am looking for</h4>
-          <div className="profilePills">
-            {musician.wants &&
-              musician.wants.map((want, index) => (
+          <div className="profileCardPills">
+            {profile.wants &&
+              profile.wants.map((want, index) => (
                 <span key={index} className="pill">
                   {want}
                 </span>
@@ -167,9 +169,9 @@ export default function ProfileCard({ musician }) {
         </div>
         <div className="profileCardGenres">
           <h4>Genres</h4>
-          <div className="profilePills">
-            {musician.genres &&
-              musician.genres.map((genre, index) => (
+          <div className="profileCardPills">
+            {profile.genres &&
+              profile.genres.map((genre, index) => (
                 <span key={index} className="pill">
                   {genre}
                 </span>
