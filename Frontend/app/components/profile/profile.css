@@ -2,3 +2,79 @@
   font-family: var(--font-family);
   letter-spacing: 0.5px;
 }
+
+body {
+  margin: 0px 10px 15px 10px;
+}
+
+h2 {
+  color: var(--neutral-grey);
+}
+
+.contentWrapper {
+  background-color: var(--neutral-white);
+  width: 100vw;
+  margin-left: -10px;
+  margin-right: -10px;
+  padding: 0 10px;
+  border-radius: 50px 50px 0 0;
+}
+
+.contentToggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 30.5px;
+}
+
+.contentToggle button {
+  color: var(--neutral-grey);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  padding: 15.5px 45.5px;
+}
+
+.contentToggle button.active {
+  color: var(--neutral-black);
+}
+
+.toggleDivider {
+  height: 25px;
+  width: 1px;
+  background-color: #c9c9c9;
+  display: flex;
+  align-self: center;
+}
+
+/* .card {
+  background-color: var(--card-bg);
+}
+  
+
+.see-all {
+  background-color: var(--see-all-bg);
+} */
+
+.profilePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-transform: capitalize;
+}
+
+.pill {
+  padding: 8px 11px;
+  border-radius: 20px;
+  background-color: var(--pill-bg);
+  color: var(--neutral-white);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+@media (min-width: 768px) {
+  body {
+    margin: 0;
+  }
+}

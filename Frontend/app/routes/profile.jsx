@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
+import AboutMe from "../components/profile/AboutSection/AboutMe";
 import { supabase } from "../supabaseClient";
 // Skal muligvis ændres til MyProfile
 
@@ -54,6 +55,17 @@ const applyTheme = (themeColor) => {
 export default function Profile() {
   const [musician, setMusician] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState("about"); // "about" or "notes"
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth >= 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     async function fetchMusician() {
@@ -112,6 +124,36 @@ export default function Profile() {
   return (
     <div className="">
       <ProfileCard musician={musician} />
+
+      {!isDesktop ? (
+        // Mobile: Toggle between About Me and Notes
+        <div className="contentWrapper">
+          <div className="contentToggle">
+            <button
+              className={activeTab === "about" ? "active" : ""}
+              onClick={() => setActiveTab("about")}
+            >
+              About
+            </button>
+            <div className="toggleDivider"></div>
+            <button
+              className={activeTab === "notes" ? "active" : ""}
+              onClick={() => setActiveTab("notes")}
+            >
+              Notes
+            </button>
+          </div>
+
+          {activeTab === "about" && <AboutMe musician={musician} />}
+          {activeTab === "notes" && <div>Notes Feed kommer her...</div>}
+        </div>
+      ) : (
+        // Desktop: Show both side by side
+        <div className="desktopContent">
+          <AboutMe musician={musician} />
+          <div>Notes Feed kommer her...</div>
+        </div>
+      )}
     </div>
   );
 }
