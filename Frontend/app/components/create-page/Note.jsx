@@ -7,6 +7,22 @@ export default function Note() {
   const [tags, setTags] = useState([]);
   const [media, setMedia] = useState(null);
 
+  const tag_options = [
+    "question",
+    "concert",
+    "equipment",
+    "tutorial",
+    "music-theory",
+    "recording",
+    "guitar",
+    "singing",
+    "strings",
+    "saxophone",
+    "keys",
+    "saxophone",
+    "keys",
+  ];
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
@@ -47,6 +63,18 @@ export default function Note() {
       </article>
 
       <button>+ Add Tags</button>
+      <article className="tag-container">
+        <div>
+          <span>#question</span>
+          <button>Done</button>
+        </div>
+        <input type="text" placeholder="Search tags..." />
+        <div>
+          <span>#question</span>
+          <span>#concert</span>
+          <span>#equipment</span>
+        </div>
+      </article>
 
       <input
         className="create-input"
