@@ -42,11 +42,13 @@ export default function Request() {
     <div>
       <form className="create-page-form" onSubmit={handleSubmit}>
         <article className="people-container">
-          <div className="user">
-            <img src="/users/freja.png" alt="" />
-            <p>Freja</p>
+          <div>
+            <div className="user">
+              <img src="/users/freja.png" alt="" />
+              <p>Freja</p>
+            </div>
+            <button className="people-btn">+ Add people</button>
           </div>
-          <button className="people-btn">+ Add people</button>
         </article>
         <input
           className="create-input"

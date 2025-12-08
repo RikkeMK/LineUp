@@ -8,6 +8,8 @@ export default function Note() {
   const [media, setMedia] = useState(null);
 
   const [showTags, setShowTags] = useState(false);
+  const [showPeople, setShowPeople] = useState(false);
+  const [showMedia, setShowMedia] = useState(false);
 
   const tag_options = [
     "question",
@@ -58,14 +60,67 @@ export default function Note() {
 
   return (
     <form className="create-page-form" onSubmit={handleSubmit}>
-      <article className="people-container">
-        <div className="user">
-          <img src="/users/freja.png" alt="" />
-          <p>Freja</p>
+      {/* People */}
+      <article className={`people-container ${showPeople ? "activated" : ""}`}>
+        <div>
+          <div className="user">
+            <img src="/users/freja.png" alt="" />
+            <p>Freja</p>
+          </div>
+          {!showPeople ? (
+            <button
+              type="button"
+              className="people-btn"
+              onClick={() => setShowPeople(true)}
+            >
+              + Add people
+            </button>
+          ) : (
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={() => setShowPeople(false)}
+            >
+              Cancel
+            </button>
+          )}
         </div>
-        <button className="people-btn">+ Add people</button>
+        {showPeople && (
+          <article className="find-people-container">
+            <input type="text" placeholder="Search people..." />
+            <div className="add-people">
+              <div>
+                <img src="/users/freja.png" alt="" />
+                <p>navn</p>
+              </div>
+              <button>+</button>
+            </div>
+            <div className="add-people">
+              <div>
+                <img src="/users/freja.png" alt="" />
+                <p>navn</p>
+              </div>
+              <button>+</button>
+            </div>
+            <div className="add-people">
+              <div>
+                <img src="/users/freja.png" alt="" />
+                <p>navn</p>
+              </div>
+              <button>+</button>
+            </div>
+            <div className="add-people">
+              <div>
+                <img src="/users/freja.png" alt="" />
+                <p>navn</p>
+              </div>
+              <button>+</button>
+            </div>
+          </article>
+        )}
       </article>
 
+      {/* Tags */}
       {!showTags && (
         <article
           className={`add-tags-container ${tags.length === 0 ? "reverse" : ""}`}
@@ -138,7 +193,58 @@ export default function Note() {
         onChange={(event) => setTitle(event.target.value)}
       />
 
-      <button className="media-btn">+ Add Media</button>
+      {/* Media */}
+      <article>
+        {!showMedia && (
+          <button
+            type="button"
+            className="media-btn"
+            onClick={() => setShowMedia(true)}
+          >
+            + Add Media
+          </button>
+        )}
+
+        {showMedia && (
+          <div>
+            <input
+              type="file"
+              accept="image/*"
+              style={{ display: "none" }}
+              id="media-upload"
+              onChange={(event) => {
+                const file = event.target.files[0];
+                if (file) {
+                  setMedia(URL.createObjectURL(file));
+                  setShowMedia(true);
+                }
+              }}
+            />
+            <button
+              type="button"
+              className="media-btn"
+              onClick={() => document.getElementById("media-upload").click()}
+            >
+              + Add Media
+            </button>
+            {showMedia && media && (
+              <div className="media-preview">
+                <img src={media} alt="preview" />
+                <button
+                  className="remove-media-btn"
+                  type="button"
+                  onClick={() => {
+                    setMedia(null);
+                    setShowMedia(false);
+                  }}
+                >
+                  Remove
+                </button>
+              </div>
+            )}
+          </div>
+        )}
+      </article>
 
       <textarea
         className="input-description create-input"

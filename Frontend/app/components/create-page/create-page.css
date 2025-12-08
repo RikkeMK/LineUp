@@ -30,11 +30,11 @@
 }
 
 /* === User and add people === */
-.people-container {
+.people-container div {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 12px;
+  /* gap: 12px; */
   justify-content: space-between;
 }
 
@@ -56,6 +56,48 @@
     height: 35px;
     margin-right: 10px;
   }
+}
+/* === People === */
+.find-people-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+
+  input {
+    margin-top: 10px;
+    border: 1px solid var(--neutral-light-grey);
+    border-radius: 30px;
+    padding: 8px;
+  }
+}
+
+.add-people {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 10px;
+
+  div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  img {
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+  }
+
+  button {
+    background-color: var(--primary-color-crocus-yellow);
+    padding: 3px 10px;
+    border-radius: 50%;
+  }
+}
+
+.people-container.activated {
+  border: 1px solid var(--neutral-light-grey);
+  border-radius: 25px;
 }
 
 /* === Inputs === */
@@ -150,6 +192,20 @@
 .add-tags-container.reverse {
   flex-direction: row;
   justify-content: flex-start;
+}
+
+/* === Media === */
+.remove-media-btn {
+  background-color: var(--primary-color-crocus-yellow);
+  padding: 2px 14px;
+  border-radius: 31px;
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+}
+
+.media-preview {
+  position: relative;
 }
 
 /* === Toggle === */

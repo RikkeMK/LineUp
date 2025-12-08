@@ -22,8 +22,8 @@ app.post("/api/request", async (req, res) => {
     const {
       title,
       description,
-      media = null,
-      genres = null,
+      media,
+      genres = [],
       paid_opp = null,
       location,
     } = req.body;
@@ -44,13 +44,7 @@ app.post("/api/request", async (req, res) => {
 app.post("/api/notes", async (req, res) => {
   try {
     const user_id = "11111111-1111-1111-1111-111111111111";
-    const {
-      people = null,
-      title,
-      description,
-      media = null,
-      tags = [],
-    } = req.body;
+    const { people = null, title, description, media, tags = [] } = req.body;
 
     const note = await sql`
       INSERT INTO notes (user_id, people, title, description, media, tags)
