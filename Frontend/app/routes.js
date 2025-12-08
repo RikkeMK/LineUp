@@ -5,4 +5,4 @@ export default [
   route("create", "routes/create-page.jsx"),
 ];
 
-export default [index("routes/home.jsx")];
+
