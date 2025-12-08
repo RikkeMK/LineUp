@@ -49,7 +49,7 @@ app.post("/api/notes", async (req, res) => {
       title,
       description,
       media = null,
-      tags = null,
+      tags = [],
     } = req.body;
 
     const note = await sql`
