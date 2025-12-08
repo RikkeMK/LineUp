@@ -4,10 +4,19 @@
 }
 
 body {
-  margin: 0px 10px 15px 10px;
+  margin: 0px 10px 0px 10px;
 }
 
 h2 {
+  color: var(--neutral-black);
+  font-size: var(--h2);
+}
+
+h4 {
+  font-size: var(--body-text);
+}
+
+.aboutMeContainer h4 {
   color: var(--neutral-grey);
 }
 
@@ -32,7 +41,7 @@ h2 {
   background: none;
   border: none;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--body-text);
   padding: 15.5px 45.5px;
 }
 
@@ -47,15 +56,6 @@ h2 {
   display: flex;
   align-self: center;
 }
-
-/* .card {
-  background-color: var(--card-bg);
-}
-  
-
-.see-all {
-  background-color: var(--see-all-bg);
-} */
 
 .profilePills {
   display: flex;

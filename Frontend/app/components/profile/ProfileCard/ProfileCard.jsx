@@ -128,9 +128,9 @@ export default function ProfileCard({ musician }) {
       <div className="profileCardUser">
         <div className="profileCardUserHeader">
           <div className="profileCardName">
-            <h4>
+            <>
               {musician.first_name} {musician.last_name}
-            </h4>
+            </>
             <img src="/icons/verified-badge.png" alt="verified badge" />
           </div>
           <div className="profileCardBio">
@@ -145,17 +145,17 @@ export default function ProfileCard({ musician }) {
       {/* Antal connections og notes kommer senere */}
       {/* <div className="profileCardStats">
         <div className="profileCardConnections">
-          <h4>320</h4>
+          <>320</>
           <p>Connections</p>
         </div>
         <div className="profileCardNotes">
-          <h4>512</h4>
+          <>512</>
           <p>Notes</p>
         </div>
       </div> */}
       <div className="profileCardRight">
         <div className="profileCardWants">
-          <h4>What I am looking for</h4>
+          <>What I am looking for</>
           <div className="profilePills">
             {musician.wants &&
               musician.wants.map((want, index) => (
@@ -166,7 +166,7 @@ export default function ProfileCard({ musician }) {
           </div>
         </div>
         <div className="profileCardGenres">
-          <h4>Genres</h4>
+          <>Genres</>
           <div className="profilePills">
             {musician.genres &&
               musician.genres.map((genre, index) => (

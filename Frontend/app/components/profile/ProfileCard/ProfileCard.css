@@ -87,10 +87,6 @@
   flex: 1;
 }
 
-.profileCardHeader h4 {
-  font-size: var(--body-text);
-}
-
 .profileCardHeader p {
   font-size: 12px; /*skal det i variabler?*/
   opacity: 0.5; /* skal måske have en anden farve */
