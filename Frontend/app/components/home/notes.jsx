@@ -81,7 +81,6 @@ export default function Notes() {
     if (!tags) return [];
     if (Array.isArray(tags)) return tags;
     if (typeof tags === "object") {
-      // Handle different possible structures
       const values = Object.values(tags);
       if (values.length > 0 && Array.isArray(values[0])) {
         return values[0];
