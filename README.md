@@ -15,6 +15,7 @@ En liste og kort beskrivelse af de områder, hvor I har truffet design-beslutnin
 beslutninger
 
 Et fungerende link til jeres primære project board (eller et screenshot, hvis ikke det er offentligt tilgængeligt)
+- https://github.com/orgs/eaaa-dob-wu-e25a/projects/13 
 
 Fungerende links til:
 Et eksempel på et af jeres GitHub issues, der illustrerer analyse og planlægning af en feature eller user story
