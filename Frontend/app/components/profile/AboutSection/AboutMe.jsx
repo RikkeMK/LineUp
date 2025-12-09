@@ -18,7 +18,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="wants">
-        <h2>What I am looking for</h2>
+        <h4>What I am looking for</h4>
         <div className="profilePills aboutMeContent">
           {musician.wants && musician.wants.length > 0 ? (
             musician.wants.map((want, index) => (
@@ -33,7 +33,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="genres">
-        <h2>Genres</h2>
+        <h4>Genres</h4>
         <div className="profilePills aboutMeContent">
           {musician.genres && musician.genres.length > 0 ? (
             musician.genres.map((genre, index) => (
@@ -48,7 +48,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="reviews">
-        <h2>Reviews</h2>
+        <h4>Reviews</h4>
         <div className="reviewList aboutMeContent">
           <div className="reviewListHeader">
             <div className="reviewRating">
@@ -148,7 +148,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="soMe">
-        <h2>Social Media</h2>
+        <h4>Social Media</h4>
         <div className="soMeIcons aboutMeContent">
           <img src="/icons/instagram.png" alt="Instagram logo" />
           <img src="/icons/x.png" alt="X logo" />
@@ -159,7 +159,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="artists">
-        <h2>Artists I like</h2>
+        <h4>Artists I like</h4>
         <div className="artistList aboutMeContent">
           <div className="artistIcons">
             <img src="/artists/hayley-williams.png" alt="Hayley Williams" />
@@ -172,7 +172,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="myMusic">
-        <h2>My Music</h2>
+        <h4>My Music</h4>
         <div className="spotifyPlaylist aboutMeContent">
           <div className="spotifyHeader">
             <div className="playlistCover">
@@ -245,7 +245,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="videos">
-        <h2>Videos</h2>
+        <h4>Videos</h4>
         <div className="videoList aboutMeContent">
           <div className="videoItem">
             <img src="/post-videos/outside-concert.png" alt="Outside concert" />
@@ -261,7 +261,7 @@ export default function AboutMe({ musician }) {
       </div>
 
       <div className="pastCollabs">
-        <h2>Past Collaborations</h2>
+        <h4>Past Collaborations</h4>
         <div className="collabList aboutMeContent">
           <div className="collabItem">
             <img src="/users/victorCollab.png" alt="Victor Collaboration" />
@@ -277,6 +277,45 @@ export default function AboutMe({ musician }) {
       </div>
 
       {/* Questions + Ask me a question input */}
+      <div className="questions">
+        <h4>Questions</h4>
+        <div className="questionList aboutMeContent">
+          <div className="questionItem">
+            <p className="question">
+              What do you do when you’re not making music?
+            </p>
+            <p className="answer">
+              Skate / Read / Cook / Scroll TikTok for ‘inspiration’ 😂
+            </p>
+          </div>
+          <div className="questionItem">
+            <p className="question">What’s your go-to comfort song? </p>
+            <p className="answer">“Good News” – Mac Miller </p>
+          </div>
+          <div className="questionItem">
+            <p className="question">Hidden talent? </p>
+            <p className="answer">Make a mean grilled cheese </p>
+          </div>
+          <div className="questionItem">
+            <p className="question">Biggest musical influence? </p>
+            <p className="answer">My grandma’s vinyl collection </p>
+          </div>
+          <div className="questionItem">
+            <p className="question">One thing on your bucket list? </p>
+            <p className="answer">Play a rooftop show </p>
+          </div>
+        </div>
+      </div>
+      <div className="askQuestion">
+        <h2>Ask me a question</h2>
+        <div className="askQuestionInputWrapper">
+          <input type="text" placeholder="Type your question here..." />
+          <div className="sendButton">
+            {" "}
+            <img className="sendIcon" src="/icons/send.svg" alt="Send" />
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -147,11 +147,11 @@ export default function ProfileCard({ musician, notAMusician }) {
       {/* Antal connections og notes kommer senere */}
       {/* <div className="profileCardStats">
         <div className="profileCardConnections">
-          <h4>320</h4>
+          <>320</>
           <p>Connections</p>
         </div>
         <div className="profileCardNotes">
-          <h4>512</h4>
+          <>512</>
           <p>Notes</p>
         </div>
       </div> */}
