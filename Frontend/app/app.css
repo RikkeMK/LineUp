@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
 
 @theme {
   --font-sans:
@@ -41,7 +42,7 @@ body {
   --h1: 24px;
   --h2: 20px;
   --h3: 18px;
-  --body-text: 16px; 
+  --body-text: 16px;
 
   --spacing-xxxs-spacing: 2;
   --spacing-xxs-spacing: 5;

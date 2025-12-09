@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
+import AboutMe from "../components/profile/AboutSection/AboutMe";
 import { supabase } from "../supabaseClient";
 import NotesFeed from "../components/profile/NotesFeed/NotesFeed";
 // Skal muligvis ændres til MyProfile
@@ -57,6 +58,17 @@ export default function Profile() {
   const [userType, setUserType] = useState(null);
   const [userId, setUserId] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [activeTab, setActiveTab] = useState("about"); // "about" or "notes"
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
+
+  useEffect(() => {
+    const handleResize = () => {
+      setIsDesktop(window.innerWidth >= 768);
+    };
+
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     async function fetchProfile() {
@@ -147,7 +159,37 @@ export default function Profile() {
       {userType === "musician" && (
         <>
           <ProfileCard musician={profile} />
-          <NotesFeed userId={profile.musician_id} />
+          {!isDesktop ? (
+            // Mobile: Toggle between About Me and Notes
+            <div className="contentWrapper">
+              <div className="contentToggle">
+                <button
+                  className={activeTab === "about" ? "active" : ""}
+                  onClick={() => setActiveTab("about")}
+                >
+                  About
+                </button>
+                <div className="toggleDivider"></div>
+                <button
+                  className={activeTab === "notes" ? "active" : ""}
+                  onClick={() => setActiveTab("notes")}
+                >
+                  Notes
+                </button>
+              </div>
+
+              {activeTab === "about" && <AboutMe musician={profile} />}
+              {activeTab === "notes" && (
+                <NotesFeed userId={profile.musician_id} />
+              )}
+            </div>
+          ) : (
+            // Desktop: Show both side by side
+            <div className="desktopContent">
+              <AboutMe musician={profile} />
+              <NotesFeed userId={profile.musician_id} />
+            </div>
+          )}
         </>
       )}
       {userType === "not_a_musician" && (

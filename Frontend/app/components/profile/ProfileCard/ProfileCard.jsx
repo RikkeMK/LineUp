@@ -67,10 +67,7 @@ export default function ProfileCard({ musician, notAMusician }) {
             <p>Connections</p>
           </div>
           <div className="profileCardImage">
-            <img
-              src={profileImage}
-              alt={`${musician.first_name} ${musician.last_name} profile image`}
-            />
+            <img src={profileImage} alt={`${displayName} profile image`} />
           </div>
           <div className="profileCardNotes">
             <h4>512</h4>
@@ -124,10 +121,7 @@ export default function ProfileCard({ musician, notAMusician }) {
       {/* Customize desktop layout here */}
       <div className="profileCardLeft">
         <div className="profileCardImage">
-          <img
-            src={profileImage}
-            alt={`${musician.first_name} ${musician.last_name} profile image`}
-          />
+          <img src={profileImage} alt={`${displayName} profile image`} />
         </div>
         <div className="profileCardButtons">
           <button className="profileCardButton">Edit profile</button>

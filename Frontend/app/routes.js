@@ -5,4 +5,3 @@ export default [
   route("profile", "routes/profile.jsx"),
   route("create", "routes/create-page.jsx"),
 ];
-
