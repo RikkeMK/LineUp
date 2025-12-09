@@ -21,4 +21,4 @@ Et eksempel på et af jeres GitHub issues, der illustrerer analyse og planlægni
 Et eksempel på et af jeres pull requests, der viser konstruktiv feedback og forbedringer på en feature
 Et diagram over jeres databasestruktur (ER-diagram eller lignende) samt en kort beskrivelse af jeres datamodellering og relevante overvejelser (og eventuelle fortrydelser)
 
-Post-mortem: En kort opsummering og refleksion over hvad har fungeret godt i projektet, og hvad I ville gøre anderledes hvis I skulle lave projektet igen — både i forhold til tekniske valg, samarbejde og projektstyring.
+Post-mortem: En kort opsummering og refleksion over hvad har fungeret godt i projektet, og hvad I ville gøre anderledes hvis I skulle lave projektet igen — både i forhold til tekniske valg, samarbejde og projektstyring. (kom evt ind på brugen af LLMér både som enkelt person og som team)
