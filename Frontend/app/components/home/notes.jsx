@@ -1,11 +1,14 @@
-"use client";
-
 import { useState, useEffect } from "react";
+import { FaHeart, FaRegHeart, FaRegComment } from "react-icons/fa";
+import { SlActionRedo } from "react-icons/sl";
+import { BsThreeDots } from "react-icons/bs";
+import "./notes.css";
 
 export default function Notes() {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [likedNotes, setLikedNotes] = useState(new Set());
 
   useEffect(() => {
     fetchNotes();
@@ -21,7 +24,8 @@ export default function Notes() {
       }
 
       const data = await response.json();
-      setNotes(data);
+      console.log("Notes data:", data);
+      setNotes(data.slice(0, 5));
     } catch (err) {
       setError(err.message);
       console.error("Error fetching notes:", err);
@@ -30,49 +34,175 @@ export default function Notes() {
     }
   };
 
+  const getAuthorNames = (people) => {
+    if (!people) return [];
+
+    if (Array.isArray(people) && people.length > 0) {
+      return people;
+    }
+
+    if (typeof people === "object" && !Array.isArray(people)) {
+      if (people.friends && people.friends.length > 0) {
+        return people.friends;
+      }
+      if (people.people && people.people.length > 0) {
+        return people.people;
+      }
+      const firstKey = Object.keys(people)[0];
+      if (
+        firstKey &&
+        Array.isArray(people[firstKey]) &&
+        people[firstKey].length > 0
+      ) {
+        return people[firstKey];
+      }
+    }
+
+    return [];
+  };
+
+  // This is just placeholder data until we get more concrete/non-volatile data for our presentation
+  const getAvatarForName = (name) => {
+    const avatarMap = {
+      John: "/users/david.png",
+      Maria: "/users/felipe.png",
+      Jonas: "/users/peter.png",
+      Lars: "/users/lina.png",
+    };
+    return avatarMap[name] || "/users/default-avatar.jpg";
+  };
+
+  const getAuthorName = (people) => {
+    const names = getAuthorNames(people);
+    return names.length > 0 ? names.join(", ") : "Unknown";
+  };
+
+  const getTags = (tags) => {
+    if (!tags) return [];
+    if (Array.isArray(tags)) return tags;
+    if (typeof tags === "object") {
+      // Handle different possible structures
+      const values = Object.values(tags);
+      if (values.length > 0 && Array.isArray(values[0])) {
+        return values[0];
+      }
+      return values;
+    }
+    return [];
+  };
+
+  const toggleLike = (noteId) => {
+    setLikedNotes((prev) => {
+      const newLikes = new Set(prev);
+      if (newLikes.has(noteId)) {
+        newLikes.delete(noteId);
+      } else {
+        newLikes.add(noteId);
+      }
+      return newLikes;
+    });
+  };
+
   if (loading) {
     return (
-      <div className="flex justify-center items-center p-8">
-        <p className="text-gray-500">Loading notes...</p>
+      <div className="notes-loading">
+        <p>Loading notes...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex justify-center items-center p-8">
-        <p className="text-red-500">Error: {error}</p>
+      <div className="notes-error">
+        <p>Error: {error}</p>
       </div>
     );
   }
 
   if (notes.length === 0) {
     return (
-      <div className="flex justify-center items-center p-8">
-        <p className="text-gray-500">No notes found</p>
+      <div className="notes-empty">
+        <p>No notes found</p>
       </div>
     );
   }
 
   return (
-    <div className="space-y-4 p-4">
-      <h2 className="text-2xl font-bold mb-4">Notes</h2>
-      {notes.map((note) => (
-        <div
-          key={note.note_id}
-          className="bg-white shadow rounded-lg p-6 border border-gray-200"
-        >
-          <div className="mb-2">
-            <p className="text-sm text-gray-500">
-              {new Date(note.created_at).toLocaleDateString()} at{" "}
-              {new Date(note.created_at).toLocaleTimeString()}
-            </p>
+    <div className="notes-container">
+      {notes.map((note) => {
+        const authorNames = getAuthorNames(note.people);
+        const tags = getTags(note.tags);
+        return (
+          <div key={note.id} className="note-card">
+            <div className="note-content">
+              <div className="note-author">
+                <div className="author-info">
+                  <div className="author-avatars">
+                    {authorNames.map((name, index) => (
+                      <img
+                        key={index}
+                        src={getAvatarForName(name)}
+                        alt={name}
+                        className="author-avatar"
+                        style={{ zIndex: authorNames.length - index }}
+                      />
+                    ))}
+                  </div>
+                  <span className="author-name">
+                    {getAuthorName(note.people)}
+                  </span>
+                  {tags.length > 0 && (
+                    <div className="tags-container">
+                      {tags.map((tag, index) => (
+                        <span key={index} className="tag-bubble">
+                          #{tag}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+                <button className="options-button">
+                  <BsThreeDots />
+                </button>
+              </div>
+              <div className="note-header">
+                <h3 className="note-title">{note.title}</h3>
+                {/* My thought is that we create an "image" column in supabase, so that way we can conditionally only render images on the posts that have them */}
+                {note.image && (
+                  <img
+                    src={note.image}
+                    alt={note.title}
+                    className="note-image"
+                  />
+                )}
+              </div>
+
+              <div className="note-description">
+                <p>{note.description}</p>
+              </div>
+              <div className="note-actions">
+                <button
+                  className="action-button"
+                  onClick={() => toggleLike(note.id)}
+                >
+                  {likedNotes.has(note.id) ? (
+                    <FaHeart className="action-icon liked" />
+                  ) : (
+                    <FaRegHeart className="action-icon" />
+                  )}
+                  <span className="action-count">{note.likes || 0}</span>
+                </button>
+                <button className="action-button">
+                  <FaRegComment className="action-icon" />
+                </button>
+                <button className="action-button">
+                  <SlActionRedo className="action-icon" />
+                </button>
+              </div>
+            </div>
           </div>
-          <div className="prose max-w-none">
-            <p className="text-gray-800">{note.content}</p>
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
