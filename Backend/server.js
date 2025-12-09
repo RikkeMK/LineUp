@@ -16,6 +16,92 @@ app.get("/", async (req, res) => {
   res.json({ message: "Server is running!" });
 });
 
+// === NOTES ENDPOINT ===
+// -- POST /api/notes
+// -- Creates new notes in the database.
+app.post("/api/notes", async (req, res) => {
+  try {
+    // Temporary hardcoded user_id
+    const user_id = "11111111-1111-1111-1111-111111111111";
+    const { people = null, title, description, media, tags = [] } = req.body;
+
+    // Required
+    if (!title || !description) {
+      return res.status(400).json({
+        error: "Title, description, and location are required.",
+      });
+    }
+
+    // Validate
+    if (title.trim().length === 0) {
+      return res.status(400).json({ error: "Title cannot be empty." });
+    }
+    if (description.trim().length === 0) {
+      return res.status(400).json({ error: "Description cannot be empty." });
+    }
+
+    // -- Create request
+    const note = await sql`
+      INSERT INTO notes (user_id, people, title, description, media, tags)
+      VALUES (${user_id}, ${people}, ${title}, ${description}, ${media}, ${tags})
+      RETURNING *
+    `;
+
+    res.json(note[0]);
+  } catch (error) {
+    console.log("Error creating note:", error);
+    res.status(500).json({ error: "Failed to create note" });
+  }
+});
+
+// === REQUESTS ENDPOINT ===
+// -- POST /api/request
+// -- Creates new requests in the database.
+app.post("/api/request", async (req, res) => {
+  try {
+    // Temporary hardcoded user_id
+    const user_id = "11111111-1111-1111-1111-111111111111";
+    const {
+      title,
+      description,
+      media,
+      genres = [],
+      paid_opp = null,
+      location,
+    } = req.body;
+
+    // Require
+    if (!title || !description || !location) {
+      return res.status(400).json({
+        error: "Title, description, and location are required.",
+      });
+    }
+
+    // Validate
+    if (title.trim().length === 0) {
+      return res.status(400).json({ error: "Title cannot be empty." });
+    }
+    if (description.trim().length === 0) {
+      return res.status(400).json({ error: "Description cannot be empty." });
+    }
+    if (location.trim().length === 0) {
+      return res.status(400).json({ error: "Location cannot be empty." });
+    }
+
+    // -- Create request
+    const request = await sql`
+      INSERT INTO requests (user_id, title, description, media, genres, location, paid_opp)
+      VALUES (${user_id}, ${title}, ${description}, ${media}, ${genres}, ${location}, ${paid_opp})
+      RETURNING *
+    `;
+
+    res.json(request[0]);
+  } catch (error) {
+    console.log("Error creating request:", error);
+    res.status(500).json({ error: "Failed to create request" });
+  }
+});
+
 // GET /api/users/:id
 // Retrieves a user by their UUID from the users table.
 // Validates the ID format before querying the database.
@@ -324,7 +410,7 @@ app.get("/api/users", async (req, res) => {
         'musician' as user_type
       FROM musician m
     `;
-    
+
     const nonMusicians = await sql`
       SELECT 
         n.not_a_musician_id as id,
@@ -333,7 +419,7 @@ app.get("/api/users", async (req, res) => {
         'not_a_musician' as user_type
       FROM not_a_musician n
     `;
-    
+
     const allUsers = [...musicians, ...nonMusicians];
     res.json(allUsers);
   } catch (err) {
@@ -346,7 +432,7 @@ app.get("/api/users", async (req, res) => {
 app.post("/api/threads", async (req, res) => {
   try {
     const { userId1, userId2, nameUser1, nameUser2 } = req.body;
-    
+
     // - Check if thread already exists between these users
     const existingThread = await sql`
       SELECT * FROM Threads
@@ -354,18 +440,18 @@ app.post("/api/threads", async (req, res) => {
          OR (user_id1 = ${userId2}::uuid AND user_id2 = ${userId1}::uuid)
       LIMIT 1
     `;
-    
+
     if (existingThread.length > 0) {
       return res.json(existingThread[0]);
     }
-    
+
     // - Create new thread
     const newThread = await sql`
       INSERT INTO Threads (user_id1, user_id2, name_user1, name_user2)
       VALUES (${userId1}::uuid, ${userId2}::uuid, ${nameUser1}, ${nameUser2})
       RETURNING *
     `;
-    
+
     res.json(newThread[0]);
   } catch (err) {
     console.error("Error creating thread:", err);
@@ -377,7 +463,7 @@ app.post("/api/threads", async (req, res) => {
 app.get("/api/threads/:userId", async (req, res) => {
   try {
     const { userId } = req.params;
-    
+
     const threads = await sql`
       SELECT 
         t.id,
@@ -406,7 +492,7 @@ app.get("/api/threads/:userId", async (req, res) => {
       WHERE t.user_id1 = ${userId}::uuid OR t.user_id2 = ${userId}::uuid
       ORDER BY m.created_at DESC NULLS LAST
     `;
-    
+
     res.json(threads);
   } catch (error) {
     console.error("Error fetching threads:", error);
@@ -418,7 +504,7 @@ app.get("/api/threads/:userId", async (req, res) => {
 app.get("/api/threads/:threadId/messages", async (req, res) => {
   try {
     const { threadId } = req.params;
-    
+
     const messages = await sql`
       SELECT 
         m.id,
@@ -430,7 +516,7 @@ app.get("/api/threads/:threadId/messages", async (req, res) => {
       WHERE m.thread_id = ${threadId}::uuid
       ORDER BY m.created_at ASC
     `;
-    
+
     res.json(messages);
   } catch (error) {
     console.error("Error fetching messages:", error);
@@ -442,7 +528,7 @@ app.get("/api/threads/:threadId/messages", async (req, res) => {
 app.get("/api/threads/:threadId/details", async (req, res) => {
   try {
     const { threadId } = req.params;
-    
+
     const thread = await sql`
       SELECT 
         id,
@@ -453,11 +539,11 @@ app.get("/api/threads/:threadId/details", async (req, res) => {
       FROM Threads
       WHERE id = ${threadId}::uuid
     `;
-    
+
     if (thread.length === 0) {
       return res.status(404).json({ error: "Thread not found" });
     }
-    
+
     res.json(thread[0]);
   } catch (error) {
     console.error("Error fetching thread details:", error);
@@ -470,17 +556,17 @@ app.post("/api/threads/:threadId/messages", async (req, res) => {
   try {
     const { threadId } = req.params;
     const { content, userId } = req.body;
-    
+
     if (!content || !userId) {
       return res.status(400).json({ error: "Content and userId are required" });
     }
-    
+
     const newMessage = await sql`
       INSERT INTO Messages (content, user_id, thread_id)
       VALUES (${content}, ${userId}::uuid, ${threadId}::uuid)
       RETURNING id, content, created_at, user_id, thread_id
     `;
-    
+
     res.status(201).json(newMessage[0]);
   } catch (error) {
     console.error("Error creating message:", error);
