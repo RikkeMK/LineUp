@@ -3,6 +3,7 @@ import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
 import AboutMe from "../components/profile/AboutSection/AboutMe";
 import { supabase } from "../supabaseClient";
+import NotesFeed from "../components/profile/NotesFeed/NotesFeed";
 // Skal muligvis ændres til MyProfile
 
 // Define theme styles as CSS variables for easy application of themes on the profile page
@@ -67,7 +68,9 @@ const applyTheme = (themeColor) => {
 };
 
 export default function Profile() {
-  const [musician, setMusician] = useState(null);
+  const [profile, setProfile] = useState(null);
+  const [userType, setUserType] = useState(null);
+  const [userId, setUserId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("about"); // "about" or "notes"
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
@@ -82,11 +85,11 @@ export default function Profile() {
   }, []);
 
   useEffect(() => {
-    async function fetchMusician() {
+    async function fetchProfile() {
       try {
-        // TEMPORARY: Skip auth and fetch first musician from database
-        const { data, error } = await supabase
-          .from("musician")
+        // TEMPORARY: Skip auth and fetch first user from database
+        const { data: userData, error: userError } = await supabase
+          .from("users")
           .select("*")
           .limit(1)
           .single();
@@ -103,19 +106,49 @@ export default function Profile() {
         //   return;
         // }
 
-        // // Fetch musician profile
-        // const { data, error } = await supabase
-        //   .from("musician")
-        //   .select("*")
-        //   .eq("musician_id", user.id)
-        //   .single();
+        if (userError) {
+          console.error("Error fetching user:", userError);
+          setLoading(false);
+          return;
+        }
 
-        if (error) {
-          console.error("Error fetching musician:", error);
-        } else if (data) {
-          console.log("Fetched musician data:", data);
-          setMusician(data);
-          applyTheme(data.theme);
+        setUserId(userData.user_id);
+        setUserType(userData.user_type);
+
+        // Fetch profile based on user_type
+        let profileData = null;
+
+        if (userData.user_type === "musician") {
+          const { data, error } = await supabase
+            .from("musician")
+            .select("*")
+            .eq("musician_id", userData.user_id)
+            .single();
+
+          if (error) {
+            console.error("Error fetching musician profile:", error);
+          } else if (data) {
+            console.log("Fetched musician data:", data);
+            profileData = data;
+          }
+        } else if (userData.user_type === "not_a_musician") {
+          const { data, error } = await supabase
+            .from("not_a_musician")
+            .select("*")
+            .eq("not_a_musician_id", userData.user_id)
+            .single();
+
+          if (error) {
+            console.error("Error fetching not_a_musician profile:", error);
+          } else if (data) {
+            console.log("Fetched not_a_musician data:", data);
+            profileData = data;
+          }
+        }
+
+        if (profileData) {
+          setProfile(profileData);
+          applyTheme(profileData.theme);
         }
       } catch (error) {
         console.error("Error:", error);
@@ -124,49 +157,60 @@ export default function Profile() {
       }
     }
 
-    fetchMusician();
+    fetchProfile();
   }, []);
 
   if (loading) {
     return <div>Loading...</div>;
   }
 
-  if (!musician) {
-    return <div>No musician profile found</div>;
+  if (!profile) {
+    return <div>No profile found</div>;
   }
 
   return (
     <div className="">
-      <ProfileCard musician={musician} />
+      {userType === "musician" && (
+        <>
+          <ProfileCard musician={profile} />
+          {!isDesktop ? (
+            // Mobile: Toggle between About Me and Notes
+            <div className="contentWrapper">
+              <div className="contentToggle">
+                <button
+                  className={activeTab === "about" ? "active" : ""}
+                  onClick={() => setActiveTab("about")}
+                >
+                  About
+                </button>
+                <div className="toggleDivider"></div>
+                <button
+                  className={activeTab === "notes" ? "active" : ""}
+                  onClick={() => setActiveTab("notes")}
+                >
+                  Notes
+                </button>
+              </div>
 
-      {!isDesktop ? (
-        // Mobile: Toggle between About Me and Notes
-        <div className="contentWrapper">
-          <div className="contentToggle">
-            <button
-              className={activeTab === "about" ? "active" : ""}
-              onClick={() => setActiveTab("about")}
-            >
-              About
-            </button>
-            <div className="toggleDivider"></div>
-            <button
-              className={activeTab === "notes" ? "active" : ""}
-              onClick={() => setActiveTab("notes")}
-            >
-              Notes
-            </button>
-          </div>
-
-          {activeTab === "about" && <AboutMe musician={musician} />}
-          {activeTab === "notes" && <div>Notes Feed kommer her...</div>}
-        </div>
-      ) : (
-        // Desktop: Show both side by side
-        <div className="desktopContent">
-          <AboutMe musician={musician} />
-          <div>Notes Feed kommer her...</div>
-        </div>
+              {activeTab === "about" && <AboutMe musician={profile} />}
+              {activeTab === "notes" && (
+                <NotesFeed userId={profile.musician_id} />
+              )}
+            </div>
+          ) : (
+            // Desktop: Show both side by side
+            <div className="desktopContent">
+              <AboutMe musician={profile} />
+              <NotesFeed userId={profile.musician_id} />
+            </div>
+          )}
+        </>
+      )}
+      {userType === "not_a_musician" && (
+        <>
+          <ProfileCard notAMusician={profile} />
+          {/* TODO: Add not_a_musician specific components here */}
+        </>
       )}
     </div>
   );

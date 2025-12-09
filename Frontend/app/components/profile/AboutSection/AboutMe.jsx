@@ -8,7 +8,7 @@ export default function AboutMe({ musician }) {
   return (
     <div className="aboutMeContainer">
       <div className="aboutMe">
-        <h4>About Me</h4>
+        <h2>About me</h2>
         <div className="aboutMeContent">
           <p>
             {musician.about_me ||
