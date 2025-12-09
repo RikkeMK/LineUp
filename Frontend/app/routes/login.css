@@ -1,0 +1,213 @@
+/* ========================================
+   LOGIN PAGE STYLES
+   ======================================== */
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+.login-container {
+  width: 100%;
+  height: 852px;
+  position: relative;
+  border-radius: 56px;
+  background-color: var(--neutral-white);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ========================================
+   FORM WRAPPER
+   ======================================== */
+.loginParent {
+  width: 100%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+  font-size: var(--body-text);
+  color: var(--primary-color-blackberry-harvest);
+  font-family: var(--font-family);
+}
+
+/* ========================================
+   HEADING
+   ======================================== */
+.login {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--h1);
+  letter-spacing: 0.01em;
+  line-height: 24px;
+  font-family: Inter;
+}
+
+/* ========================================
+   FORM SECTIONS
+   ======================================== */
+.frameParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  color: var(--neutral-grey);
+}
+
+.frameGroup {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+}
+
+/* ========================================
+   INPUT FIELDS
+   ======================================== */
+.enterYourEmailWrapper {
+  width: 260px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px;
+}
+
+.enterYourEmail {
+  position: relative;
+  letter-spacing: 0.5px;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  font-family: var(--font-family);
+  text-align: center;
+}
+
+.enterYourEmail::placeholder {
+  color: var(--neutral-grey);
+  text-align: center;
+}
+
+/* ========================================
+   PRIMARY BUTTON & DIVIDER
+   ======================================== */
+.buttonYellowParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--neutral-black);
+}
+
+.buttonYellow {
+  height: 34px;
+  border-radius: 400px;
+  background-color: var(--primary-color-crocus-yellow);
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.buttonYellow:hover {
+  opacity: 0.9;
+}
+
+.or {
+  align-self: stretch;
+  position: relative;
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+}
+
+/* ========================================
+   ALTERNATIVE SIGN IN BUTTONS
+   ======================================== */
+.alternativeSignUp {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  color: var(--neutral-black);
+  font-family: var(--font-family);
+}
+
+.buttonYellow2 {
+  width: 240px;
+  border-radius: 400px;
+  border: 1px solid var(--neutral-black);
+  background-color: var(--neutral-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.buttonYellow2:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+/* ========================================
+   SIGN UP LINK
+   ======================================== */
+.dontHaveAnContainer {
+  width: 260px;
+  position: relative;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: var(--neutral-black);
+}
+
+.dontHaveAnContainer2 {
+  width: 100%;
+}
+
+.signUp {
+  color: var(--accent-success);
+}
+
+/* ========================================
+   ERROR MESSAGES
+   ======================================== */
+.form-error {
+  margin-top: 0.25rem;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--accent-error);
+  text-align: center;
+}
+
+.error-general {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--accent-error);
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: rgba(255, 0, 0, 0.05);
+  width: 260px;
+}
