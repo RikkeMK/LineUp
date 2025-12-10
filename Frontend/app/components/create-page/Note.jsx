@@ -5,7 +5,7 @@ export default function Note() {
   const [description, setDescription] = useState("");
   const [people, setPeople] = useState([]);
   const [tags, setTags] = useState([]);
-  const [media, setMedia] = useState(null);
+  const [media, setMedia] = useState();
 
   const [showTags, setShowTags] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
@@ -130,10 +130,11 @@ export default function Note() {
               <div key={tag}>
                 <span className="tag">#{tag}</span>
                 <button
+                  className="close-btn"
                   type="button"
                   onClick={() => setTags(tags.filter((item) => item !== tag))}
                 >
-                  ×
+                  <img src="/icons/close-btn.png" alt="" />
                 </button>
               </div>
             ))}
@@ -156,10 +157,11 @@ export default function Note() {
                     #{tag}
                   </span>
                   <button
+                    className="close-btn"
                     type="button"
                     onClick={() => setTags(tags.filter((item) => item !== tag))}
                   >
-                    ×
+                    <img src="/icons/close-btn.png" alt="" />
                   </button>
                 </div>
               ))}
