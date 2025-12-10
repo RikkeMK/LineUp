@@ -79,6 +79,36 @@ h3 {
   line-height: 100%;
 }
 
+/* Fælles options menu styling */
+.optionsItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 100%;
+}
+
+.optionsItem img {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+.optionsItem:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.optionsDivider {
+  height: 1px;
+  background-color: var(--neutral-white);
+}
+
 @media (min-width: 768px) {
   body {
     margin: 0;

@@ -50,12 +50,12 @@ export default function ProfileCard({ musician, notAMusician }) {
           {optionsOpen && (
             <div className="optionsMenu" role="menu">
               <button type="button" className="optionsItem" role="menuitem">
-                <img src="/icons/saved.png" alt="" />
+                <img src="/icons/savedProfile.svg" alt="saved profile" />
                 Saved
               </button>
               <div className="optionsDivider"></div>
               <button type="button" className="optionsItem" role="menuitem">
-                <img src="/icons/hourglass.png" alt="" />
+                <img src="/icons/archived.svg" alt="archived profile" />
                 Archived
               </button>
             </div>
@@ -107,12 +107,12 @@ export default function ProfileCard({ musician, notAMusician }) {
         {optionsOpen && (
           <div className="optionsMenu" role="menu">
             <button type="button" className="optionsItem" role="menuitem">
-              <img src="/icons/saved.png" alt="" />
+              <img src="/icons/savedProfile.svg" alt="saved profile" />
               Saved
             </button>
             <div className="optionsDivider"></div>
             <button type="button" className="optionsItem" role="menuitem">
-              <img src="/icons/hourglass.png" alt="" />
+              <img src="/icons/archived.svg" alt="archived profile" />
               Archived
             </button>
           </div>
@@ -120,62 +120,66 @@ export default function ProfileCard({ musician, notAMusician }) {
       </div>
       {/* Customize desktop layout here */}
       <div className="profileCardLeft">
-        <div className="profileCardImage">
-          <img src={profileImage} alt={`${displayName} profile image`} />
+        <div className="profileCardUser">
+          <div className="profileCardImage">
+            <img src={profileImage} alt={`${displayName} profile image`} />
+          </div>
+          <div className="profileCardStats">
+            <div className="profileCardConnections">
+              <h4>320</h4>
+              <p>Connections</p>
+            </div>
+            <div className="profileCardNotes">
+              <h4>512</h4>
+              <p>Notes</p>
+            </div>
+          </div>
+          <div className="profileCardButtons">
+            <button className="profileCardButton">Edit profile</button>
+            <button className="profileCardButton">Share profile</button>
+          </div>
         </div>
-        <div className="profileCardButtons">
-          <button className="profileCardButton">Edit profile</button>
-          <button className="profileCardButton">Share profile</button>
+
+        <div className="profileCardUserInfo">
+          <div className="profileCardUserHeader">
+            <div className="profileCardName">
+              <strong>{displayName}</strong>
+              <img src="/icons/verified-badge.png" alt="verified badge" />
+            </div>
+            <div className="profileCardBio">
+              <p>{profile.biography || profile.bio}</p>
+            </div>
+          </div>
+
+          <div className="profileCardAbout">
+            <p>{profile.about_me}</p>
+          </div>
         </div>
       </div>
 
-      <div className="profileCardUser">
-        <div className="profileCardUserHeader">
-          <div className="profileCardName">
-            <h4>{displayName}</h4>
-            <img src="/icons/verified-badge.png" alt="verified badge" />
-          </div>
-          <div className="profileCardBio">
-            <p>{profile.biography || profile.bio}</p>
-          </div>
-        </div>
-
-        <div className="profileCardAbout">
-          <p>{profile.about_me}</p>
-        </div>
-      </div>
-      {/* Antal connections og notes kommer senere */}
-      {/* <div className="profileCardStats">
-        <div className="profileCardConnections">
-          <>320</>
-          <p>Connections</p>
-        </div>
-        <div className="profileCardNotes">
-          <>512</>
-          <p>Notes</p>
-        </div>
-      </div> */}
       <div className="profileCardRight">
-        <div className="profileCardWants">
-          <h4>What I am looking for</h4>
-          <div className="profileCardPills">
-            {profile.wants &&
-              profile.wants.map((want, index) => (
-                <span key={index} className="pill">
-                  {want}
-                </span>
-              ))}
+        <div className="profileCardRightTop">
+          <div className="profileCardWants">
+            <h4>What I am looking for</h4>
+            <div className="profileCardPills profilePills">
+              {profile.wants &&
+                profile.wants.map((want, index) => (
+                  <span key={index} className="pill">
+                    {want}
+                  </span>
+                ))}
+            </div>
           </div>
-        </div>
-        <div className="profileCardGenres">
-          <h4>Genres</h4>
-          <div className="profileCardPills">
-            {profile.genres &&
-              profile.genres.map((genre, index) => (
-                <span key={index} className="pill">
-                  {genre}
-                </span>
-              ))}
+          <div className="profileCardGenres">
+            <h4>Genres</h4>
+            <div className="profileCardPills profilePills">
+              {profile.genres &&
+                profile.genres.map((genre, index) => (
+                  <span key={index} className="pill">
+                    {genre}
+                  </span>
+                ))}
+            </div>
           </div>
         </div>
         <div className="profileCardSoMe">

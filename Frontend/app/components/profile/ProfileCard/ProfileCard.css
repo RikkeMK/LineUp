@@ -10,7 +10,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  position: relative; /* anchor options menu */
   gap: 15px;
 }
 
@@ -19,21 +18,18 @@
   width: 22px;
   top: 0;
   right: 0;
-  margin: 20px 30px 0 0;
+  margin: 20px 40px 0 0;
   cursor: pointer;
 }
 
 .optionsTrigger {
-  background: transparent;
-  border: none;
-  padding: 0;
   cursor: pointer;
 }
 
 .optionsMenu {
   position: absolute;
   top: 25px;
-  right: 0;
+  right: -10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -44,34 +40,6 @@
   opacity: 0.98;
   color: var(--neutral-white);
   z-index: 20;
-}
-
-.optionsItem {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  text-align: left;
-  background: transparent;
-  border: none;
-  color: inherit;
-  font-size: 14px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.optionsItem img {
-  width: 11.67px;
-  height: 15px;
-  margin-right: 8px;
-}
-
-.optionsItem:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.optionsDivider {
-  height: 1px;
-  background-color: var(--neutral-white);
 }
 
 .profileCardHeader {
@@ -116,9 +84,9 @@
 }
 
 .profileCardBio {
-  font-size: 12px; /*skal det i variabler?*/
+  font-size: 12px;
   font-weight: 300;
-  opacity: 0.5; /* skal måske have en anden farve */
+  color: #aaaaaa;
 }
 
 .profileCardButtons {
@@ -154,20 +122,43 @@
     flex-direction: row;
     justify-content: space-between;
     border-radius: 0px;
-    padding: 110px 110px 33px 110px;
-    align-items: flex-start;
+    padding: 90px 140px 33px 140px;
+    align-items: stretch;
   }
 
   .profileCardLeft {
     display: flex;
+    gap: 85px;
+  }
+
+  .profileCardUser {
+    display: flex;
     flex-direction: column;
+    justify-content: space-between;
     gap: 30px;
   }
 
+  .profileCardImage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
   .profileCardImage img {
-    width: 305px;
-    height: 305px;
+    width: 250px;
     border-radius: 200px;
+    height: auto;
+  }
+
+  .profileCardStats {
+    display: flex;
+    text-align: center;
+    width: 100%;
+  }
+
+  .profileCardStats p {
+    color: #aaaaaa;
+    font-size: var(--body-text);
   }
 
   .profileCardButtons {
@@ -179,11 +170,6 @@
     height: 46px;
   }
 
-  .profileCardUser {
-    align-items: flex-start;
-    width: 560px;
-  }
-
   .profileCardUserHeader {
     padding-bottom: 40px;
   }
@@ -191,6 +177,7 @@
   .profileCardName {
     font-size: 40px;
     font-weight: bold;
+    margin-top: 35px;
   }
 
   .profileCardBio {
@@ -206,13 +193,20 @@
   }
 
   .profileCardRight {
-    width: 423px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-top: 45px;
+  }
+
+  .profileCardRightTop {
     display: flex;
     flex-direction: column;
     gap: 49px;
   }
 
-  .profileCardRight h4 {
+  .profileCardRightTop h4,
+  .profileCardStats h4 {
     font-size: 20px;
     font-weight: bold;
   }
@@ -224,7 +218,7 @@
     gap: 15px;
   }
 
-  .profilePills .pill {
+  .profileCardPills .pill {
     background-color: rgba(255, 255, 255, 0.25);
   }
 
@@ -233,6 +227,10 @@
     gap: 25px;
     filter: brightness(0) invert(1); /* Gør ikonerne hvide */
     opacity: 0.5;
-    width: 40px;
+  }
+
+  .profileCardSoMe img {
+    cursor: pointer;
+    width: 46px;
   }
 }
