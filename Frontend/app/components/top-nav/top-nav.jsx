@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import styles from "./top-nav.module.css";
 
 export default function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -11,6 +12,12 @@ export default function TopNav() {
 
   const closeMenu = () => {
     setIsMenuOpen(false);
+  };
+
+  const handleLogout = () => {
+    // tilføj logout logic her (clear session, tokens, etc.)
+    closeMenu();
+    navigate("/login"); // Opsæt link til Login page her
   };
 
   return (
@@ -71,6 +78,7 @@ export default function TopNav() {
             </div>
 
             <nav className={styles.menuList}>
+              {/* Get Pro lineUp - Opsæt link til Get Pro lineUp her */}
               <Link to="/pro" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -83,6 +91,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Saved - Opsæt link til Saved her */}
               <Link to="/saved" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -95,6 +104,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Insights - Opsæt link til Insights her */}
               <Link to="/insights" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -109,6 +119,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Invite friends - Opsæt link til Invite friends her */}
               <Link to="/invite" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -124,6 +135,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Rate the app - Opsæt link til Rate the app her */}
               <Link to="/rate" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -136,6 +148,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Settings - Opsæt link til Settings her */}
               <Link to="/settings" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -149,6 +162,7 @@ export default function TopNav() {
                 </svg>
               </Link>
 
+              {/* Help - Opsæt link til Help her */}
               <Link to="/help" className={styles.menuItem} onClick={closeMenu}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -163,7 +177,8 @@ export default function TopNav() {
                 </svg>
               </Link>
 
-              <button className={styles.menuItem} onClick={closeMenu}>
+              {/* Log out - Opsæt link til Log out her */}
+              <button className={styles.menuItem} onClick={handleLogout}>
                 <div className={styles.menuIcon}>
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
