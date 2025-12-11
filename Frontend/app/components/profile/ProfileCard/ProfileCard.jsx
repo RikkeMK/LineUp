@@ -91,7 +91,7 @@ export default function ProfileCard({ musician, notAMusician }) {
     );
   }
 
-  // Desktop version - customize this structure as needed
+  // Desktop version
   return (
     <div className="profileCard profileCard--desktop">
       <div className="profileCardOptions">

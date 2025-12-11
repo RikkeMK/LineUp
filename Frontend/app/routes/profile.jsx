@@ -200,8 +200,8 @@ export default function Profile() {
           ) : (
             // Desktop: Show both side by side
             <div className="desktopContent">
-              <AboutMe musician={profile} />
               <NotesFeed userId={profile.musician_id} />
+              <AboutMe musician={profile} />
             </div>
           )}
         </>

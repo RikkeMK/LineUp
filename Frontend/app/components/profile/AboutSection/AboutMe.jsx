@@ -8,7 +8,7 @@ export default function AboutMe({ musician }) {
   return (
     <div className="aboutMeContainer">
       <div className="aboutMe">
-        <h2>About me</h2>
+        <h4>About me</h4>
         <div className="aboutMeContent">
           <p>
             {musician.about_me ||
@@ -276,7 +276,7 @@ export default function AboutMe({ musician }) {
         </div>
       </div>
 
-      {/* Questions + Ask me a question input */}
+      {/* Questions */}
       <div className="questions">
         <h4>Questions</h4>
         <div className="questionList aboutMeContent">

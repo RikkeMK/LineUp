@@ -3,8 +3,13 @@
   letter-spacing: 0.5px;
 }
 
+html {
+  background-color: var(--neutral-light-grey);
+}
+
 body {
   margin: 0px 10px 0px 10px;
+  background-color: var(--neutral-light-grey);
 }
 
 h2 {
@@ -112,5 +117,18 @@ h3 {
 @media (min-width: 768px) {
   body {
     margin: 0;
+  }
+
+  .desktopContent {
+    display: flex;
+    justify-content: space-between;
+    margin: 7.4vh 5.2vw 4.6vh 5.2vw;
+    gap: 80px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .desktopContent {
+    margin: 7.4vh 10.4vw 4.6vh 10.4vw;
   }
 }
