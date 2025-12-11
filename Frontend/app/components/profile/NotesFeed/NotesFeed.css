@@ -58,7 +58,7 @@
 .noteOptionsMenu {
   position: absolute;
   right: 0;
-  margin-right: 2px;
+  margin-right: 6px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -69,11 +69,6 @@
   opacity: 0.98;
   color: var(--neutral-white);
   z-index: 20;
-}
-
-.optionsItem img {
-  width: 20px;
-  height: 20px;
 }
 
 .noteDescription {

@@ -186,11 +186,21 @@ export default function NotesFeed({ userId }) {
             }
 
             if (note.people && Array.isArray(note.people)) {
-              note.people.forEach((userName) => {
+              note.people.forEach((person) => {
+                const rawName =
+                  typeof person === "string"
+                    ? person
+                    : (person?.name ??
+                      person?.userName ??
+                      person?.id ??
+                      person);
+                const name = rawName ? String(rawName) : "";
+                if (!name) return;
+
                 featuredPeople.push({
-                  id: userName,
-                  name: userName,
-                  image: `/users/${userName.toLowerCase()}.png`,
+                  id: person?.id ?? name,
+                  name,
+                  image: `/users/${name.toLowerCase()}.png`,
                 });
               });
             }
