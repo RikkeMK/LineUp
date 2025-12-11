@@ -1,45 +1,49 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-sans:
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
+    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-html,
 body {
-  @apply bg-white dark:bg-gray-950;
-
-  @media (prefers-color-scheme: dark) {
-    color-scheme: dark;
-  }
+  background-color: #f7f6f6;
 }
 
 /* Globale variabler */
 
 :root {
-  --primary-color-crocus-yellow: #FFCF70;
-  --primary-color-blackberry-harvest: #4D3F54;
+  --primary-color-crocus-yellow: #ffcf70;
+  --primary-color-blackberry-harvest: #4d3f54;
 
   --secondary-header-bg-1: #575252;
-  --secondary-header-bg-2: #3F4D54;
-  --secondary-header-bg-3: #3F4254;
-  --secondary-header-bg-4: #543F40;
-  --secondary-header-bg-5: #5D4C43;
+  --secondary-header-bg-2: #3f4d54;
+  --secondary-header-bg-3: #3f4254;
+  --secondary-header-bg-4: #543f40;
+  --secondary-header-bg-5: #5d4c43;
 
-  --neutral-black: #1E1E1E;
-  --neutral-white: #FFFFFF;
-  --neutral-light-grey: #F7F6F6;
+  --neutral-black: #1e1e1e;
+  --neutral-white: #ffffff;
+  --neutral-light-grey: #f7f6f6;
   --neutral-grey: #555555;
-  --neutral-melting-glacier: #EDEDED;
+  --neutral-melting-glacier: #ededed;
 
   --accent-error: #800000;
-  --accent-success: #40826D; 
+  --accent-success: #40826d;
 
   --font-family: Helvetica, Arial, sans-serif;
 
-  --h1: 24px; 
-  --h2: 20px; 
+  --h1: 24px;
+  --h2: 20px;
   --h3: 18px;
-  --body-text: 16px; 
-  
+  --body-text: 16px;
+
+  --spacing-xxxs-spacing: 2;
+  --spacing-xxs-spacing: 5;
+  --spacing-xs-spacing: 10;
+  --spacing-s-spacing: 15;
+  --spacing-m-spacing: 30;
+
+  --cornerradius-m-cornerradius: 25;
+  --cornerradius-l-cornerradius: 45;
 }
