@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Request() {
   const [title, setTitle] = useState("");
@@ -7,10 +7,35 @@ export default function Request() {
   const [media, setMedia] = useState();
   const [location, setLocation] = useState("");
   const [paid_opp, setPaidOpp] = useState(null);
+  const [people, setPeople] = useState([]);
 
   const [showGenre, setShowGenre] = useState(false);
-  const [showMedia, setShowMedia] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/users")
+      .then((res) => res.json())
+      .then((data) => setPeople(data))
+      .catch((err) => console.error("Failed to fetch users", err));
+  }, []);
+
+  const freja = {
+    id: "freja-id",
+    name: "Freja",
+    location: "Randers",
+    user_type: "musician",
+  };
+
+  const addPerson = (user) => {
+    setSelectedPeople([...selectedPeople, user]);
+    setShowPeople(false);
+  };
+
+  const removeSelectedPeople = () => {
+    setSelectedPeople([]);
+    setShowPeople(false);
+  };
 
   const genre_options = [
     "Alternative",
@@ -35,6 +60,7 @@ export default function Request() {
         method: "POST",
         headers: { "content-Type": "application/json" },
         body: JSON.stringify({
+          people: [freja, ...selectedPeople],
           title,
           description,
           media,
@@ -48,7 +74,7 @@ export default function Request() {
 
       setTitle("");
       setDescription("");
-      // setPeople([]);
+      setSelectedPeople([]);
       setGenre([]);
       setMedia(null);
       setLocation("");
@@ -64,24 +90,44 @@ export default function Request() {
         <article
           className={`people-container ${showPeople ? "activated" : ""}`}
         >
-          <div>
+          <div className="user-container">
             <div className="user">
               <img src="/users/freja.png" alt="" />
-              <p>Freja</p>
+              {selectedPeople.length === 0 && <p>Freja</p>}
             </div>
-            {!showPeople ? (
+
+            {selectedPeople.map((user) => (
+              <div className="user selected-user-container" key={user.id}>
+                <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+                <p>Freja and {user.name}</p>
+              </div>
+            ))}
+
+            {!showPeople && selectedPeople.length === 0 && (
               <button
                 type="button"
-                className="people-btn"
+                className="people-btn hover"
                 onClick={() => setShowPeople(true)}
               >
                 + Add people
               </button>
-            ) : (
+            )}
+
+            {showPeople && (
               <button
                 type="button"
-                className="cancel-btn"
+                className="cancel-btn hover-second"
                 onClick={() => setShowPeople(false)}
+              >
+                Cancel
+              </button>
+            )}
+
+            {!showPeople && selectedPeople.length > 0 && (
+              <button
+                type="button"
+                className="cancel-btn hover-second"
+                onClick={removeSelectedPeople}
               >
                 Cancel
               </button>
@@ -90,34 +136,24 @@ export default function Request() {
           {showPeople && (
             <article className="find-people-container">
               <input type="text" placeholder="Search people..." />
-              <div className="add-people">
-                <div>
-                  <img src="/users/freja.png" alt="" />
-                  <p>navn</p>
+              {people.slice(0, 5).map((user) => (
+                <div className="add-people" key={user.id}>
+                  <div>
+                    <img
+                      src={user.avatar || "/users/jonas.png"}
+                      alt={user.name}
+                    />
+                    <p>{user.name}</p>
+                  </div>
+                  <button
+                    className="hover"
+                    type="button"
+                    onClick={() => addPerson(user)}
+                  >
+                    +
+                  </button>
                 </div>
-                <button>+</button>
-              </div>
-              <div className="add-people">
-                <div>
-                  <img src="/users/freja.png" alt="" />
-                  <p>navn</p>
-                </div>
-                <button>+</button>
-              </div>
-              <div className="add-people">
-                <div>
-                  <img src="/users/freja.png" alt="" />
-                  <p>navn</p>
-                </div>
-                <button>+</button>
-              </div>
-              <div className="add-people">
-                <div>
-                  <img src="/users/freja.png" alt="" />
-                  <p>navn</p>
-                </div>
-                <button>+</button>
-              </div>
+              ))}
             </article>
           )}
         </article>
@@ -131,53 +167,42 @@ export default function Request() {
 
         {/* Media */}
         <article>
-          {!showMedia && (
+          {!media && (
             <button
               type="button"
-              className="media-btn"
-              onClick={() => setShowMedia(true)}
+              className="media-btn hover-second"
+              onClick={() => document.getElementById("media-upload").click()}
             >
               + Add Media
             </button>
           )}
 
-          {showMedia && (
-            <div>
-              <input
-                type="file"
-                accept="image/*"
-                style={{ display: "none" }}
-                id="media-upload"
-                onChange={(event) => {
-                  const file = event.target.files[0];
-                  if (file) {
-                    setMedia(URL.createObjectURL(file));
-                    setShowMedia(true);
-                  }
-                }}
-              />
+          <input
+            type="file"
+            id="media-upload"
+            accept="image/*"
+            style={{ display: "none" }}
+            onChange={(event) => {
+              const file = event.target.files[0];
+              if (file) {
+                setMedia(URL.createObjectURL(file));
+              }
+            }}
+          />
+
+          {media && (
+            <div className="media-preview">
+              <img src={media} alt="preview" />
+
               <button
+                className="remove-media-btn hover"
                 type="button"
-                className="media-btn"
-                onClick={() => document.getElementById("media-upload").click()}
+                onClick={() => {
+                  setMedia(null);
+                }}
               >
-                + Add Media
+                Remove
               </button>
-              {showMedia && media && (
-                <div className="media-preview">
-                  <img src={media} alt="preview" />
-                  <button
-                    className="remove-media-btn"
-                    type="button"
-                    onClick={() => {
-                      setMedia(null);
-                      setShowMedia(false);
-                    }}
-                  >
-                    Remove
-                  </button>
-                </div>
-              )}
             </div>
           )}
         </article>
@@ -200,17 +225,22 @@ export default function Request() {
                 <div key={genre}>
                   <span className="tag">#{genre}</span>
                   <button
+                    className="close-btn"
                     type="button"
                     onClick={() =>
                       setGenre(genres.filter((item) => item !== genre))
                     }
                   >
-                    ×
+                    <img src="/icons/close-btn.png" alt="" />
                   </button>
                 </div>
               ))}
             </div>
-            <button type="button" onClick={() => setShowGenre(true)}>
+            <button
+              className="hover-second"
+              type="button"
+              onClick={() => setShowGenre(true)}
+            >
               + Add Genre
             </button>
           </article>
@@ -240,7 +270,11 @@ export default function Request() {
                 ))}
               </div>
 
-              <button type="button" onClick={() => setShowGenre(false)}>
+              <button
+                className="hover-second"
+                type="button"
+                onClick={() => setShowGenre(false)}
+              >
                 {genres.length === 0 ? "Cancel" : "Done"}
               </button>
             </div>

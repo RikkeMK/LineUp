@@ -7,6 +7,20 @@
   padding: 10px 40px 10px 40px;
 }
 
+.hover:hover {
+  background-color: var(--primary-color-blackberry-harvest);
+  transition: 0.3s;
+  color: var(--neutral-light-grey);
+  cursor: pointer;
+}
+
+.hover-second:hover {
+  color: var(--primary-color-blackberry-harvest);
+  transition: 0.3s;
+  cursor: pointer;
+  border-color: var(--primary-color-blackberry-harvest);
+}
+
 /* === Nav === */
 .create-page-nav {
   display: flex;
@@ -95,14 +109,24 @@
 
   button {
     background-color: var(--primary-color-crocus-yellow);
-    padding: 3px 10px;
+    padding: 0px 9px;
     border-radius: 50%;
+    font-size: 1.3rem;
   }
 }
 
 .selected-user-container {
   position: absolute;
   left: 60px;
+}
+
+.user-container {
+  padding: 5px 10px;
+  padding-top: 12px;
+}
+
+.find-people-container input {
+  margin-inline: 10px;
 }
 
 /* === Inputs === */
@@ -132,6 +156,7 @@
   background-color: var(--primary-color-blackberry-harvest);
   transition: 0.3s;
   color: var(--neutral-light-grey);
+  cursor: pointer;
 }
 
 .post-button-section {
@@ -227,7 +252,7 @@
   div {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    align-items: center;
   }
 }
 
@@ -248,6 +273,12 @@
 
 .media-preview {
   position: relative;
+}
+
+.media-preview img {
+  border-radius: 20px;
+  height: 300px;
+  object-fit: cover;
 }
 
 /* === Toggle === */

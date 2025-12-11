@@ -9,7 +9,6 @@ export default function Note() {
 
   const [showTags, setShowTags] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
-  const [showMedia, setShowMedia] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
 
   useEffect(() => {
@@ -87,7 +86,7 @@ export default function Note() {
     <form className="create-page-form" onSubmit={handleSubmit}>
       {/* People */}
       <article className={`people-container ${showPeople ? "activated" : ""}`}>
-        <div>
+        <div className="user-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
             {selectedPeople.length === 0 && <p>Freja</p>}
@@ -103,7 +102,7 @@ export default function Note() {
           {!showPeople && selectedPeople.length === 0 && (
             <button
               type="button"
-              className="people-btn"
+              className="people-btn hover"
               onClick={() => setShowPeople(true)}
             >
               + Add people
@@ -113,7 +112,7 @@ export default function Note() {
           {showPeople && (
             <button
               type="button"
-              className="cancel-btn"
+              className="cancel-btn hover-second"
               onClick={() => setShowPeople(false)}
             >
               Cancel
@@ -123,7 +122,7 @@ export default function Note() {
           {!showPeople && selectedPeople.length > 0 && (
             <button
               type="button"
-              className="cancel-btn"
+              className="cancel-btn hover-second"
               onClick={removeSelectedPeople}
             >
               Cancel
@@ -142,7 +141,11 @@ export default function Note() {
                   />
                   <p>{user.name}</p>
                 </div>
-                <button type="button" onClick={() => addPerson(user)}>
+                <button
+                  className="hover"
+                  type="button"
+                  onClick={() => addPerson(user)}
+                >
                   +
                 </button>
               </div>
@@ -170,7 +173,11 @@ export default function Note() {
               </div>
             ))}
           </div>
-          <button type="button" onClick={() => setShowTags(true)}>
+          <button
+            className="hover-second"
+            type="button"
+            onClick={() => setShowTags(true)}
+          >
             + Add Tags
           </button>
         </article>
@@ -198,7 +205,11 @@ export default function Note() {
               ))}
             </div>
 
-            <button type="button" onClick={() => setShowTags(false)}>
+            <button
+              className="hover-second"
+              type="button"
+              onClick={() => setShowTags(false)}
+            >
               {tags.length === 0 ? "Cancel" : "Done"}
             </button>
           </div>
@@ -228,53 +239,42 @@ export default function Note() {
 
       {/* Media */}
       <article>
-        {!showMedia && (
+        {!media && (
           <button
             type="button"
-            className="media-btn"
-            onClick={() => setShowMedia(true)}
+            className="media-btn hover-second"
+            onClick={() => document.getElementById("media-upload").click()}
           >
             + Add Media
           </button>
         )}
 
-        {showMedia && (
-          <div>
-            <input
-              type="file"
-              accept="image/*"
-              style={{ display: "none" }}
-              id="media-upload"
-              onChange={(event) => {
-                const file = event.target.files[0];
-                if (file) {
-                  setMedia(URL.createObjectURL(file));
-                  setShowMedia(true);
-                }
-              }}
-            />
+        <input
+          type="file"
+          id="media-upload"
+          accept="image/*"
+          style={{ display: "none" }}
+          onChange={(event) => {
+            const file = event.target.files[0];
+            if (file) {
+              setMedia(URL.createObjectURL(file));
+            }
+          }}
+        />
+
+        {media && (
+          <div className="media-preview">
+            <img src={media} alt="preview" />
+
             <button
+              className="remove-media-btn hover"
               type="button"
-              className="media-btn"
-              onClick={() => document.getElementById("media-upload").click()}
+              onClick={() => {
+                setMedia(null);
+              }}
             >
-              + Add Media
+              Remove
             </button>
-            {showMedia && media && (
-              <div className="media-preview">
-                <img src={media} alt="preview" />
-                <button
-                  className="remove-media-btn"
-                  type="button"
-                  onClick={() => {
-                    setMedia(null);
-                    setShowMedia(false);
-                  }}
-                >
-                  Remove
-                </button>
-              </div>
-            )}
           </div>
         )}
       </article>
