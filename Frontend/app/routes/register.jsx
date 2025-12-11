@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Form, useActionData, redirect } from "react-router";
 import "./register.css";
 import { supabase } from "../lib/supabase";
@@ -145,7 +145,10 @@ export async function clientAction({ request }) {
       });
 
       if (authError) {
-        throw new Error(`Auth error: ${authError.message}`);
+        console.error("Supabase auth error during registration:", authError);
+        throw new Error(
+          "Failed to create account. Please try again or contact support."
+        );
       }
 
       //UUID for user created in supabase
@@ -196,13 +199,12 @@ export async function clientAction({ request }) {
 
       if (!apiResponse.ok) {
         const errorData = await apiResponse.json();
-        throw new Error(
-          `API error: ${errorData.error || "Failed to create user"}`
-        );
+        console.error("API error details:", errorData);
+        throw new Error("Unable to complete registration. Please try again.");
       }
 
       const userData = await apiResponse.json();
-      console.log("User created successfully:", userData);
+      
 
       //Routing stuff, disregard for review
 
@@ -216,7 +218,7 @@ export async function clientAction({ request }) {
     } catch (error) {
       console.error("Registration error:", error);
       return {
-        errors: { general: `Registration failed: ${error.message}` },
+        errors: { general: "Registration failed. Please try again later." },
         step: 4,
       };
     }
@@ -241,8 +243,7 @@ export default function Register() {
   }, [actionData]);
 
   const [formData, setFormData] = useState(() => {
-    if (actionData?.formData) return actionData.formData;
-    return {
+    const defaultFormData = {
       // Step 1: Authentication
       email: "",
       password: "",
@@ -265,6 +266,8 @@ export default function Register() {
       // Step 4: Wants/Preferences
       wants: [],
     };
+
+    return actionData?.formData || defaultFormData;
   });
 
   // Update form data when action data changes
@@ -275,6 +278,8 @@ export default function Register() {
   }, [actionData]);
 
   const errors = actionData?.errors || {};
+
+  const step4FormRef = useRef(null);
 
   const updateFormData = (field, value) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -362,7 +367,9 @@ export default function Register() {
             <span className="logIn">Log In</span>
           </span>
         </div>
-        <div className="skipForNow">Skip for now</div>
+        <button type="button" className="skipForNow">
+          Skip for now
+        </button>
       </div>
     </Form>
   );
@@ -380,6 +387,16 @@ export default function Register() {
         <div className="typeOfUserSelection">
           <div
             onClick={() => updateFormData("userType", "musician")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                updateFormData("userType", "musician");
+              }
+            }}
+            role="radio"
+            aria-checked={formData.userType === "musician"}
+            aria-label="I am a musician looking for collaborations and services"
+            tabIndex={0}
             className={`symbolParent ${
               formData.userType === "musician" ? "symbolParent--selected" : ""
             }`}
@@ -391,6 +408,8 @@ export default function Register() {
               checked={formData.userType === "musician"}
               onChange={(e) => updateFormData("userType", e.target.value)}
               style={{ display: "none" }}
+              aria-hidden="true"
+              tabIndex={-1}
             />
             <div className="symbol">I am a musician</div>
             <div className="symbol2">
@@ -409,6 +428,16 @@ export default function Register() {
 
           <div
             onClick={() => updateFormData("userType", "not_a_musician")}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                updateFormData("userType", "not_a_musician");
+              }
+            }}
+            role="radio"
+            aria-checked={formData.userType === "not_a_musician"}
+            aria-label="Not a musician - I want to provide services for musicians"
+            tabIndex={0}
             className={`symbolGroup ${
               formData.userType === "not_a_musician"
                 ? "symbolGroup--selected"
@@ -422,6 +451,8 @@ export default function Register() {
               checked={formData.userType === "not_a_musician"}
               onChange={(e) => updateFormData("userType", e.target.value)}
               style={{ display: "none" }}
+              aria-hidden="true"
+              tabIndex={-1}
             />
             <div className="symbol3">Not a musician</div>
             <div className="symbol4">
@@ -712,15 +743,16 @@ export default function Register() {
     };
 
     const handleSkip = () => {
-      // Skip step 4 and go directly to submission
+      // Skip step 4 and go directly to submission with empty wants
       updateFormData("wants", []);
-      // Trigger form submission with empty wants
-      const form = document.querySelector('form[data-step="4"]');
-      if (form) form.requestSubmit();
+      // Use ref to trigger form submission
+      if (step4FormRef.current) {
+        step4FormRef.current.requestSubmit();
+      }
     };
 
     return (
-      <Form method="post" data-step="4">
+      <Form method="post" ref={step4FormRef}>
         <input type="hidden" name="step" value="4" />
         {Object.entries(formData).map(([key, value]) => {
           if (key === "wants" && Array.isArray(value)) {
@@ -746,6 +778,16 @@ export default function Register() {
                   key={index}
                   className={`optionChoice ${isSelected ? "optionChoice--selected" : ""}`}
                   onClick={() => toggleWant(option)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      toggleWant(option);
+                    }
+                  }}
+                  role="checkbox"
+                  aria-checked={isSelected}
+                  aria-label={option}
+                  tabIndex={0}
                 >
                   <img
                     className="optionChoiceChild"
@@ -764,9 +806,9 @@ export default function Register() {
               Continue
             </button>
 
-            <div className="skipForNow" onClick={handleSkip}>
+            <button type="button" className="skipForNow" onClick={handleSkip}>
               Skip for now
-            </div>
+            </button>
           </div>
         </div>
       </Form>
