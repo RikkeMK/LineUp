@@ -6,7 +6,7 @@ export default function Request() {
   const [genres, setGenre] = useState([]);
   const [media, setMedia] = useState();
   const [location, setLocation] = useState("");
-  const [paid_opp, setPaidOpp] = useState(null);
+  const [paid_opp, setPaidOpp] = useState(false);
   const [people, setPeople] = useState([]);
 
   const [showGenre, setShowGenre] = useState(false);
@@ -303,7 +303,11 @@ export default function Request() {
         />
         <div className="toggle">
           <label class="switch">
-            <input type="checkbox" />
+            <input
+              type="checkbox"
+              checked={paid_opp === true}
+              onChange={(e) => setPaidOpp(e.target.checked)}
+            />
             <span class="slider round"></span>
           </label>
           <label htmlFor="">Paid opportunity</label>

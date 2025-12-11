@@ -66,7 +66,7 @@ app.post("/api/request", async (req, res) => {
       description,
       media,
       genres = [],
-      paid_opp = null,
+      paid_opp,
       location,
     } = req.body;
 
