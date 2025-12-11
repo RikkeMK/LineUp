@@ -108,9 +108,9 @@ export default function BottomNav() {
               <span>Services</span>
             </Link>
 
-            {/* Community/Collabs - Opsæt link til Community her */}
+            {/* Collabs - Opsæt link til Collabs her */}
             <Link 
-              to="/community" 
+              to="/collabs" 
               className={styles.popupItem}
               onClick={closeCommunityMenu}
             >
@@ -120,7 +120,7 @@ export default function BottomNav() {
                   <path d="M8 10h.01M12 10h.01M16 10h.01"/>
                 </svg>
               </div>
-              <span>community</span>
+              <span>Collabs</span>
             </Link>
           </div>
         </>
