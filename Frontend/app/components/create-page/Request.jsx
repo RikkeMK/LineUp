@@ -85,145 +85,175 @@ export default function Request() {
   };
 
   return (
-    <div>
-      <form className="create-page-form" onSubmit={handleSubmit}>
-        <article
-          className={`people-container ${showPeople ? "activated" : ""}`}
-        >
-          <div className="user-container">
-            <div className="user">
-              <img src="/users/freja.png" alt="" />
-              {selectedPeople.length === 0 && <p>Freja</p>}
-            </div>
-
-            {selectedPeople.map((user) => (
-              <div className="user selected-user-container" key={user.id}>
-                <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
-                <p>Freja and {user.name}</p>
-              </div>
-            ))}
-
-            {!showPeople && selectedPeople.length === 0 && (
-              <button
-                type="button"
-                className="people-btn hover"
-                onClick={() => setShowPeople(true)}
-              >
-                + Add people
-              </button>
-            )}
-
-            {showPeople && (
-              <button
-                type="button"
-                className="cancel-btn hover-second"
-                onClick={() => setShowPeople(false)}
-              >
-                Cancel
-              </button>
-            )}
-
-            {!showPeople && selectedPeople.length > 0 && (
-              <button
-                type="button"
-                className="cancel-btn hover-second"
-                onClick={removeSelectedPeople}
-              >
-                Cancel
-              </button>
-            )}
+    <form className="create-page-form" onSubmit={handleSubmit}>
+      <section className={`${showPeople ? "activated" : ""}`}>
+        <article className="user-container">
+          <div className="user">
+            <img src="/users/freja.png" alt="" />
+            {selectedPeople.length === 0 && <p>Freja</p>}
           </div>
-          {showPeople && (
-            <article className="find-people-container">
-              <input type="text" placeholder="Search people..." />
-              {people.slice(0, 5).map((user) => (
-                <div className="add-people" key={user.id}>
-                  <div>
-                    <img
-                      src={user.avatar || "/users/jonas.png"}
-                      alt={user.name}
-                    />
-                    <p>{user.name}</p>
-                  </div>
-                  <button
-                    className="hover"
-                    type="button"
-                    onClick={() => addPerson(user)}
-                  >
-                    +
-                  </button>
-                </div>
-              ))}
-            </article>
-          )}
-        </article>
-        <input
-          className="create-input"
-          type="text"
-          placeholder="Write a title..."
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-        />
 
-        {/* Media */}
-        <article>
-          {!media && (
+          {selectedPeople.map((user) => (
+            <div className="user selected-user-container" key={user.id}>
+              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <p>Freja and {user.name}</p>
+            </div>
+          ))}
+
+          {!showPeople && selectedPeople.length === 0 && (
             <button
               type="button"
-              className="media-btn hover-second"
-              onClick={() => document.getElementById("media-upload").click()}
+              className="people-btn hover"
+              onClick={() => setShowPeople(true)}
             >
-              + Add Media
+              + Add people
             </button>
           )}
 
-          <input
-            type="file"
-            id="media-upload"
-            accept="image/*"
-            style={{ display: "none" }}
-            onChange={(event) => {
-              const file = event.target.files[0];
-              if (file) {
-                setMedia(URL.createObjectURL(file));
-              }
-            }}
-          />
+          {showPeople && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={() => setShowPeople(false)}
+            >
+              Cancel
+            </button>
+          )}
 
-          {media && (
-            <div className="media-preview">
-              <img src={media} alt="preview" />
-
-              <button
-                className="remove-media-btn hover"
-                type="button"
-                onClick={() => {
-                  setMedia(null);
-                }}
-              >
-                Remove
-              </button>
-            </div>
+          {!showPeople && selectedPeople.length > 0 && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={removeSelectedPeople}
+            >
+              Cancel
+            </button>
           )}
         </article>
+        {showPeople && (
+          <article className="find-people-container">
+            <input type="text" placeholder="Search people..." />
+            {people.slice(0, 5).map((user) => (
+              <div className="add-people" key={user.id}>
+                <div>
+                  <img
+                    src={user.avatar || "/users/jonas.png"}
+                    alt={user.name}
+                  />
+                  <p>{user.name}</p>
+                </div>
+                <button
+                  className="hover"
+                  type="button"
+                  onClick={() => addPerson(user)}
+                >
+                  +
+                </button>
+              </div>
+            ))}
+          </article>
+        )}
+      </section>
+      <input
+        className="create-input"
+        type="text"
+        placeholder="Write a title..."
+        value={title}
+        onChange={(event) => setTitle(event.target.value)}
+      />
 
-        <textarea
-          className="input-description create-input"
-          type="text"
-          placeholder="Write a description..."
-          value={description}
-          onChange={(event) => setDescription(event.target.value)}
+      {/* Media */}
+      <section>
+        {!media && (
+          <button
+            type="button"
+            className="media-btn hover-second"
+            onClick={() => document.getElementById("media-upload").click()}
+          >
+            + Add Media
+          </button>
+        )}
+
+        <input
+          type="file"
+          id="media-upload"
+          accept="image/*"
+          style={{ display: "none" }}
+          onChange={(event) => {
+            const file = event.target.files[0];
+            if (file) {
+              setMedia(URL.createObjectURL(file));
+            }
+          }}
         />
 
-        {/* Genre */}
-        {!showGenre && (
-          <article
-            className={`add-tags-container ${genres.length === 0 ? "reverse" : ""}`}
+        {media && (
+          <article className="media-preview">
+            <img src={media} alt="preview" />
+
+            <button
+              className="remove-media-btn hover"
+              type="button"
+              onClick={() => {
+                setMedia(null);
+              }}
+            >
+              Remove
+            </button>
+          </article>
+        )}
+      </section>
+
+      <textarea
+        className="input-description create-input"
+        type="text"
+        placeholder="Write a description..."
+        value={description}
+        onChange={(event) => setDescription(event.target.value)}
+      />
+
+      {/* Genre */}
+      {!showGenre && (
+        <section
+          className={`add-tags-genre-container ${genres.length === 0 ? "reverse" : ""}`}
+        >
+          <article>
+            {genres.map((genre) => (
+              <div key={genre}>
+                <span className="tag">#{genre}</span>
+                <button
+                  className="close-btn"
+                  type="button"
+                  onClick={() =>
+                    setGenre(genres.filter((item) => item !== genre))
+                  }
+                >
+                  <img src="/icons/close-btn.png" alt="" />
+                </button>
+              </div>
+            ))}
+          </article>
+          <button
+            className="hover-second"
+            type="button"
+            onClick={() => setShowGenre(true)}
           >
-            <div>
+            + Add Genre
+          </button>
+        </section>
+      )}
+
+      {showGenre && (
+        <section className="tag-genre-container">
+          <article className="selected-tags-genre-row">
+            {genres.length === 0 && <h3>Genres</h3>}
+
+            <div className="selected-tags-genre-left">
               {genres.map((genre) => (
-                <div key={genre}>
-                  <span className="tag">#{genre}</span>
+                <div>
+                  <span key={genre} className="tag">
+                    {genre}
+                  </span>
                   <button
                     className="close-btn"
                     type="button"
@@ -236,86 +266,52 @@ export default function Request() {
                 </div>
               ))}
             </div>
+
             <button
               className="hover-second"
               type="button"
-              onClick={() => setShowGenre(true)}
+              onClick={() => setShowGenre(false)}
             >
-              + Add Genre
+              {genres.length === 0 ? "Cancel" : "Done"}
             </button>
           </article>
-        )}
-
-        {showGenre && (
-          <article className="tag-container">
-            <div className="selected-tags-row">
-              {genres.length === 0 && <h3>Genres</h3>}
-
-              <div className="selected-tags-left">
-                {genres.map((genre) => (
-                  <div>
-                    <span key={genre} className="tag">
-                      {genre}
-                    </span>
-                    <button
-                      className="close-btn"
-                      type="button"
-                      onClick={() =>
-                        setGenre(genres.filter((item) => item !== genre))
-                      }
-                    >
-                      <img src="/icons/close-btn.png" alt="" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-
+          <input type="text" placeholder="Search genres..." />
+          <article>
+            {genre_options.map((genre) => (
               <button
-                className="hover-second"
+                className="tag"
                 type="button"
-                onClick={() => setShowGenre(false)}
+                key={genre}
+                onClick={() => addGenre(genre)}
               >
-                {genres.length === 0 ? "Cancel" : "Done"}
+                {genre}
               </button>
-            </div>
-            <input type="text" placeholder="Search genres..." />
-            <div>
-              {genre_options.map((genre) => (
-                <button
-                  className="tag"
-                  type="button"
-                  key={genre}
-                  onClick={() => addGenre(genre)}
-                >
-                  {genre}
-                </button>
-              ))}
-            </div>
+            ))}
           </article>
-        )}
+        </section>
+      )}
 
-        <input
-          className="create-input"
-          type="text"
-          placeholder="Add location"
-          value={location}
-          onChange={(event) => setLocation(event.target.value)}
-        />
-        <div className="toggle">
-          <label class="switch">
-            <input
-              type="checkbox"
-              checked={paid_opp === true}
-              onChange={(e) => setPaidOpp(e.target.checked)}
-            />
-            <span class="slider round"></span>
-          </label>
-          <label htmlFor="">Paid opportunity</label>
-        </div>
-        <div className="post-button-section">
-          <button className="post-btn">Post</button>
-        </div>
-      </form>
-    </div>
+      <input
+        className="create-input"
+        type="text"
+        placeholder="Add location"
+        value={location}
+        onChange={(event) => setLocation(event.target.value)}
+      />
+      <section className="toggle">
+        <label class="switch">
+          <input
+            type="checkbox"
+            checked={paid_opp === true}
+            onChange={(e) => setPaidOpp(e.target.checked)}
+          />
+          <span class="slider round"></span>
+        </label>
+        <label htmlFor="">Paid opportunity</label>
+      </section>
+      <section className="post-button-section">
+        <button className="post-btn">Post</button>
+      </section>
+    </form>
   );
 }

@@ -59,14 +59,16 @@
 }
 
 /* === Add People === */
-.people-container div {
+.user-container {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
+  padding: 5px 10px;
+  padding-top: 12px;
 }
 
-.people-container.activated {
+.activated {
   border: 1px solid var(--neutral-light-grey);
   border-radius: 25px;
 }
@@ -75,6 +77,11 @@
   background-color: var(--primary-color-crocus-yellow);
   padding: 2px 14px;
   border-radius: 31px;
+}
+
+.selected-user-container {
+  position: absolute;
+  left: 60px;
 }
 
 .find-people-container {
@@ -90,12 +97,12 @@
   }
 }
 
-.add-people {
+.find-people-container .add-people {
   display: flex;
   justify-content: space-between;
   padding: 5px 10px;
 
-  div {
+  article {
     display: flex;
     gap: 10px;
     align-items: center;
@@ -113,16 +120,6 @@
     border-radius: 50%;
     font-size: 1.3rem;
   }
-}
-
-.selected-user-container {
-  position: absolute;
-  left: 60px;
-}
-
-.user-container {
-  padding: 5px 10px;
-  padding-top: 12px;
 }
 
 .find-people-container input {
@@ -195,7 +192,7 @@
   transition: 0.3s;
 }
 
-.tag-container {
+.tag-genre-container {
   border: 1px solid var(--neutral-light-grey);
   border-radius: 25px;
   color: var(--neutral-grey);
@@ -203,8 +200,6 @@
   display: flex;
   padding: 15px 10px;
   flex-direction: column;
-  /* max-height: none;
-  overflow: visible; */
   gap: 10px;
 
   input {
@@ -221,42 +216,42 @@
   color: var(--neutral-grey);
 }
 
-.selected-tags-row {
+.selected-tags-genre-row {
   display: flex;
   justify-content: space-between;
 }
 
-.selected-tags-left {
+.selected-tags-genre-left {
   display: flex;
   justify-content: flex-start;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.selected-tags-left div {
+.selected-tags-genre-left div {
   display: flex;
   align-items: center;
   flex-direction: row;
 }
 
-.tag-container > div:nth-child(3) {
+.tag-genre-container > article:nth-child(3) {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.add-tags-container {
+.add-tags-genre-container {
   display: flex;
   justify-content: space-between;
 
-  div {
+  article {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
   }
 }
 
-.add-tags-container.reverse {
+.add-tags-genre-container.reverse {
   flex-direction: row;
   justify-content: flex-start;
 }

@@ -85,8 +85,8 @@ export default function Note() {
   return (
     <form className="create-page-form" onSubmit={handleSubmit}>
       {/* People */}
-      <article className={`people-container ${showPeople ? "activated" : ""}`}>
-        <div className="user-container">
+      <section className={`${showPeople ? "activated" : ""}`}>
+        <article className="user-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
             {selectedPeople.length === 0 && <p>Freja</p>}
@@ -128,7 +128,7 @@ export default function Note() {
               Cancel
             </button>
           )}
-        </div>
+        </article>
         {showPeople && (
           <article className="find-people-container">
             <input type="text" placeholder="Search people..." />
@@ -152,14 +152,14 @@ export default function Note() {
             ))}
           </article>
         )}
-      </article>
+      </section>
 
       {/* Tags */}
       {!showTags && (
-        <article
-          className={`add-tags-container ${tags.length === 0 ? "reverse" : ""}`}
+        <section
+          className={`add-tags-genre-container ${tags.length === 0 ? "reverse" : ""}`}
         >
-          <div>
+          <article>
             {tags.map((tag) => (
               <div key={tag}>
                 <span className="tag">#{tag}</span>
@@ -172,7 +172,7 @@ export default function Note() {
                 </button>
               </div>
             ))}
-          </div>
+          </article>
           <button
             className="hover-second"
             type="button"
@@ -180,15 +180,15 @@ export default function Note() {
           >
             + Add Tags
           </button>
-        </article>
+        </section>
       )}
 
       {showTags && (
-        <article className="tag-container">
-          <div className="selected-tags-row">
+        <section className="tag-genre-container">
+          <article className="selected-tags-genre-row">
             {tags.length === 0 && <h3>Tags</h3>}
 
-            <div className="selected-tags-left">
+            <div className="selected-tags-genre-left">
               {tags.map((tag) => (
                 <div>
                   <span key={tag} className="tag">
@@ -212,9 +212,11 @@ export default function Note() {
             >
               {tags.length === 0 ? "Cancel" : "Done"}
             </button>
-          </div>
+          </article>
+
           <input type="text" placeholder="Search tags..." />
-          <div>
+
+          <article>
             {tag_options.map((tag) => (
               <button
                 className="tag"
@@ -225,8 +227,8 @@ export default function Note() {
                 #{tag}
               </button>
             ))}
-          </div>
-        </article>
+          </article>
+        </section>
       )}
 
       <input
@@ -238,7 +240,7 @@ export default function Note() {
       />
 
       {/* Media */}
-      <article>
+      <section>
         {!media && (
           <button
             type="button"
@@ -263,7 +265,7 @@ export default function Note() {
         />
 
         {media && (
-          <div className="media-preview">
+          <article className="media-preview">
             <img src={media} alt="preview" />
 
             <button
@@ -275,9 +277,9 @@ export default function Note() {
             >
               Remove
             </button>
-          </div>
+          </article>
         )}
-      </article>
+      </section>
 
       <textarea
         className="input-description create-input"
@@ -286,11 +288,11 @@ export default function Note() {
         onChange={(event) => setDescription(event.target.value)}
       />
 
-      <div className="post-button-section">
+      <section className="post-button-section">
         <button className="post-btn" type="submit">
           Post
         </button>
-      </div>
+      </section>
     </form>
   );
 }
