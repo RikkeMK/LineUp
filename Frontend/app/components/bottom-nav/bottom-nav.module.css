@@ -41,6 +41,12 @@
   stroke: var(--neutral-white);
 }
 
+.navIcon {
+  width: 24px;
+  height: 24px;
+  filter: invert(1);
+}
+
 .navItem span {
   font-size: 12px;
   font-weight: 400;

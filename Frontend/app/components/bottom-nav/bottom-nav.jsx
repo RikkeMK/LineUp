@@ -39,11 +39,7 @@ export default function BottomNav() {
           className={`${styles.navItem} ${styles.communityButton} ${showCommunityMenu ? styles.active : ''}`}
           onClick={toggleCommunityMenu}
         >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9Z"/>
-            <path d="M3 9h18v6H3V9Z"/>
-            <path d="M9 3v6m6-6v6"/>
-          </svg>
+          <img src="/icons/invite-friends.png" alt="Community" className={styles.navIcon} />
           <span>Community</span>
           {/* genbrug af notifikations badge, muligvis kan der være et plus her for at brugeren kan se at der er flere menu punkter gemt bag? */}
           <span className={styles.badge}>+</span>
