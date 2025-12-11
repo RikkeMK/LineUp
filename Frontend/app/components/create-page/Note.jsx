@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function Note() {
   const [title, setTitle] = useState("");
@@ -10,6 +10,14 @@ export default function Note() {
   const [showTags, setShowTags] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
   const [showMedia, setShowMedia] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState([]);
+
+  useEffect(() => {
+    fetch("http://localhost:3000/api/users")
+      .then((res) => res.json())
+      .then((data) => setPeople(data))
+      .catch((err) => console.error("Failed to fetch users", err));
+  }, []);
 
   const tag_options = [
     "question",
@@ -29,6 +37,23 @@ export default function Note() {
     setTags([...tags, tag]);
   };
 
+  const freja = {
+    id: "freja-id",
+    name: "Freja",
+    location: "Randers",
+    user_type: "musician",
+  };
+
+  const addPerson = (user) => {
+    setSelectedPeople([...selectedPeople, user]);
+    setShowPeople(false);
+  };
+
+  const removeSelectedPeople = () => {
+    setSelectedPeople([]);
+    setShowPeople(false);
+  };
+
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
@@ -38,7 +63,7 @@ export default function Note() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          people,
+          people: [freja, ...selectedPeople],
           title,
           description,
           media,
@@ -50,7 +75,7 @@ export default function Note() {
 
       setTitle("");
       setDescription("");
-      setPeople([]);
+      setSelectedPeople([]);
       setTags([]);
       setMedia(null);
     } catch (error) {
@@ -65,9 +90,17 @@ export default function Note() {
         <div>
           <div className="user">
             <img src="/users/freja.png" alt="" />
-            <p>Freja</p>
+            {selectedPeople.length === 0 && <p>Freja</p>}
           </div>
-          {!showPeople ? (
+
+          {selectedPeople.map((user) => (
+            <div className="user selected-user-container" key={user.id}>
+              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <p>Freja and {user.name}</p>
+            </div>
+          ))}
+
+          {!showPeople && selectedPeople.length === 0 && (
             <button
               type="button"
               className="people-btn"
@@ -75,7 +108,9 @@ export default function Note() {
             >
               + Add people
             </button>
-          ) : (
+          )}
+
+          {showPeople && (
             <button
               type="button"
               className="cancel-btn"
@@ -84,38 +119,34 @@ export default function Note() {
               Cancel
             </button>
           )}
+
+          {!showPeople && selectedPeople.length > 0 && (
+            <button
+              type="button"
+              className="cancel-btn"
+              onClick={removeSelectedPeople}
+            >
+              Cancel
+            </button>
+          )}
         </div>
         {showPeople && (
           <article className="find-people-container">
             <input type="text" placeholder="Search people..." />
-            <div className="add-people">
-              <div>
-                <img src="/users/freja.png" alt="" />
-                <p>navn</p>
+            {people.slice(0, 5).map((user) => (
+              <div className="add-people" key={user.id}>
+                <div>
+                  <img
+                    src={user.avatar || "/users/jonas.png"}
+                    alt={user.name}
+                  />
+                  <p>{user.name}</p>
+                </div>
+                <button type="button" onClick={() => addPerson(user)}>
+                  +
+                </button>
               </div>
-              <button>+</button>
-            </div>
-            <div className="add-people">
-              <div>
-                <img src="/users/freja.png" alt="" />
-                <p>navn</p>
-              </div>
-              <button>+</button>
-            </div>
-            <div className="add-people">
-              <div>
-                <img src="/users/freja.png" alt="" />
-                <p>navn</p>
-              </div>
-              <button>+</button>
-            </div>
-            <div className="add-people">
-              <div>
-                <img src="/users/freja.png" alt="" />
-                <p>navn</p>
-              </div>
-              <button>+</button>
-            </div>
+            ))}
           </article>
         )}
       </article>
