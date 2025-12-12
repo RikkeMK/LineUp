@@ -13,13 +13,16 @@ export default function Request() {
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
-    fetch("http://localhost:3000/api/users")
+    fetch(`${apiUrl}/api/users`)
       .then((res) => res.json())
       .then((data) => setPeople(data))
       .catch((err) => console.error("Failed to fetch users", err));
   }, []);
 
+  // Temporary hardcoded user - easier for testing purposes. Replace with real auth user later.
   const freja = {
     id: "freja-id",
     name: "Freja",
@@ -56,7 +59,7 @@ export default function Request() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch("http://localhost:3000/api/request", {
+      const response = await fetch(`${apiUrl}/api/request`, {
         method: "POST",
         headers: { "content-Type": "application/json" },
         body: JSON.stringify({
@@ -90,13 +93,17 @@ export default function Request() {
         <article className="user-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
-            {selectedPeople.length === 0 && <p>Freja</p>}
+            {/* Temporary hardcoded user */}
+            {selectedPeople.length === 0 && <p>{freja.name}</p>}
           </div>
 
           {selectedPeople.map((user) => (
             <div className="user selected-user-container" key={user.id}>
               <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
-              <p>Freja and {user.name}</p>
+              <p>
+                {/* Temporary hardcoded user */}
+                {freja.name} and {user.name}
+              </p>
             </div>
           ))}
 

@@ -38,6 +38,7 @@ export default function Note() {
     setTags([...tags, tag]);
   };
 
+  // Temporary hardcoded user - easier for testing purposes. Replace with real auth user later.
   const freja = {
     id: "freja-id",
     name: "Freja",
@@ -58,7 +59,7 @@ export default function Note() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch("http://localhost:3000/api/notes", {
+      const response = await fetch(`${apiUrl}/api/notes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -91,13 +92,17 @@ export default function Note() {
         <article className="user-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
-            {selectedPeople.length === 0 && <p>Freja</p>}
+            {/* Temporary hardcoded user */}
+            {selectedPeople.length === 0 && <p>{freja.name}</p>}
           </div>
 
           {selectedPeople.map((user) => (
             <div className="user selected-user-container" key={user.id}>
               <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
-              <p>Freja and {user.name}</p>
+              <p>
+                {/* Temporary hardcoded user */}
+                {freja.name} and {user.name}
+              </p>
             </div>
           ))}
 
