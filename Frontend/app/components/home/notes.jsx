@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { FaHeart, FaRegHeart, FaRegComment } from "react-icons/fa";
 import { SlActionRedo } from "react-icons/sl";
 import { BsThreeDots } from "react-icons/bs";
+import Comments from "./comments";
 import "./notes.css";
 
 export default function Notes() {
@@ -9,6 +10,7 @@ export default function Notes() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [likedNotes, setLikedNotes] = useState(new Set());
+  const [openComments, setOpenComments] = useState(new Set());
 
   useEffect(() => {
     fetchNotes();
@@ -24,7 +26,6 @@ export default function Notes() {
       }
 
       const data = await response.json();
-      console.log("Notes data:", data);
       setNotes(data.slice(0, 5));
     } catch (err) {
       setError(err.message);
@@ -61,7 +62,6 @@ export default function Notes() {
     return [];
   };
 
-  // This is just placeholder data until we get more concrete/non-volatile data for our presentation
   const getAvatarForName = (name) => {
     const avatarMap = {
       John: "/users/david.png",
@@ -102,6 +102,18 @@ export default function Notes() {
     });
   };
 
+  const toggleComments = (noteId) => {
+    setOpenComments((prev) => {
+      const newOpenComments = new Set(prev);
+      if (newOpenComments.has(noteId)) {
+        newOpenComments.delete(noteId);
+      } else {
+        newOpenComments.add(noteId);
+      }
+      return newOpenComments;
+    });
+  };
+
   if (loading) {
     return (
       <div className="notes-loading">
@@ -131,6 +143,8 @@ export default function Notes() {
       {notes.map((note) => {
         const authorNames = getAuthorNames(note.people);
         const tags = getTags(note.tags);
+        const isCommentsOpen = openComments.has(note.id);
+
         return (
           <div key={note.id} className="note-card">
             <div className="note-content">
@@ -166,7 +180,6 @@ export default function Notes() {
               </div>
               <div className="note-header">
                 <h3 className="note-title">{note.title}</h3>
-                {/* My thought is that we create an "image" column in supabase, so that way we can conditionally only render images on the posts that have them */}
                 {note.image && (
                   <img
                     src={note.image}
@@ -191,14 +204,21 @@ export default function Notes() {
                   )}
                   <span className="action-count">{note.likes || 0}</span>
                 </button>
-                <button className="action-button">
-                  <FaRegComment className="action-icon" />
+                <button
+                  className="action-button"
+                  onClick={() => toggleComments(note.id)}
+                >
+                  <FaRegComment
+                    className={`action-icon ${isCommentsOpen ? "active" : ""}`}
+                  />
                 </button>
                 <button className="action-button">
                   <SlActionRedo className="action-icon" />
                 </button>
               </div>
             </div>
+
+            {isCommentsOpen && <Comments noteId={note.id} />}
           </div>
         );
       })}
