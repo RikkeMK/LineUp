@@ -19,10 +19,11 @@ export default function Comments({ noteId }) {
     }
   }, [noteId]);
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   const fetchComments = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/comments/${noteId}`
+      const response = await fetch(`${apiUrl}/api/comments/${noteId}`
       );
 
       if (!response.ok) {
