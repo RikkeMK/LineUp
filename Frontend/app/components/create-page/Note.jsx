@@ -11,8 +11,10 @@ export default function Note() {
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   useEffect(() => {
-    fetch("http://localhost:3000/api/users")
+    fetch(`${apiUrl}/api/users`)
       .then((res) => res.json())
       .then((data) => setPeople(data))
       .catch((err) => console.error("Failed to fetch users", err));
