@@ -9,6 +9,8 @@ import {
 
 import "./app.css";
 import "./components/create-page/create-page.css";
+import TopNav from "./components/top-nav/top-nav";
+import BottomNav from "./components/bottom-nav/bottom-nav";
 
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -42,7 +44,15 @@ export function Layout({ children }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      <TopNav />
+      <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
+        <Outlet />
+      </div>
+      <BottomNav />
+    </>
+  );
 }
 
 export function ErrorBoundary({ error }) {
