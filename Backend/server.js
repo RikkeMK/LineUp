@@ -86,6 +86,7 @@ app.get("/api/users/:id", async (req, res) => {
 app.post("/api/users/musician", async (req, res) => {
   try {
     const {
+      user_id,
       first_name,
       last_name,
       phone_number,
@@ -95,6 +96,12 @@ app.post("/api/users/musician", async (req, res) => {
     } = req.body;
 
     // Validate required fields
+    if (!user_id) {
+      return res.status(400).json({ 
+        error: "user_id is required" 
+      });
+    }
+    
     if (!first_name || !last_name) {
       return res.status(400).json({
         error: "first_name and last_name are required fields",
@@ -121,11 +128,11 @@ app.post("/api/users/musician", async (req, res) => {
         error: "Location must be between 2 and 100 characters",
       });
     }
-
-    // Create user in users table
+    
+    // Create user in users table with provided user_id from Supabase
     const [user] = await sql`
-      INSERT INTO users (user_type)
-      VALUES ('musician')
+      INSERT INTO users (user_id, user_type)
+      VALUES (${user_id}, 'musician')
       RETURNING user_id, user_type
     `;
 
@@ -140,7 +147,7 @@ app.post("/api/users/musician", async (req, res) => {
         location,
         wants
       ) VALUES (
-        ${user.user_id},
+        ${user_id},
         ${first_name},
         ${last_name},
         ${birth_date || null},
@@ -173,13 +180,21 @@ app.post("/api/users/musician", async (req, res) => {
 app.post("/api/users/not-a-musician", async (req, res) => {
   try {
     const {
+      user_id,
       company_name,
       phone_number,
       remote,
       location,
       wants = [],
     } = req.body;
-
+    
+    // Validate required fields
+    if (!user_id) {
+      return res.status(400).json({ 
+        error: "user_id is required" 
+      });
+    }
+    
     // Validate company name (basic length check)
     if (
       company_name &&
@@ -203,11 +218,11 @@ app.post("/api/users/not-a-musician", async (req, res) => {
         error: "Location must be between 2 and 100 characters",
       });
     }
-
-    // Create user in users table
+    
+    // Create user in users table with provided user_id from Supabase
     const [user] = await sql`
-      INSERT INTO users (user_type)
-      VALUES ('not_a_musician')
+      INSERT INTO users (user_id, user_type)
+      VALUES (${user_id}, 'not_a_musician')
       RETURNING user_id, user_type
     `;
 
@@ -221,10 +236,10 @@ app.post("/api/users/not-a-musician", async (req, res) => {
         location,
         wants
       ) VALUES (
-        ${user.user_id},
+        ${user_id},
         ${company_name || null},
         ${phone_number || null},
-        ${remote || null},
+        ${typeof remote === 'boolean' ? remote : null},
         ${location || null},
         ${wants}
       )
