@@ -172,7 +172,7 @@ export default function Profile() {
     <div className="">
       {userType === "musician" && (
         <>
-          <ProfileCard musician={profile} />
+          <ProfileCard musician={profile} userId={userId} />
           {!isDesktop ? (
             // Mobile: Toggle between About Me and Notes
             <div className="contentWrapper">
@@ -208,7 +208,7 @@ export default function Profile() {
       )}
       {userType === "not_a_musician" && (
         <>
-          <ProfileCard notAMusician={profile} />
+          <ProfileCard notAMusician={profile} userId={userId} />
           {/* TODO: Add not_a_musician specific components here */}
         </>
       )}

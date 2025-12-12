@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+import { supabase } from "../../../supabaseClient";
 import "./ProfileCard.css";
 
-export default function ProfileCard({ musician, notAMusician }) {
+export default function ProfileCard({ musician, notAMusician, userId }) {
   const [isDesktop, setIsDesktop] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [notesCount, setNotesCount] = useState(0);
 
   // Determine which profile to use
   const profile = musician || notAMusician;
@@ -19,6 +21,38 @@ export default function ProfileCard({ musician, notAMusician }) {
 
     return () => window.removeEventListener("resize", checkScreenSize);
   }, []);
+
+  useEffect(() => {
+    let isActive = true;
+
+    const fetchNotesCount = async () => {
+      if (!userId) {
+        setNotesCount(0);
+        return;
+      }
+
+      const { count, error } = await supabase
+        .from("notes")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", userId);
+
+      if (!isActive) return;
+
+      if (error) {
+        console.error("Error fetching notes count:", error);
+        setNotesCount(0);
+        return;
+      }
+
+      setNotesCount(count ?? 0);
+    };
+
+    fetchNotesCount();
+
+    return () => {
+      isActive = false;
+    };
+  }, [userId]);
 
   // Get display name
   const displayName = isMusician
@@ -70,7 +104,7 @@ export default function ProfileCard({ musician, notAMusician }) {
             <img src={profileImage} alt={`${displayName} profile image`} />
           </div>
           <div className="profileCardNotes">
-            <h4>512</h4>
+            <h4>{notesCount}</h4>
             <p>Notes</p>
           </div>
         </div>
@@ -130,7 +164,7 @@ export default function ProfileCard({ musician, notAMusician }) {
               <p>Connections</p>
             </div>
             <div className="profileCardNotes">
-              <h4>512</h4>
+              <h4>{notesCount}</h4>
               <p>Notes</p>
             </div>
           </div>

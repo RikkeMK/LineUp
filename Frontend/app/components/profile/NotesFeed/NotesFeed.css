@@ -341,6 +341,15 @@
   }
 
   .reply img {
-    width: 30px;
+    width: 25px;
+  }
+
+  .replyInputSection {
+    margin-top: 10px;
+  }
+
+  .replyInputSection,
+  .commentInputSection {
+    height: 60px;
   }
 }
