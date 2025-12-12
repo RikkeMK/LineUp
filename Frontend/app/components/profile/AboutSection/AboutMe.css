@@ -1,0 +1,441 @@
+.aboutMeContainer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  margin: 5px 0px 0px 0px;
+}
+
+.aboutMe {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.aboutMe p {
+  color: var(--neutral-black);
+}
+
+.aboutMeContent {
+  margin: 0px 15px 0px 15px;
+}
+
+.wants,
+.genres,
+.reviews,
+.soMe,
+.artists,
+.pastCollabs,
+.myMusic,
+.videos,
+.questions {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.reviewList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.reviewListHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.reviewListHeader p {
+  font-size: 14px;
+  color: var(--neutral-grey);
+}
+
+.reviewRating {
+  display: flex;
+  gap: 10px;
+}
+
+.reviewRating svg {
+  width: 17.12px;
+  height: 16.35px;
+}
+
+.reviewItem {
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+}
+
+.soMeIcons {
+  display: flex;
+  gap: 33.25px;
+}
+
+.soMeIcons img {
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+
+.artistList,
+.collabList {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  flex-wrap: wrap;
+}
+
+.artistIcons,
+.collabItem {
+  display: flex;
+  position: relative;
+}
+
+.artistIcons img,
+.collabItem img,
+.seeAllButton {
+  width: 77px;
+  height: 77px;
+  border-radius: 100px;
+  border: 3px solid var(--neutral-white);
+  position: relative;
+  box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.1);
+}
+
+.artistIcons img:not(:first-child),
+.collabItem img:not(:first-child),
+.seeAllButton {
+  margin-left: -27px;
+}
+
+.seeAllButton {
+  background-color: var(--see-all-bg);
+  color: var(--neutral-white);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seeAllText,
+.seeMoreText {
+  color: var(--neutral-grey);
+  cursor: pointer;
+}
+
+.spotifyPlaylist {
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%),
+    #977000;
+  border-radius: 25px;
+  height: 212px;
+  width: 100%;
+  max-width: 333px;
+  display: flex;
+  flex-direction: column;
+  color: var(--neutral-white);
+}
+
+.spotifyPlaylist p {
+  font-family: Montserrat, sans-serif;
+}
+
+.spotifyHeader {
+  display: flex;
+  gap: 8px;
+  height: 80px;
+  width: 100%;
+}
+
+.playlistCover {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 25px 0px 0px 0px;
+}
+
+.pauseButton {
+  width: 40px;
+  height: 40px;
+  position: absolute;
+}
+
+.playlistInfo {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: row;
+}
+
+.spotifyTrackInfo {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  padding-top: 8px;
+}
+
+.spotify {
+  width: 18px !important;
+  height: 18px !important;
+}
+
+.spotifyTrackInfo div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.spotifyTrackInfo :first-child {
+  font-weight: bold;
+}
+
+.playlistInfo img {
+  width: 16px;
+  height: 16px;
+}
+
+.spotifyTrackControls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  flex: 1;
+  min-width: 0;
+}
+
+.spotifyProgressBar {
+  flex: 1;
+  min-width: 133px;
+  display: flex;
+  flex-direction: row;
+  background-color: rgba(255, 255, 255, 0.3);
+  position: relative;
+}
+
+.spotifyProgress {
+  width: 75%;
+  height: 4px;
+  background-color: var(--neutral-white);
+  position: relative;
+}
+
+.spotifyThumb {
+  width: 12px;
+  height: 12px;
+  background-color: var(--neutral-white);
+  border-radius: 100px;
+  position: absolute;
+  top: -4px;
+  right: 0;
+}
+
+.spotifyTrackTime {
+  font-size: 10px;
+  margin-right: 10px;
+}
+
+.spotifyIcons {
+  width: 36px;
+  height: 36px;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.spotifyIcons img {
+  width: 18px;
+  height: 18px;
+}
+
+.spotifyTracks {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 0 0 25px 25px;
+  padding-top: 7px;
+}
+
+.spotifyTrack {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 0px 16px 0px 16px;
+}
+
+.spotifyTrack p:first-child {
+  width: 10px;
+  height: 29px;
+  text-align: center;
+  opacity: 0.6;
+}
+
+.spotifyTrackTitle {
+  width: 100%;
+  height: 31px;
+  padding-left: 16px;
+}
+
+.spotifyTrack p:last-child {
+  width: 73px;
+  text-align: right;
+  opacity: 0.6;
+}
+
+.videoList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.videoItem {
+  width: 331px;
+  position: relative;
+  display: inline-block;
+}
+
+.videoItem img:first-child {
+  border-radius: 25px;
+  display: block;
+}
+
+.videoItem img:last-child {
+  width: 32.88px;
+  height: 35.7px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: 25px;
+}
+
+.questionList {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  color: var(--neutral-black);
+  line-height: 20px;
+}
+
+.questionItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.question {
+  font-weight: bold;
+  max-width: 320px;
+}
+
+.answer {
+  max-width: 327px;
+  margin-left: 7px;
+}
+
+.askQuestion {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 15px;
+}
+
+.askQuestionInputWrapper {
+  width: 363px;
+  position: relative;
+}
+
+.askQuestion input {
+  width: 100%;
+  height: 70px;
+  border-radius: 100px;
+  border: 1px solid var(--input-border);
+  color: var(--neutral-black);
+  padding: 0 15px;
+}
+
+.askQuestion input:focus {
+  border: none;
+  outline: 2px solid var(--primary-color-crocus-yellow);
+}
+
+.askQuestion input::placeholder {
+  color: var(--neutral-black);
+  font-weight: lighter;
+  font-size: 15px;
+}
+
+.sendButton {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: var(--input-send);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .aboutMe,
+  .wants,
+  .genres,
+  .soMe {
+    display: none;
+  }
+
+  h4 {
+    font-size: var(--h1);
+  }
+
+  .aboutMeContainer {
+    width: 30%;
+  }
+
+  .aboutMeContent {
+    margin: 0;
+  }
+
+  .spotifyPlaylist {
+    min-width: 333px;
+    max-width: 480px;
+  }
+
+  .spotifyProgressBar {
+    width: 185px;
+    flex: 1;
+  }
+
+  .videoItem {
+    width: 100%;
+  }
+
+  .question {
+    max-width: 100%;
+  }
+
+  .askQuestionInputWrapper {
+    width: 100%;
+  }
+}

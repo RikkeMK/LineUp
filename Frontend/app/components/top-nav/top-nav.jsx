@@ -1,10 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useLocation } from "react-router";
 import styles from "./top-nav.module.css";
 
 export default function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showCommunityDropdown, setShowCommunityDropdown] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -12,12 +14,22 @@ export default function TopNav() {
 
   const closeMenu = () => {
     setIsMenuOpen(false);
+    setShowCommunityDropdown(false);
+  };
+
+  const toggleCommunityDropdown = (e) => {
+    e.preventDefault();
+    setShowCommunityDropdown(!showCommunityDropdown);
   };
 
   const handleLogout = () => {
-    // tilføj logout logic her (clear session, tokens, etc.)
+    // TODO: Add logout logic here (clear session, tokens, etc.)
     closeMenu();
     navigate("/login"); // Opsæt link til Login page her
+  };
+
+  const isActive = (path) => {
+    return location.pathname === path;
   };
 
   return (
@@ -27,6 +39,54 @@ export default function TopNav() {
           <Link to="/" className={styles.logo}> 
             <img src="/icons/lineup-logo-black.png" alt="LineUp" className={styles.logoImage} />
           </Link>
+
+          {/* Desktop Navigation Items */}
+          <div className={styles.desktopNav}>
+            {/* Home - Opsæt link til Home her */}
+            <Link to="/" className={`${styles.navLink} ${isActive('/') ? styles.active : ''}`}>
+              Home
+            </Link>
+
+            {/* Community Dropdown */}
+            <div className={styles.dropdown}>
+              <button 
+                className={`${styles.navLink} ${styles.dropdownToggle}`}
+                onClick={toggleCommunityDropdown}
+              >
+                Community
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </button>
+              {showCommunityDropdown && (
+                <div className={styles.dropdownMenu}>
+                  {/* Services - Opsæt link til Services her */}
+                  <Link to="/services" className={styles.dropdownItem} onClick={() => setShowCommunityDropdown(false)}>
+                    Services
+                  </Link>
+                  {/* Community - Opsæt link til Community her */}
+                  <Link to="/community" className={styles.dropdownItem} onClick={() => setShowCommunityDropdown(false)}>
+                    Collabs
+                  </Link>
+                </div>
+              )}
+            </div>
+
+            {/* Create - Opsæt link til Create her */}
+            <Link to="/create" className={`${styles.navLink} ${isActive('/create') ? styles.active : ''}`}>
+              Create
+            </Link>
+
+            {/* Chats - Opsæt link til Chats her */}
+            <Link to="/chats" className={`${styles.navLink} ${isActive('/chats') ? styles.active : ''}`}>
+              Chats
+            </Link>
+
+            {/* Profile - Opsæt link til Profile her */}
+            <Link to="/profile" className={`${styles.navLink} ${isActive('/profile') ? styles.active : ''}`}>
+              Profile
+            </Link>
+          </div>
 
           <div className={styles.navIcons}>
             <button className={styles.iconButton} aria-label="Search">

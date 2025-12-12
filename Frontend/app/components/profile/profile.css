@@ -1,0 +1,134 @@
+* {
+  font-family: var(--font-family);
+  letter-spacing: 0.5px;
+}
+
+html {
+  background-color: var(--neutral-light-grey);
+}
+
+body {
+  margin: 0px 10px 0px 10px;
+  background-color: var(--neutral-light-grey);
+}
+
+h2 {
+  color: var(--neutral-black);
+  font-size: var(--h2);
+}
+
+h4 {
+  font-size: var(--body-text);
+}
+
+.aboutMeContainer h4 {
+  color: var(--neutral-grey);
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: bold;
+}
+
+.contentWrapper {
+  background-color: var(--neutral-white);
+  width: 100vw;
+  margin-left: -10px;
+  margin-right: -10px;
+  padding: 0 15px;
+  border-radius: 50px 50px 0 0;
+}
+
+.contentToggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 30.5px;
+}
+
+.contentToggle button {
+  color: var(--neutral-grey);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--body-text);
+  padding: 15.5px 45.5px;
+}
+
+.contentToggle button.active {
+  color: var(--neutral-black);
+}
+
+.toggleDivider {
+  height: 25px;
+  width: 1px;
+  background-color: #c9c9c9;
+  display: flex;
+  align-self: center;
+}
+
+.profilePills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  text-transform: capitalize;
+}
+
+.pill {
+  padding: 8px 11px;
+  border-radius: 20px;
+  background-color: var(--pill-bg);
+  color: var(--neutral-white);
+  font-size: var(--body-text);
+  white-space: nowrap;
+  line-height: 100%;
+}
+
+/* Fælles options menu styling */
+.optionsItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  line-height: 100%;
+}
+
+.optionsItem img {
+  width: 20px;
+  height: 20px;
+  margin-right: 8px;
+}
+
+.optionsItem:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.optionsDivider {
+  height: 1px;
+  background-color: var(--neutral-white);
+}
+
+@media (min-width: 768px) {
+  body {
+    margin: 0;
+  }
+
+  .desktopContent {
+    display: flex;
+    justify-content: space-between;
+    margin: 7.4vh 5.2vw 4.6vh 5.2vw;
+    gap: 80px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .desktopContent {
+    margin: 7.4vh 10.4vw 4.6vh 10.4vw;
+  }
+}

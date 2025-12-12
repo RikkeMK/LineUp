@@ -1,3 +1,98 @@
+
+import { useState, useEffect } from "react";
+
+export default function Request() {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [genres, setGenre] = useState([]);
+  const [media, setMedia] = useState();
+  const [location, setLocation] = useState("");
+  const [paid_opp, setPaidOpp] = useState(false);
+  const [people, setPeople] = useState([]);
+
+  const [showGenre, setShowGenre] = useState(false);
+  const [showPeople, setShowPeople] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState([]);
+
+  const apiUrl = import.meta.env.VITE_API_URL;
+
+  useEffect(() => {
+    fetch(`${apiUrl}/api/users`)
+      .then((res) => res.json())
+      .then((data) => setPeople(data))
+      .catch((err) => console.error("Failed to fetch users", err));
+  }, []);
+
+  // Temporary hardcoded user - easier for testing purposes. Replace with real auth user later.
+  const freja = {
+    id: "freja-id",
+    name: "Freja",
+    location: "Randers",
+    user_type: "musician",
+  };
+
+  const addPerson = (user) => {
+    setSelectedPeople([...selectedPeople, user]);
+    setShowPeople(false);
+  };
+
+  const removeSelectedPeople = () => {
+    setSelectedPeople([]);
+    setShowPeople(false);
+  };
+
+  const genre_options = [
+    "Alternative",
+    "Rock",
+    "Metal",
+    "Pop",
+    "Rap",
+    "R&B",
+    "Country",
+    "Blues",
+    "Indie",
+  ];
+
+  const addGenre = (genre) => {
+    setGenre([...genres, genre]);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(`${apiUrl}/api/request`, {
+        method: "POST",
+        headers: { "content-Type": "application/json" },
+        body: JSON.stringify({
+          people: [freja, ...selectedPeople],
+          title,
+          description,
+          media,
+          genres,
+          location,
+          paid_opp,
+        }),
+      });
+      const data = await response.json();
+      console.log("Request created:", data);
+
+      setTitle("");
+      setDescription("");
+      setSelectedPeople([]);
+      setGenre([]);
+      setMedia(null);
+      setLocation("");
+      setPaidOpp(null);
+    } catch (error) {
+      console.error("Error creating request:", error);
+    }
+  };
+
+  return (
+    <form className="create-page-form" onSubmit={handleSubmit}>
+      <section className={`${showPeople ? "activated" : ""}`}>
+        <article className="user-container">
+        
 export default function Request() {
   return (
     <div>
@@ -6,38 +101,232 @@ export default function Request() {
         <article className="people-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
-            <p>Freja</p>
+            {/* Temporary hardcoded user */}
+            {selectedPeople.length === 0 && <p>{freja.name}</p>}
           </div>
-          <button className="people-btn">+ Add people</button>
+
+          {selectedPeople.map((user) => (
+            <div className="user selected-user-container" key={user.id}>
+              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <p>
+                {/* Temporary hardcoded user */}
+                {freja.name} and {user.name}
+              </p>
+            </div>
+          ))}
+
+          {!showPeople && selectedPeople.length === 0 && (
+            <button
+              type="button"
+              className="people-btn hover"
+              onClick={() => setShowPeople(true)}
+            >
+              + Add people
+            </button>
+          )}
+
+          {showPeople && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={() => setShowPeople(false)}
+            >
+              Cancel
+            </button>
+          )}
+
+          {!showPeople && selectedPeople.length > 0 && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={removeSelectedPeople}
+            >
+              Cancel
+            </button>
+          )}
         </article>
+        {showPeople && (
+          <article className="find-people-container">
+            <input type="text" placeholder="Search people..." />
+            {people.slice(0, 5).map((user) => (
+              <div className="add-people" key={user.id}>
+                <div>
+                  <img
+                    src={user.avatar || "/users/jonas.png"}
+                    alt={user.name}
+                  />
+                  <p>{user.name}</p>
+                </div>
+                <button
+                  className="hover"
+                  type="button"
+                  onClick={() => addPerson(user)}
+                >
+                  +
+                </button>
+              </div>
+            ))}
+          </article>
+        )}
+      </section>
+      <input
+        className="create-input"
+        type="text"
+        placeholder="Write a title..."
+        value={title}
+        onChange={(event) => setTitle(event.target.value)}
+      />
+
+      {/* Media */}
+      <section>
+        {!media && (
+          <button
+            type="button"
+            className="media-btn hover-second"
+            onClick={() => document.getElementById("media-upload").click()}
+          >
+            + Add Media
+          </button>
+        )}
+
         <input
-          className="create-input"
-          type="text"
-          placeholder="Write a title..."
+          type="file"
+          id="media-upload"
+          accept="image/*"
+          style={{ display: "none" }}
+          onChange={(event) => {
+            const file = event.target.files[0];
+            if (file) {
+              setMedia(URL.createObjectURL(file));
+            }
+          }}
         />
-        <button className="media-btn">+ Add Media</button>
-        <textarea
-          className="input-description create-input"
-          type="text"
-          placeholder="Write a description..."
-        />
-        <button>+ Add genres</button>
-        <input
-          className="create-input"
-          type="text"
-          placeholder="Add location"
-        />
-        <div className="toggle">
-          <label class="switch">
-            <input type="checkbox" />
-            <span class="slider round"></span>
-          </label>
-          <label htmlFor="">Paid opportunity</label>
-        </div>
-        <div className="post-button-section">
-          <button className="post-btn">Post</button>
-        </div>
-      </form>
-    </div>
+
+        {media && (
+          <article className="media-preview">
+            <img src={media} alt="preview" />
+
+            <button
+              className="remove-media-btn hover"
+              type="button"
+              onClick={() => {
+                setMedia(null);
+              }}
+            >
+              Remove
+            </button>
+          </article>
+        )}
+      </section>
+
+      <textarea
+        className="input-description create-input"
+        type="text"
+        placeholder="Write a description..."
+        value={description}
+        onChange={(event) => setDescription(event.target.value)}
+      />
+
+      {/* Genre */}
+      {!showGenre && (
+        <section
+          className={`add-tags-genre-container ${genres.length === 0 ? "reverse" : ""}`}
+        >
+          <article>
+            {genres.map((genre) => (
+              <div key={genre}>
+                <span className="tag">#{genre}</span>
+                <button
+                  className="close-btn"
+                  type="button"
+                  onClick={() =>
+                    setGenre(genres.filter((item) => item !== genre))
+                  }
+                >
+                  <img src="/icons/close-btn.png" alt="" />
+                </button>
+              </div>
+            ))}
+          </article>
+          <button
+            className="hover-second"
+            type="button"
+            onClick={() => setShowGenre(true)}
+          >
+            + Add Genre
+          </button>
+        </section>
+      )}
+
+      {showGenre && (
+        <section className="tag-genre-container">
+          <article className="selected-tags-genre-row">
+            {genres.length === 0 && <h3>Genres</h3>}
+
+            <div className="selected-tags-genre-left">
+              {genres.map((genre) => (
+                <div>
+                  <span key={genre} className="tag">
+                    {genre}
+                  </span>
+                  <button
+                    className="close-btn"
+                    type="button"
+                    onClick={() =>
+                      setGenre(genres.filter((item) => item !== genre))
+                    }
+                  >
+                    <img src="/icons/close-btn.png" alt="" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="hover-second"
+              type="button"
+              onClick={() => setShowGenre(false)}
+            >
+              {genres.length === 0 ? "Cancel" : "Done"}
+            </button>
+          </article>
+          <input type="text" placeholder="Search genres..." />
+          <article>
+            {genre_options.map((genre) => (
+              <button
+                className="tag"
+                type="button"
+                key={genre}
+                onClick={() => addGenre(genre)}
+              >
+                {genre}
+              </button>
+            ))}
+          </article>
+        </section>
+      )}
+
+      <input
+        className="create-input"
+        type="text"
+        placeholder="Add location"
+        value={location}
+        onChange={(event) => setLocation(event.target.value)}
+      />
+      <section className="toggle">
+        <label class="switch">
+          <input
+            type="checkbox"
+            checked={paid_opp === true}
+            onChange={(e) => setPaidOpp(e.target.checked)}
+          />
+          <span class="slider round"></span>
+        </label>
+        <label htmlFor="">Paid opportunity</label>
+      </section>
+      <section className="post-button-section">
+        <button className="post-btn">Post</button>
+      </section>
+    </form>
   );
 }
