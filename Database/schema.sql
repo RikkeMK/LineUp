@@ -57,6 +57,8 @@ CREATE TABLE notes (
     description TEXT,
     media TEXT,
     tags JSON,
+    likes INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(user_id)
 );
 
