@@ -1,5 +1,5 @@
 // === Import dependencies ===
-import "dotenv/config";
+// import "dotenv/config";
 import express from "express";
 import cors from "cors";
 import sql from "./db.js";
@@ -494,7 +494,6 @@ app.get("/api/users/:id/notes", async (req, res) => {
       note.comments = comments;
       note.comment_count = comments.length;
 
-      // Kan vi tilføjes likes til notes tabellen? Kan se vi har glemt det
       note.likes = note.likes || 0;
     }
 
