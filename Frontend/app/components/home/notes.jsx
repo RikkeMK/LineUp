@@ -14,10 +14,12 @@ export default function Notes() {
     fetchNotes();
   }, []);
 
+  const apiUrl = import.meta.env.VITE_API_URL;
+
   const fetchNotes = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:3000/api/notes");
+      const response = await fetch(`${apiUrl}/api/notes`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch notes");
