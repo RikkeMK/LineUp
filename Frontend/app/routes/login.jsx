@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { Form, useActionData, useNavigate } from "react-router";
+import { Form, useActionData, useNavigate, redirect } from "react-router";
 import "./login.css";
 import { supabase } from "../lib/supabase";
 
@@ -50,8 +50,11 @@ export async function clientAction({ request }) {
 
 
     // Successful login - fetch user information from backend
+    const apiUrl = import.meta.env.VITE_API_URL;
+
+
     const userId = data.user.id;
-    const userInfoResponse = await fetch(`http://localhost:3000/api/users/${userId}`);
+    const userInfoResponse = await fetch(`${apiUrl}/api/users/${userId}`);
     
     if (!userInfoResponse.ok) {
       throw new Error("Failed to fetch user information");
@@ -59,9 +62,11 @@ export async function clientAction({ request }) {
     
     const userInfo = await userInfoResponse.json();
 
-    //TODO
-    //Routing and passing user info to the next page
-    return { success: true, redirect: "/", userInfo };
+    //TODO:
+    //do something with userInfo so rest of app gets it
+
+    // Redirect to home page after successful login
+    return redirect("/");
   } catch (error) {
     return {
       errors: { general: `Login failed: ${error.message}` },
