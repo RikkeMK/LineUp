@@ -1,15 +1,244 @@
+
+import { useState, useEffect } from "react";
+
+export default function Note() {
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [people, setPeople] = useState([]);
+  const [tags, setTags] = useState([]);
+  const [media, setMedia] = useState();
+
+  const [showTags, setShowTags] = useState(false);
+  const [showPeople, setShowPeople] = useState(false);
+  const [selectedPeople, setSelectedPeople] = useState([]);
+
+  const apiUrl = import.meta.env.VITE_API_URL;
+
+  useEffect(() => {
+    fetch(`${apiUrl}/api/users`)
+      .then((res) => res.json())
+      .then((data) => setPeople(data))
+      .catch((err) => console.error("Failed to fetch users", err));
+  }, []);
+
+  const tag_options = [
+    "question",
+    "concert",
+    "equipment",
+    "tutorial",
+    "music-theory",
+    "recording",
+    "guitar",
+    "singing",
+    "strings",
+    "saxophone",
+    "keys",
+  ];
+
+  const addTag = (tag) => {
+    setTags([...tags, tag]);
+  };
+
+  // Temporary hardcoded user - easier for testing purposes. Replace with real auth user later.
+  const freja = {
+    id: "freja-id",
+    name: "Freja",
+    location: "Randers",
+    user_type: "musician",
+  };
+
+  const addPerson = (user) => {
+    setSelectedPeople([...selectedPeople, user]);
+    setShowPeople(false);
+  };
+
+  const removeSelectedPeople = () => {
+    setSelectedPeople([]);
+    setShowPeople(false);
+  };
+
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    try {
+      const response = await fetch(`${apiUrl}/api/notes`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          people: [freja, ...selectedPeople],
+          title,
+          description,
+          media,
+          tags,
+        }),
+      });
+      const data = await response.json();
+      console.log("Note created:", data);
+
+      setTitle("");
+      setDescription("");
+      setSelectedPeople([]);
+      setTags([]);
+      setMedia(null);
+    } catch (error) {
+      console.error("Error creating note:", error);
+    }
+  };
+  
 export default function Note() {
   return (
     <form className="create-page-form" onSubmit={handleSubmit}>
-      <article className="people-container">
-        <div className="user">
-          <img src="/users/freja.png" alt="" />
-          <p>Freja</p>
-        </div>
-        <button className="people-btn">+ Add people</button>
-      </article>
+      {/* People */}
+      <section className={`${showPeople ? "activated" : ""}`}>
+        <article className="user-container">
+          <div className="user">
+            <img src="/users/freja.png" alt="" />
+            {/* Temporary hardcoded user */}
+            {selectedPeople.length === 0 && <p>{freja.name}</p>}
+          </div>
 
-      <button>+ Add Tags</button>
+          {selectedPeople.map((user) => (
+            <div className="user selected-user-container" key={user.id}>
+              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <p>
+                {/* Temporary hardcoded user */}
+                {freja.name} and {user.name}
+              </p>
+            </div>
+          ))}
+
+          {!showPeople && selectedPeople.length === 0 && (
+            <button
+              type="button"
+              className="people-btn hover"
+              onClick={() => setShowPeople(true)}
+            >
+              + Add people
+            </button>
+          )}
+
+          {showPeople && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={() => setShowPeople(false)}
+            >
+              Cancel
+            </button>
+          )}
+
+          {!showPeople && selectedPeople.length > 0 && (
+            <button
+              type="button"
+              className="cancel-btn hover-second"
+              onClick={removeSelectedPeople}
+            >
+              Cancel
+            </button>
+          )}
+        </article>
+        {showPeople && (
+          <article className="find-people-container">
+            <input type="text" placeholder="Search people..." />
+            {people.slice(0, 5).map((user) => (
+              <div className="add-people" key={user.id}>
+                <div>
+                  <img
+                    src={user.avatar || "/users/jonas.png"}
+                    alt={user.name}
+                  />
+                  <p>{user.name}</p>
+                </div>
+                <button
+                  className="hover"
+                  type="button"
+                  onClick={() => addPerson(user)}
+                >
+                  +
+                </button>
+              </div>
+            ))}
+          </article>
+        )}
+      </section>
+
+      {/* Tags */}
+      {!showTags && (
+        <section
+          className={`add-tags-genre-container ${tags.length === 0 ? "reverse" : ""}`}
+        >
+          <article>
+            {tags.map((tag) => (
+              <div key={tag}>
+                <span className="tag">#{tag}</span>
+                <button
+                  className="close-btn"
+                  type="button"
+                  onClick={() => setTags(tags.filter((item) => item !== tag))}
+                >
+                  <img src="/icons/close-btn.png" alt="" />
+                </button>
+              </div>
+            ))}
+          </article>
+          <button
+            className="hover-second"
+            type="button"
+            onClick={() => setShowTags(true)}
+          >
+            + Add Tags
+          </button>
+        </section>
+      )}
+
+      {showTags && (
+        <section className="tag-genre-container">
+          <article className="selected-tags-genre-row">
+            {tags.length === 0 && <h3>Tags</h3>}
+
+            <div className="selected-tags-genre-left">
+              {tags.map((tag) => (
+                <div>
+                  <span key={tag} className="tag">
+                    #{tag}
+                  </span>
+                  <button
+                    className="close-btn"
+                    type="button"
+                    onClick={() => setTags(tags.filter((item) => item !== tag))}
+                  >
+                    <img src="/icons/close-btn.png" alt="" />
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            <button
+              className="hover-second"
+              type="button"
+              onClick={() => setShowTags(false)}
+            >
+              {tags.length === 0 ? "Cancel" : "Done"}
+            </button>
+          </article>
+
+          <input type="text" placeholder="Search tags..." />
+
+          <article>
+            {tag_options.map((tag) => (
+              <button
+                className="tag"
+                type="button"
+                key={tag}
+                onClick={() => addTag(tag)}
+              >
+                #{tag}
+              </button>
+            ))}
+          </article>
+        </section>
+      )}
 
       <input
         className="create-input"
@@ -17,18 +246,58 @@ export default function Note() {
         placeholder="Write a title..."
       />
 
-      <button className="media-btn">+ Add Media</button>
+      {/* Media */}
+      <section>
+        {!media && (
+          <button
+            type="button"
+            className="media-btn hover-second"
+            onClick={() => document.getElementById("media-upload").click()}
+          >
+            + Add Media
+          </button>
+        )}
+
+        <input
+          type="file"
+          id="media-upload"
+          accept="image/*"
+          style={{ display: "none" }}
+          onChange={(event) => {
+            const file = event.target.files[0];
+            if (file) {
+              setMedia(URL.createObjectURL(file));
+            }
+          }}
+        />
+
+        {media && (
+          <article className="media-preview">
+            <img src={media} alt="preview" />
+
+            <button
+              className="remove-media-btn hover"
+              type="button"
+              onClick={() => {
+                setMedia(null);
+              }}
+            >
+              Remove
+            </button>
+          </article>
+        )}
+      </section>
 
       <textarea
         className="input-description create-input"
         placeholder="Write a description..."
       />
 
-      <div className="post-button-section">
+      <section className="post-button-section">
         <button className="post-btn" type="submit">
           Post
         </button>
-      </div>
+      </section>
     </form>
   );
 }
