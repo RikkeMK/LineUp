@@ -213,6 +213,7 @@
   border: none;
   outline: none;
   font-size: var(--body-text);
+  color: var(--neutral-grey);
 }
 
 .postCommentButton {
@@ -271,4 +272,75 @@
 .postReplyButton {
   width: 24px;
   height: 24px;
+}
+
+@media (min-width: 768px) {
+  .notesFeed {
+    width: 70%;
+    max-width: 915px;
+  }
+
+  h3 {
+    font-size: var(--h1);
+  }
+
+  .noteItem {
+    margin-bottom: 30px;
+  }
+
+  .noteOptionsMenu {
+    right: auto;
+    left: 50%;
+  }
+
+  .noteHeader {
+    height: 40px;
+  }
+
+  .notePeople img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .notePeopleNames {
+    font-size: var(--h3);
+  }
+
+  .noteDescription {
+    font-size: var(--h3);
+    margin: 15px 0px 25px 10px;
+  }
+
+  .likeIcon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .commentIcon {
+    width: 39px;
+    height: 39px;
+  }
+
+  .noteShare {
+    width: 40px;
+    height: 34px;
+  }
+
+  .noteShare img {
+    width: 32.87px;
+    height: 28.66px;
+  }
+
+  .noteRepost {
+    width: 40px;
+    height: 40px;
+  }
+
+  .reply {
+    font-size: var(--h3);
+  }
+
+  .reply img {
+    width: 30px;
+  }
 }
