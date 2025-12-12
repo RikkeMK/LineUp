@@ -5,4 +5,5 @@ export default [
   route("register", "routes/register.jsx"),
   route("create", "routes/create-page.jsx"),
   route("login", "routes/login.jsx"),
+  route("intro", "routes/intro.jsx"),
 ];
