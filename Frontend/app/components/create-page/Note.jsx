@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from "react";
 
 export default function Note() {
@@ -84,7 +85,8 @@ export default function Note() {
       console.error("Error creating note:", error);
     }
   };
-
+  
+export default function Note() {
   return (
     <form className="create-page-form" onSubmit={handleSubmit}>
       {/* People */}
@@ -242,8 +244,6 @@ export default function Note() {
         className="create-input"
         type="text"
         placeholder="Write a title..."
-        value={title}
-        onChange={(event) => setTitle(event.target.value)}
       />
 
       {/* Media */}
@@ -291,8 +291,6 @@ export default function Note() {
       <textarea
         className="input-description create-input"
         placeholder="Write a description..."
-        value={description}
-        onChange={(event) => setDescription(event.target.value)}
       />
 
       <section className="post-button-section">

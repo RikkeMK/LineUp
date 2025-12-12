@@ -1,0 +1,734 @@
+/* ========================================
+   REGISTRATION FORM STYLES
+   Mobile-first multi-step registration
+   ======================================== */
+
+/* ========================================
+   MAIN CONTAINER
+   ======================================== */
+
+.register-container {
+  width: 100%;
+  height: 852px;
+  position: relative;
+  border-radius: 56px;
+  background-color: var(--neutral-white);
+  overflow: hidden;
+  text-align: center;
+  font-size: var(--h3);
+  color: var(--neutral-black);
+  font-family: "SF Compact Display";
+}
+
+/* ========================================
+   PROGRESS BAR (Top of Form)
+   ======================================== */
+
+.progress-bar {
+  position: absolute;
+  top: 100px;
+  left: calc(50% - 150px);
+  width: 300px;
+  height: 6px;
+}
+
+/* Background track */
+.progress-bar-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 6px;
+  border-radius: 25px;
+  background-color: var(--neutral-melting-glacier);
+}
+
+/* Active fill indicator */
+.progress-bar-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 6px;
+  border-radius: 25px;
+  background-color: var(--primary-color-crocus-yellow);
+  border: 1px solid var(--primary-color-crocus-yellow);
+  box-sizing: border-box;
+  transition: width 0.3s ease;
+}
+
+/* Progress width for each step */
+.progress-bar-fill--step1 {
+  width: 75px;
+}
+.progress-bar-fill--step2 {
+  width: 150px;
+}
+.progress-bar-fill--step3 {
+  width: 225px;
+}
+.progress-bar-fill--step4 {
+  width: 300px;
+}
+
+/* ========================================
+   STEP 1: AUTHENTICATION (Email/Password)
+   ======================================== */
+
+/* Container for Step 1 */
+.signUpParent {
+  position: absolute;
+  top: 169px;
+  left: calc(50% - 130px);
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: center;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  font-family: var(--font-family);
+}
+
+/* Sign Up Title */
+.signUp {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--h1);
+  letter-spacing: 0.01em;
+  line-height: 24px;
+  font-family: Inter;
+  color: var(--primary-color-blackberry-harvest);
+}
+
+/* Form wrapper */
+.frameParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+}
+
+/* Input fields container */
+.byContinuingYouAgreeToLinParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  text-align: left;
+  color: var(--neutral-grey);
+}
+
+/* Terms of service text */
+.byContinuingYou {
+  align-self: stretch;
+  position: relative;
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+  text-align: center;
+}
+
+/* Input wrapper */
+.enterYourEmailWrapper {
+  width: 260px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-sizing: border-box;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10px;
+}
+
+/* Text input */
+.enterYourEmail {
+  position: relative;
+  letter-spacing: 0.5px;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  font-family: var(--font-family);
+  text-align: center;
+}
+
+.enterYourEmail::placeholder {
+  color: var(--neutral-grey);
+  text-align: center;
+}
+
+/* Primary button container */
+.buttonYellowParent {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Primary yellow button */
+.buttonYellow {
+  height: 34px;
+  border-radius: 400px;
+  background-color: var(--primary-color-crocus-yellow);
+  display: flex;
+  align-items: center;
+  padding: 4px 20px;
+  box-sizing: border-box;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.buttonYellow:hover {
+  opacity: 0.9;
+}
+
+/* "or" divider text */
+.or {
+  align-self: stretch;
+  position: relative;
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+}
+
+/* Alternative sign-up options (Google, Apple) */
+.alternativeSignUp {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px;
+  font-family: "Helvetica Now Display";
+}
+
+/* Third-party auth buttons */
+.buttonYellow2,
+.buttonYellow3 {
+  width: 240px;
+  border-radius: 400px;
+  border: 1px solid #404040;
+  background-color: var(--neutral-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.buttonYellow2:hover,
+.buttonYellow3:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+.buttonYellow3 {
+  color: #404040;
+}
+
+/* Footer link container */
+.alreadyHaveAnContainer {
+  width: 260px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+  cursor: pointer;
+}
+
+.alreadyHaveAnContainer2 {
+  width: 100%;
+}
+
+/* Log In link */
+.logIn {
+  color: #007aff;
+}
+
+/* Skip link */
+.skipForNow {
+  position: relative;
+  text-decoration: underline;
+  letter-spacing: 0.5px;
+  font-size: var(--body-text);
+  color: var(--neutral-black);
+  cursor: pointer;
+}
+
+/* ========================================
+   STEP 2: USER TYPE SELECTION
+   ======================================== */
+
+/* Continue button for Step 2 */
+.buttonYellow.step2-button {
+  position: absolute;
+  top: 741px;
+  left: calc(50% - 53.5px);
+  height: 34px;
+  padding: 4px 20px;
+  border-radius: 400px;
+  border: none;
+  background-color: var(--primary-color-crocus-yellow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: var(--body-text);
+  font-family: var(--font-family);
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.buttonYellow.step2-button:hover {
+  opacity: 0.9;
+}
+
+.buttonText {
+  position: relative;
+  letter-spacing: 0.5px;
+}
+
+/* ========================================
+   STEP 3: PROFILE DETAILS (Form Fields)
+   ======================================== */
+
+/* Form section container */
+.form-section {
+  position: absolute;
+  top: 169px;
+  left: calc(50% - 130px);
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  text-align: left;
+  font-family: var(--font-family);
+}
+
+/* Form fields wrapper */
+.form-fields {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: left;
+  color: var(--neutral-grey);
+}
+
+/* Grid layout for form fields */
+.form-grid {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Individual form field group */
+.form-group {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* Form labels */
+.form-label {
+  align-self: stretch;
+  position: relative;
+  font-size: var(--h3);
+  letter-spacing: 0.5px;
+  line-height: 19px;
+  color: var(--neutral-black);
+}
+
+.form-label--secondary {
+  color: var(--neutral-black);
+}
+
+/* Text/date input fields */
+.form-input {
+  width: 260px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: var(--neutral-white);
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  color: #a0a0a0;
+  text-align: center;
+  box-sizing: border-box;
+  font-family: var(--font-family);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary-color-crocus-yellow);
+  color: var(--neutral-black);
+}
+
+.form-input::placeholder {
+  color: #a0a0a0;
+  text-align: center;
+}
+
+.form-input--error {
+  border-color: var(--accent-error);
+}
+
+/* Validation error messages */
+.form-error {
+  margin-top: 0.25rem;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--accent-error);
+}
+
+.error-center {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--accent-error);
+  text-align: center;
+}
+
+/* Standard checkbox */
+.checkbox-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+  accent-color: var(--primary-color-crocus-yellow);
+}
+
+.checkbox-label {
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+}
+
+/* Remote work toggle (pill switch) */
+.remote-wrapper {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.remote-toggle {
+  width: 53px;
+  padding: 3px;
+  border-radius: 23px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: var(--neutral-white);
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remote-toggle:has(.remote-checkbox:checked) {
+  justify-content: flex-end;
+}
+
+.remote-checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: var(--neutral-white);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.remote-checkbox:checked {
+  background-color: var(--primary-color-crocus-yellow);
+}
+
+.remote-label {
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  color: var(--neutral-black);
+}
+
+/* Conditional location field (hidden when remote is true) */
+.location-field {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.3s ease,
+    visibility 0.3s ease;
+}
+
+.location-field--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Form action buttons */
+.button-group {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.button {
+  height: 34px;
+  padding: 4px 20px;
+  border-radius: 400px;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.button--primary {
+  background-color: var(--primary-color-crocus-yellow);
+  color: var(--neutral-black);
+}
+
+.button--primary:hover {
+  opacity: 0.9;
+}
+
+.button--secondary {
+  border: 1px solid var(--neutral-grey);
+  background-color: var(--neutral-white);
+  color: var(--neutral-grey);
+}
+
+.button--secondary:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+.button--full {
+  width: 100%;
+  justify-content: center;
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* User type selection container */
+.jgv1Parent {
+  position: absolute;
+  top: 169px;
+  left: calc(50% - 111.5px);
+  width: 223px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  font-size: var(--h2);
+  color: var(--neutral-grey);
+  font-family: var(--font-family);
+}
+
+/* Logo icon */
+.jgv1Icon {
+  width: 46.3px;
+  max-height: 100%;
+}
+
+/* User type options wrapper */
+.typeOfUserSelection {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* User type selection cards (musician / not-a-musician) */
+.symbolParent,
+.symbolGroup {
+  align-self: stretch;
+  padding: 20px;
+  border-radius: 25px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.symbolGroup {
+  padding: 20px 30px;
+}
+
+.symbolParent:hover,
+.symbolGroup:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+/* Selected state */
+.symbolParent--selected,
+.symbolGroup--selected {
+  border-color: var(--primary-color-crocus-yellow);
+  background-color: transparent;
+}
+
+/* Card titles */
+.symbol,
+.symbol3 {
+  align-self: stretch;
+  font-size: var(--h2);
+  letter-spacing: 0.5px;
+  line-height: 19px;
+  mix-blend-mode: linear-burn;
+}
+
+.symbol3 {
+  flex-shrink: 0;
+}
+
+/* Card descriptions */
+.symbol2 {
+  align-self: stretch;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  mix-blend-mode: linear-burn;
+}
+
+.symbol4 {
+  width: 179px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  mix-blend-mode: linear-burn;
+  flex-shrink: 0;
+}
+
+/* Checkmark icons */
+.frameChild,
+.frameItem {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   STEP 4: WANTS/PREFERENCES (Optional)
+   ======================================== */
+
+/* Preferences container */
+.iAmLookingToParent {
+  position: absolute;
+  top: 169px;
+  left: calc(50% - 111.5px);
+  width: 223px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 60px;
+  font-size: var(--h2);
+  color: var(--neutral-grey);
+  font-family: var(--font-family);
+}
+
+/* Title */
+.iAmLooking {
+  align-self: stretch;
+  font-size: var(--h2);
+  letter-spacing: 0.5px;
+  line-height: 19px;
+  color: var(--neutral-black);
+  text-align: center;
+}
+
+/* Preference options wrapper */
+.wantsSelection {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+/* Individual preference option card */
+.optionChoice {
+  align-self: stretch;
+  padding: 15px 20px;
+  border-radius: 25px;
+  border: 1px solid var(--neutral-grey);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.optionChoice:hover {
+  background-color: var(--neutral-light-grey);
+}
+
+/* Selected state */
+.optionChoice--selected {
+  border-color: var(--primary-color-crocus-yellow);
+  background-color: var(--neutral-light-grey);
+}
+
+/* Checkmark icon */
+.optionChoiceChild {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+/* Option text */
+.connectToFellow {
+  flex: 1;
+  font-size: var(--body-text);
+  letter-spacing: 0.5px;
+  font-family: var(--font-family);
+  color: var(--neutral-grey);
+  text-align: left;
+}

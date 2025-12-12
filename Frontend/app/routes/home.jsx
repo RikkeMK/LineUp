@@ -1,12 +1,9 @@
-import { Welcome } from "../welcome/welcome";
-
-export function meta() {
-  return [
-    { title: "New React Router App" },
-    { name: "description", content: "Welcome to React Router!" },
-  ];
-}
+import Notes from "../components/home/notes";
 
 export default function Home() {
-  return <Welcome />;
+  return (
+    <div className="container mx-auto">
+      <Notes />
+    </div>
+  );
 }
