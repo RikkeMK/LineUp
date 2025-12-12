@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styles from "./new-chat-function.module-kopi.css";
+/* import styles from "./new-chat-function.module-kopi.css"; */
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
