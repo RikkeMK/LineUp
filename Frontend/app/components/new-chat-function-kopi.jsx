@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import styles from "./new-chat-function.module.css";
+import styles from "./new-chat-function.module-kopi.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -18,14 +18,14 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
     try {
       setLoading(true);
       const response = await fetch(`${API_URL}/api/users`);
-      
+
       if (!response.ok) {
         throw new Error("Failed to fetch users");
       }
-      
+
       const data = await response.json();
       // Filter out the current user
-      const otherUsers = data.filter(user => user.id !== currentUserId);
+      const otherUsers = data.filter((user) => user.id !== currentUserId);
       setUsers(otherUsers);
     } catch (err) {
       console.error("Error fetching users:", err);
@@ -55,7 +55,7 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
       }
 
       const newThread = await response.json();
-      
+
       // Navigate to the new thread
       window.location.href = `/chats/${newThread.id}`;
       onClose();
@@ -65,7 +65,7 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
     }
   };
 
-  const filteredUsers = users.filter(user =>
+  const filteredUsers = users.filter((user) =>
     user.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -77,16 +77,30 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
         <div className={styles.modalHeader}>
           <h2>New Message</h2>
           <button className={styles.closeButton} onClick={onClose}>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M18 6L6 18M6 6l12 12"/>
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
+              <path d="M18 6L6 18M6 6l12 12" />
             </svg>
           </button>
         </div>
 
         <div className={styles.searchBox}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <circle cx="11" cy="11" r="8"/>
-            <path d="m21 21-4.35-4.35"/>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+          >
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
           </svg>
           <input
             type="text"

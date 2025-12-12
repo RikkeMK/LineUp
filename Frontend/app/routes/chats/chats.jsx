@@ -2,14 +2,17 @@ import { Link, Outlet, useParams } from "react-router";
 import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
-import NewChatFunction from "../../components/new-chat-function";
+import NewChatFunction from "../../components/new-chat-function-kopi.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export function meta() {
   return [
     { title: "Messages" },
-    { name: "description", content: "Chat with other musicians and collaborators" },
+    {
+      name: "description",
+      content: "Chat with other musicians and collaborators",
+    },
   ];
 }
 
@@ -32,28 +35,27 @@ export default function Chats() {
     try {
       setLoading(true);
       const response = await fetch(`${API_URL}/api/threads/${currentUserId}`);
-      
+
       if (!response.ok) {
         throw new Error("Failed to fetch threads");
       }
-      
+
       const data = await response.json();
-      
-      
-      const transformedChats = data.map(thread => ({
+
+      const transformedChats = data.map((thread) => ({
         id: thread.id,
         name: thread.other_user_name || "Unknown User",
         lastMessage: thread.last_message || "No messages yet",
-        timestamp: thread.last_message_time 
-          ? new Date(thread.last_message_time).toLocaleTimeString('en-US', {
-              hour: '2-digit',
-              minute: '2-digit',
-              hour12: false
+        timestamp: thread.last_message_time
+          ? new Date(thread.last_message_time).toLocaleTimeString("en-US", {
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
             })
           : "",
         profilePic: null,
       }));
-      
+
       setChats(transformedChats);
       setError(null);
     } catch (err) {
@@ -66,23 +68,39 @@ export default function Chats() {
 
   return (
     <div className={layoutStyles.chatsLayout}>
-      <div className={`${styles.messagesContainer} ${params?.threadId ? styles.hideOnMobile : ''}`}>
+      <div
+        className={`${styles.messagesContainer} ${params?.threadId ? styles.hideOnMobile : ""}`}
+      >
         <header className={styles.messagesHeader}>
           <h1>Messages</h1>
           <div className={styles.messagesActions}>
             <button className={styles.iconButton} aria-label="Search">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="8"/>
-                <path d="m21 21-4.35-4.35"/>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.35-4.35" />
               </svg>
             </button>
-            <button 
-              className={styles.iconButton} 
+            <button
+              className={styles.iconButton}
               aria-label="New message"
               onClick={() => setShowNewChatModal(true)}
             >
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M12 5v14M5 12h14"/>
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M12 5v14M5 12h14" />
               </svg>
             </button>
           </div>
@@ -122,7 +140,7 @@ export default function Chats() {
                 <Link
                   key={chat.id}
                   to={`/chats/${chat.id}`}
-                  className={`${styles.chatItem} ${params.threadId === chat.id ? styles.active : ''}`}
+                  className={`${styles.chatItem} ${params.threadId === chat.id ? styles.active : ""}`}
                 >
                   <div className={styles.chatAvatar}>
                     {chat.profilePic ? (
@@ -136,7 +154,9 @@ export default function Chats() {
                   <div className={styles.chatContent}>
                     <div className={styles.chatHeader}>
                       <h3 className={styles.chatName}>{chat.name}</h3>
-                      <span className={styles.chatTimestamp}>{chat.timestamp}</span>
+                      <span className={styles.chatTimestamp}>
+                        {chat.timestamp}
+                      </span>
                     </div>
                     <p className={styles.chatPreview}>{chat.lastMessage}</p>
                   </div>
@@ -157,7 +177,7 @@ export default function Chats() {
           <p>Select a conversation to start messaging</p>
         </div>
       )}
-      <NewChatFunction 
+      <NewChatFunction
         isOpen={showNewChatModal}
         onClose={() => setShowNewChatModal(false)}
         currentUserId={currentUserId}
