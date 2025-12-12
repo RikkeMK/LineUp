@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 
 export default function Request() {
@@ -92,13 +91,6 @@ export default function Request() {
     <form className="create-page-form" onSubmit={handleSubmit}>
       <section className={`${showPeople ? "activated" : ""}`}>
         <article className="user-container">
-        
-export default function Request() {
-  return (
-    <div>
-      <p>Hej</p>
-      <form className="create-page-form" onSubmit={handleSubmit}>
-        <article className="people-container">
           <div className="user">
             <img src="/users/freja.png" alt="" />
             {/* Temporary hardcoded user */}
