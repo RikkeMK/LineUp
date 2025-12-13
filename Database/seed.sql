@@ -2,7 +2,7 @@
 -- USERS
 -- ============================
 INSERT INTO users (user_id, user_type) VALUES
-('11111111-1111-1111-1111-111111111111', 'musician'),
+('edcfd41b-77ac-43f0-8f41-2b132e36d9ac', 'musician'),
 ('22222222-2222-2222-2222-222222222222', 'musician'),
 ('33333333-3333-3333-3333-333333333333', 'not_a_musician'),
 ('44444444-4444-4444-4444-444444444444', 'not_a_musician');
@@ -15,7 +15,7 @@ INSERT INTO musician (
     location, profile_picture_url, biography, about_me, wants, genres, theme
 ) VALUES
 (
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  'Lars', 'Hansen', '1990-05-10', '+4511111111',
  'København', 'https://img.com/lars.png',
  'Guitarist med 15 års erfaring.', 'Leder efter band.',
@@ -57,7 +57,7 @@ INSERT INTO not_a_musician (
 INSERT INTO notes (id, user_id, people, title, description, media, tags) VALUES
 (
  'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  '{"friends":["Maria","Jonas"]}',
  'Idé til nyt nummer',
  'Skal bygges over en blues progression.',
@@ -90,7 +90,7 @@ INSERT INTO requests (id, user_id, title, description, paid_opp, location, media
 ),
 (
  'dddddddd-dddd-dddd-dddd-dddddddddddd',
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  'Søger lydtekniker',
  'Skal bruge tekniker til studieoptagelse.',
  false,
@@ -123,7 +123,7 @@ INSERT INTO comments (user_owner, note_owner, message, likes, id) VALUES
 -- ============================
 INSERT INTO replies (user_owner, comment_id, message, likes, id) VALUES
 (
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  'eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee',
  'Tak! Arbejder på det :)',
  2,
@@ -143,7 +143,7 @@ INSERT INTO replies (user_owner, comment_id, message, likes, id) VALUES
 INSERT INTO Threads (id, user_id1, user_id2, name_user1, name_user2) VALUES
 (
  '99999999-9999-9999-9999-999999999999',
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  '22222222-2222-2222-2222-222222222222',
  'Lars', 'Maria'
 );
@@ -155,7 +155,7 @@ INSERT INTO Messages (id, content, user_id, thread_id) VALUES
 (
  'abababab-abab-abab-abab-abababababab',
  'Hey Maria, skal vi øve på torsdag?',
- '11111111-1111-1111-1111-111111111111',
+ 'edcfd41b-77ac-43f0-8f41-2b132e36d9ac',
  '99999999-9999-9999-9999-999999999999'
 ),
 (
