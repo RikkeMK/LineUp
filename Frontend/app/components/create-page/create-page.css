@@ -249,7 +249,7 @@
   display: flex;
   justify-content: space-between;
 
-  article {
+  div {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
