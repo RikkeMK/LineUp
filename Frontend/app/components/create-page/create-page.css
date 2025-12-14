@@ -4,7 +4,7 @@
 }
 
 .create-page-form {
-  padding: 10px 40px 10px 40px;
+  padding: 10px 40px 100px 40px;
 }
 
 .hover:hover {
@@ -21,6 +21,10 @@
   border-color: var(--primary-color-blackberry-harvest);
 }
 
+.create-page-main {
+  background-color: white;
+}
+
 /* === Nav === */
 .create-page-nav {
   display: flex;
@@ -28,8 +32,9 @@
   justify-content: space-around;
   padding: 0 82px;
   border-bottom: 2px solid var(--neutral-light-grey);
-  margin-inline: 40px;
+  margin-inline: 60px;
   padding-bottom: 8px;
+  padding-top: 10px;
 }
 
 .create-page-nav button {
@@ -81,7 +86,7 @@
 
 .selected-user-container {
   position: absolute;
-  left: 60px;
+  left: 70px;
 }
 
 .find-people-container {
