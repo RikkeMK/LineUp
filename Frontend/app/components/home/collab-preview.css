@@ -1,0 +1,203 @@
+.collab-section {
+  border-bottom: 1px solid #e4e6eb;
+}
+
+.collab-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.collab-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #555555;
+  margin: 0;
+}
+
+.more-collabs-button {
+  background-color: #ffcf70;
+  color: black;
+  border: none;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  margin-left: 1rem;
+  border-radius: 1.5rem;
+  cursor: pointer;
+  font-weight: 400;
+}
+
+.collab-scroll-container {
+  overflow-x: auto;
+  padding: 0 1rem;
+  margin-bottom: 1rem;
+}
+
+.collab-requests-list {
+  display: flex;
+  gap: 1rem;
+  min-width: min-content;
+}
+
+.collab-card {
+  flex: 0 0 calc(100vw - 2rem);
+  max-width: 350px;
+  background-color: white;
+  border: 1px solid #e4e6eb;
+  border-radius: 1.5rem;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .collab-card {
+    flex: 0 0 calc(50vw - 1.5rem);
+    max-width: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .collab-card {
+    flex: 0 0 calc(33.333% - 0.75rem);
+    max-width: none;
+  }
+}
+
+.collab-card-header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.collab-avatars {
+  display: flex;
+  align-items: center;
+}
+
+.collab-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 2px solid white;
+}
+
+.collab-avatars .collab-user-avatar:not(:first-child) {
+  margin-left: -12px;
+}
+
+.collab-user-info {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.collab-card-divider {
+  height: 1px;
+  background-color: #e4e6eb;
+}
+
+.collab-card-content {
+  padding: 1rem;
+}
+
+.collab-card-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+}
+
+.collab-card-description {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0 0 1rem 0;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.collab-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.collab-card-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  font-size: 0.8rem;
+}
+
+.collab-card-right {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.collab-location {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.dash {
+  font-weight: 200;
+  padding-bottom: 0.1rem;
+}
+
+.collab-time-posted {
+  color: #9ca3af;
+  font-size: 0.75rem;
+}
+
+.collab-read-more {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.collab-read-more:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+.collab-loading,
+.collab-error,
+.collab-empty {
+  padding: 2rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.collab-error {
+  color: #ef4444;
+}
+
+.collab-card-header {
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.collab-user-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.collab-user-info {
+  font-size: 0.9rem;
+  color: #6b7280;
+  font-weight: 500;
+}
