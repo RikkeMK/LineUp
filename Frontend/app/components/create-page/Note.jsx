@@ -11,6 +11,9 @@ export default function Note() {
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
 
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
+
   const apiUrl = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
@@ -58,7 +61,11 @@ export default function Note() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsSubmitting(true);
+    setSuccess(false);
     try {
+      await new Promise((res) => setTimeout(res, 500));
+
       const response = await fetch(`${apiUrl}/api/notes`, {
         method: "POST",
         headers: {
@@ -80,8 +87,13 @@ export default function Note() {
       setSelectedPeople([]);
       setTags([]);
       setMedia(null);
+
+      setSuccess(true);
     } catch (error) {
       console.error("Error creating note:", error);
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSuccess(false), 3000);
     }
   };
 
@@ -295,10 +307,15 @@ export default function Note() {
         onChange={(event) => setDescription(event.target.value)}
       />
 
-      <section className="post-button-section">
-        <button className="post-btn" type="submit">
-          Post
+      <section
+        className={`post-button-section ${!isSubmitting && success ? "success-shown" : ""}`}
+      >
+        <button className="post-btn" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? <span className="loader"></span> : "Post"}
         </button>
+        {success && (
+          <span className="success-message">Note posted successfully!</span>
+        )}
       </section>
     </form>
   );
