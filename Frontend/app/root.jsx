@@ -5,6 +5,7 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import "./app.css";
@@ -44,13 +45,21 @@ export function Layout({ children }) {
 }
 
 export default function App() {
+  const location = useLocation();
+  const isIndexPage = location.pathname === "/";
+
   return (
     <>
-      <TopNav />
-      <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
+      {!isIndexPage && <TopNav />}
+      <div
+        style={{
+          paddingTop: isIndexPage ? "0" : "60px",
+          paddingBottom: isIndexPage ? "0" : "80px",
+        }}
+      >
         <Outlet />
       </div>
-      <BottomNav />
+      {!isIndexPage && <BottomNav />}
     </>
   );
 }
