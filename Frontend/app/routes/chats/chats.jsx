@@ -2,7 +2,7 @@ import { Link, Outlet, useParams } from "react-router";
 import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
-import NewChatFunction from "../../components/new-chat-function-kopi.jsx";
+import NewChatFunction from "../../components/new-chat-function.jsx";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
