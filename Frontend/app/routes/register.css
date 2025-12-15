@@ -9,7 +9,8 @@
 
 .register-container {
   width: 100%;
-  height: 852px;
+  min-height: 852px;
+  height: auto;
   position: relative;
   border-radius: 56px;
   background-color: var(--neutral-white);
@@ -18,6 +19,15 @@
   font-size: var(--h3);
   color: var(--neutral-black);
   font-family: "SF Compact Display";
+}
+
+@media (min-width: 1024px) {
+  .register-container {
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 24px;
+    min-height: 852px;
+  }
 }
 
 /* ========================================
@@ -70,6 +80,22 @@
   width: 300px;
 }
 
+@media (min-width: 1024px) {
+  .progress-bar {
+    width: 400px;
+    left: calc(50% - 200px);
+  }
+  
+  .progress-bar-bg {
+    width: 400px;
+  }
+  
+  .progress-bar-fill--step1 { width: 100px; }
+  .progress-bar-fill--step2 { width: 200px; }
+  .progress-bar-fill--step3 { width: 300px; }
+  .progress-bar-fill--step4 { width: 400px; }
+}
+
 /* ========================================
    STEP 1: AUTHENTICATION (Email/Password)
    ======================================== */
@@ -89,6 +115,14 @@
   font-size: var(--body-text);
   color: var(--neutral-black);
   font-family: var(--font-family);
+}
+
+@media (min-width: 1024px) {
+  .signUpParent {
+    width: 450px;
+    left: calc(50% - 225px);
+    top: 120px;
+  }
 }
 
 /* Sign Up Title */
@@ -145,6 +179,13 @@
   padding: 10px;
 }
 
+@media (min-width: 1024px) {
+  .enterYourEmailWrapper {
+    width: 450px;
+    padding: 14px;
+  }
+}
+
 /* Text input */
 .enterYourEmail {
   position: relative;
@@ -188,6 +229,14 @@
   transition: opacity 0.2s ease;
 }
 
+@media (min-width: 1024px) {
+  .buttonYellow {
+    height: 44px;
+    padding: 8px 32px;
+    font-size: 16px;
+  }
+}
+
 .buttonYellow:hover {
   opacity: 0.9;
 }
@@ -227,6 +276,14 @@
   transition: background-color 0.2s ease;
 }
 
+@media (min-width: 1024px) {
+  .buttonYellow2,
+  .buttonYellow3 {
+    width: 350px;
+    height: 44px;
+  }
+}
+
 .buttonYellow2:hover,
 .buttonYellow3:hover {
   background-color: var(--neutral-light-grey);
@@ -245,6 +302,12 @@
   letter-spacing: 0.5px;
   color: var(--neutral-black);
   cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .alreadyHaveAnContainer {
+    width: 450px;
+  }
 }
 
 .alreadyHaveAnContainer2 {
@@ -294,6 +357,14 @@
   opacity: 0.9;
 }
 
+@media (min-width: 1024px) {
+  .buttonYellow.step2-button {
+    height: 44px;
+    padding: 8px 32px;
+    font-size: 16px;
+  }
+}
+
 .buttonText {
   position: relative;
   letter-spacing: 0.5px;
@@ -318,6 +389,14 @@
   font-family: var(--font-family);
 }
 
+@media (min-width: 1024px) {
+  .form-section {
+    width: 450px;
+    left: calc(50% - 225px);
+    top: 160px;
+  }
+}
+
 /* Form fields wrapper */
 .form-fields {
   align-self: stretch;
@@ -330,6 +409,14 @@
   color: var(--neutral-grey);
 }
 
+@media (min-width: 1024px) {
+  .form-fields {
+    gap: 20px;
+    max-width: 450px;
+    width: 100%;
+  }
+}
+
 /* Grid layout for form fields */
 .form-grid {
   align-self: stretch;
@@ -340,6 +427,15 @@
   gap: 16px;
 }
 
+@media (min-width: 1024px) {
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+  }
+}
+
 /* Individual form field group */
 .form-group {
   align-self: stretch;
@@ -348,6 +444,16 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
+}
+
+@media (min-width: 1024px) {
+  .form-grid .form-group {
+    align-self: start;
+  }
+  
+  .form-grid .form-group--full-width {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Form labels */
@@ -377,6 +483,14 @@
   text-align: center;
   box-sizing: border-box;
   font-family: var(--font-family);
+}
+
+@media (min-width: 1024px) {
+  .form-input {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+  }
 }
 
 .form-input:focus {
@@ -530,6 +644,14 @@
   opacity: 0.9;
 }
 
+@media (min-width: 1024px) {
+  .button--primary {
+    height: 44px;
+    padding: 8px 32px;
+    font-size: 16px;
+  }
+}
+
 .button--secondary {
   border: 1px solid var(--neutral-grey);
   background-color: var(--neutral-white);
@@ -565,6 +687,15 @@
   font-family: var(--font-family);
 }
 
+@media (min-width: 1024px) {
+  .jgv1Parent {
+    width: 400px;
+    left: calc(50% - 200px);
+    gap: 80px;
+    top: 160px;
+  }
+}
+
 /* Logo icon */
 .jgv1Icon {
   width: 46.3px;
@@ -597,6 +728,13 @@
 
 .symbolGroup {
   padding: 20px 30px;
+}
+
+@media (min-width: 1024px) {
+  .symbolParent,
+  .symbolGroup {
+    padding: 30px;
+  }
 }
 
 .symbolParent:hover,
@@ -671,6 +809,15 @@
   font-size: var(--h2);
   color: var(--neutral-grey);
   font-family: var(--font-family);
+}
+
+@media (min-width: 1024px) {
+  .iAmLookingToParent {
+    width: 400px;
+    left: calc(50% - 200px);
+    gap: 50px;
+    top: 160px;
+  }
 }
 
 /* Title */
