@@ -23,13 +23,13 @@ app.get("/", async (req, res) => {
 app.post("/api/notes", async (req, res) => {
   try {
     // Temporary hardcoded user_id
-    const user_id = "11111111-1111-1111-1111-111111111111";
-    const { people = null, title, description, media, tags = [] } = req.body;
+    const user_id = "22222222-2222-2222-2222-222222222222";
+    const { people, title, description, media, tags = [] } = req.body;
 
     // Required
     if (!title || !description) {
       return res.status(400).json({
-        error: "Title, description, and location are required.",
+        error: "Title and description are required.",
       });
     }
 
@@ -61,7 +61,7 @@ app.post("/api/notes", async (req, res) => {
 app.post("/api/request", async (req, res) => {
   try {
     // Temporary hardcoded user_id
-    const user_id = "11111111-1111-1111-1111-111111111111";
+    const user_id = "22222222-2222-2222-2222-222222222222";
     const {
       title,
       description,
