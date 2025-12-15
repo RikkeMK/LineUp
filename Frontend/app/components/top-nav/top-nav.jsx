@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate, useLocation } from "react-router";
 import styles from "./top-nav.module.css";
+import { useAuth } from "../../context/AuthContext";
 
 export default function TopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showCommunityDropdown, setShowCommunityDropdown] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+  const { signOut } = useAuth();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -22,10 +24,10 @@ export default function TopNav() {
     setShowCommunityDropdown(!showCommunityDropdown);
   };
 
-  const handleLogout = () => {
-    // TODO: Add logout logic here (clear session, tokens, etc.)
+  const handleLogout = async () => {
+    await signOut();
     closeMenu();
-    navigate("/login"); // Opsæt link til Login page her
+    navigate("/login");
   };
 
   const isActive = (path) => {
