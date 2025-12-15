@@ -2,9 +2,10 @@
 .messagesContainer {
   width: 100%;
   background-color: var(--neutral-white);
-  min-height: 100vh;
+  height: 100%;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 
 @media (max-width: 767px) {
@@ -17,7 +18,7 @@
   .messagesContainer {
     max-width: none;
     width: 380px;
-    height: 100vh;
+    height: 100%;
     margin: 0;
   }
 }
@@ -31,6 +32,9 @@
   justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
 .messagesHeader h1 {
@@ -66,6 +70,9 @@
   display: flex;
   background-color: var(--neutral-white);
   border-bottom: 1px solid var(--neutral-melting-glacier);
+  position: sticky;
+  top: 72px;
+  z-index: 10;
 }
 
 .tab {

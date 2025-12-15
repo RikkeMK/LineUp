@@ -18,6 +18,12 @@ export default function BottomNav() {
     return location.pathname === path;
   };
 
+  // Hide bottom nav on chat thread pages
+  const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
+  if (isChatThread) {
+    return null;
+  }
+
   return (
     <>
       <nav className={`${styles.bottomNav} ${showCommunityMenu ? styles.faded : ''}`}>
