@@ -1,8 +1,7 @@
 import { Link, useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import styles from "./chat-thread.module.css";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+import { apiFetch } from "../../lib/apiFetch";
 
 export function meta({ params }) {
   return [
@@ -36,7 +35,7 @@ export default function ChatThread() {
 
   const fetchThreadDetails = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/threads/${threadId}/details`);
+      const response = await apiFetch(`/api/threads/${threadId}/details`);
       
       if (!response.ok) {
         throw new Error("Failed to fetch thread details");
@@ -53,7 +52,7 @@ export default function ChatThread() {
   const fetchMessages = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`);
+      const response = await apiFetch(`/api/threads/${threadId}/messages`);
       
       if (!response.ok) {
         throw new Error("Failed to fetch messages");
@@ -108,7 +107,7 @@ export default function ChatThread() {
     e.preventDefault();
     if (message.trim()) {
       try {
-        const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`, {
+        const response = await apiFetch(`/api/threads/${threadId}/messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

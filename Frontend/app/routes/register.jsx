@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef } from "react";
-import { Form, useActionData, redirect } from "react-router";
+import { Form, useActionData, redirect, Link } from "react-router";
 import "./register.css";
 import { supabase } from "../lib/supabase";
+import { apiFetch } from "../lib/apiFetch";
 
 export function meta() {
   return [
@@ -156,10 +157,9 @@ export async function clientAction({ request }) {
 
       // Insert user data into appropriate table based on userType
       let apiResponse;
-      const apiUrl = import.meta.env.VITE_API_URL;
 
       if (finalData.userType === "musician") {
-        apiResponse = await fetch(`${apiUrl}/api/users/musician`, {
+        apiResponse = await apiFetch(`/api/users/musician`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -188,7 +188,7 @@ export async function clientAction({ request }) {
           wants: finalData.wants || [],
         };
 
-        apiResponse = await fetch(`${apiUrl}/api/users/not-a-musician`, {
+        apiResponse = await apiFetch(`/api/users/not-a-musician`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -202,19 +202,8 @@ export async function clientAction({ request }) {
         console.error("API error details:", errorData);
         throw new Error("Unable to complete registration. Please try again.");
       }
-
-      const userData = await apiResponse.json();
       
-
-      //Routing stuff, disregard for review
-
-      //return redirect("/login?registered=true");
-      //should redirect to home with this? or to login?
-
-      //TODO
-      //figure out passing the user on to the rest of the app after registration
-
-      return redirect("/"); // Redirect to home or dashboard after successful registration
+      return redirect("/login?registered=true"); // Redirect to login with registered flag
     } catch (error) {
       console.error("Registration error:", error);
       return {
@@ -361,12 +350,12 @@ export default function Register() {
             </div>
           </div>
         </div>
-        <div className="alreadyHaveAnContainer">
+        <Link to="/login" className="alreadyHaveAnContainer">
           <span className="alreadyHaveAnContainer2">
             <span>Already have an account? </span>
             <span className="logIn">Log In</span>
           </span>
-        </div>
+        </Link>
         <button type="button" className="skipForNow">
           Skip for now
         </button>

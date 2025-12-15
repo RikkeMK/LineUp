@@ -3,8 +3,7 @@ import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
 import NewChatFunction from "../../components/new-chat-function-kopi.jsx";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+import { apiFetch } from "../../lib/apiFetch";
 
 export function meta() {
   return [
@@ -34,7 +33,7 @@ export default function Chats() {
   const fetchThreads = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/api/threads/${currentUserId}`);
+      const response = await apiFetch(`/api/threads/${currentUserId}`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch threads");

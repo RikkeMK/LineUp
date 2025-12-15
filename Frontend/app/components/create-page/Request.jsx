@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { apiFetch } from "../../lib/apiFetch";
 
 export default function Request() {
   const [title, setTitle] = useState("");
@@ -13,10 +14,8 @@ export default function Request() {
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   useEffect(() => {
-    fetch(`${apiUrl}/api/users`)
+    apiFetch(`/api/users`)
       .then((res) => res.json())
       .then((data) => setPeople(data))
       .catch((err) => console.error("Failed to fetch users", err));
@@ -59,7 +58,7 @@ export default function Request() {
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      const response = await fetch(`${apiUrl}/api/request`, {
+      const response = await apiFetch(`/api/request`, {
         method: "POST",
         headers: { "content-Type": "application/json" },
         body: JSON.stringify({
