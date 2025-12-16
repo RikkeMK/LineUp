@@ -2,6 +2,7 @@
 import express from "express";
 import cors from "cors";
 import sql from "./db.js";
+import { requireAuth } from "./auth.js";
 
 // === Set up Express app ===
 const app = express();
@@ -19,10 +20,10 @@ app.get("/", async (req, res) => {
 // === POST NOTES ===
 // -- POST /api/notes
 // -- Creates new notes in the database.
-app.post("/api/notes", async (req, res) => {
+app.post("/api/notes", requireAuth, async (req, res) => {
   try {
-    // Temporary hardcoded user_id
-    const user_id = "22222222-2222-2222-2222-222222222222";
+    // Pulls id from requireAuth middleware
+    const user_id = req.userId;
     const { people, title, description, media, tags = [] } = req.body;
 
     // Required
@@ -57,10 +58,10 @@ app.post("/api/notes", async (req, res) => {
 // === POST REQUESTS ===
 // -- POST /api/request
 // -- Creates new requests in the database.
-app.post("/api/request", async (req, res) => {
+app.post("/api/request", requireAuth, async (req, res) => {
   try {
-    // Temporary hardcoded user_id
-    const user_id = "22222222-2222-2222-2222-222222222222";
+    // Pulls id from requireAuth middleware
+    const user_id = req.userId;
     const {
       title,
       description,
@@ -106,7 +107,8 @@ app.post("/api/request", async (req, res) => {
 // Retrieves a user by their UUID from the users table.
 // Validates the ID format before querying the database.
 // Returns the user if found, otherwise returns a 404 "User not found".
-app.get("/api/users/:id", async (req, res) => {
+app.get("/api/users/:id", requireAuth, async (req, res) => {
+  //Could pull user ID from req.userId instead of params to get own profile
   try {
     const { id } = req.params;
 
@@ -169,7 +171,8 @@ app.get("/api/users/:id", async (req, res) => {
 // Expects musician profile data in the request body.
 // Only takes first_name, last_name, phone_number, birth_date, location, and wants, rest are null.
 // Responds with the created musician's details or an error if creation fails.
-app.post("/api/users/musician", async (req, res) => {
+app.post("/api/users/musician", requireAuth, async (req, res) => {
+  //could pull user ID from req.userId instead of body to ensure correct user
   try {
     const {
       user_id,
@@ -263,7 +266,8 @@ app.post("/api/users/musician", async (req, res) => {
 // Expects user profile data in the request body.
 // Only takes company_name, phone_number, remote, location, and wants, rest are null.
 // Responds with the created user's details or an error if creation fails.
-app.post("/api/users/not-a-musician", async (req, res) => {
+app.post("/api/users/not-a-musician", requireAuth, async (req, res) => {
+  //could pull user ID from req.userId instead of body to ensure correct user
   try {
     const {
       user_id,
@@ -350,7 +354,7 @@ app.post("/api/users/not-a-musician", async (req, res) => {
 // GET /api/comments/:note_id
 // Retrieves all comments for a specific note.
 // Returns comments ordered by creation date (newest first).
-app.get("/api/comments/:note_id", async (req, res) => {
+app.get("/api/comments/:note_id", requireAuth, async (req, res) => {
   try {
     const { note_id } = req.params;
 
@@ -384,7 +388,7 @@ app.get("/api/comments/:note_id", async (req, res) => {
 // GET /api/replies/:comment_id
 // Retrieves all replies for a specific comment.
 // Returns replies ordered by creation date (newest first).
-app.get("/api/replies/:comment_id", async (req, res) => {
+app.get("/api/replies/:comment_id", requireAuth, async (req, res) => {
   try {
     const { comment_id } = req.params;
 
@@ -417,7 +421,7 @@ app.get("/api/replies/:comment_id", async (req, res) => {
 // GET /api/notes
 // Retrieves all notes for the home page feed.
 // Returns notes ordered by creation date (newest first).
-app.get("/api/notes", async (req, res) => {
+app.get("/api/notes", requireAuth, async (req, res) => {
   try {
     const notes = await sql`
       SELECT * FROM notes
@@ -440,7 +444,7 @@ app.get("/api/notes", async (req, res) => {
 // Retrieves all collaboration requests.
 // Returns requests ordered by creation date (newest first).
 // Can be used for both the home page preview and the full requests page.
-app.get("/api/requests", async (req, res) => {
+app.get("/api/requests", requireAuth, async (req, res) => {
   try {
     const requests = await sql`
       SELECT * FROM requests
@@ -461,7 +465,8 @@ app.get("/api/requests", async (req, res) => {
 // Retrieves all notes associated with a specific user by their UUID from the notes table.
 // Validates the ID format before querying the database.
 // Returns the notes if found, otherwise returns an empty array.
-app.get("/api/users/:id/notes", async (req, res) => {
+app.get("/api/users/:id/notes", requireAuth, async (req, res) => {
+  //could pull user ID from req.userId instead of params to get own notes
   try {
     const { id } = req.params;
 
@@ -512,7 +517,7 @@ app.get("/api/users/:id/notes", async (req, res) => {
 // Retrieves all comments associated with a specific note by its ID from the comments table.
 // Validates the note ID format before querying the database.
 // Returns the comments if found, otherwise returns an empty array.
-app.get("/api/notes/:noteId/comments", async (req, res) => {
+app.get("/api/notes/:noteId/comments", requireAuth, async (req, res) => {
   try {
     const { noteId } = req.params;
 
@@ -597,7 +602,7 @@ app.get("/api/notes/:noteId/comments", async (req, res) => {
 
 // GET /api/comments/:commentId/replies
 // Retrieves all replies associated with a specific comment by its ID from the replies table.
-app.get("/api/comments/:commentId/replies", async (req, res) => {
+app.get("/api/comments/:commentId/replies", requireAuth, async (req, res) => {
   try {
     const { commentId } = req.params;
 
@@ -637,7 +642,7 @@ app.get("/api/comments/:commentId/replies", async (req, res) => {
 });
 
 // - Get all users (musicians and non-musicians)
-app.get("/api/users", async (req, res) => {
+app.get("/api/users", requireAuth, async (req, res) => {
   try {
     const musicians = await sql`
       SELECT 
@@ -666,7 +671,9 @@ app.get("/api/users", async (req, res) => {
 });
 
 // - Create a new thread
-app.post("/api/threads", async (req, res) => {
+app.post("/api/threads", requireAuth, async (req, res) => {
+  //could pull user ID from req.userId instead of body to ensure correct user
+  // (getting the logged in user's ID and the other user's ID from the body)
   try {
     const { userId1, userId2, nameUser1, nameUser2 } = req.body;
 
@@ -697,7 +704,8 @@ app.post("/api/threads", async (req, res) => {
 });
 
 // - Get all threads for a specific user
-app.get("/api/threads/:userId", async (req, res) => {
+app.get("/api/threads/:userId", requireAuth, async (req, res) => {
+  //could pull user ID from req.userId instead of params to get own threads
   try {
     const { userId } = req.params;
 
@@ -738,7 +746,7 @@ app.get("/api/threads/:userId", async (req, res) => {
 });
 
 // - Get all messages for a specific thread
-app.get("/api/threads/:threadId/messages", async (req, res) => {
+app.get("/api/threads/:threadId/messages", requireAuth, async (req, res) => {
   try {
     const { threadId } = req.params;
 
@@ -762,7 +770,7 @@ app.get("/api/threads/:threadId/messages", async (req, res) => {
 });
 
 // - Get thread details
-app.get("/api/threads/:threadId/details", async (req, res) => {
+app.get("/api/threads/:threadId/details", requireAuth, async (req, res) => {
   try {
     const { threadId } = req.params;
 
@@ -789,7 +797,7 @@ app.get("/api/threads/:threadId/details", async (req, res) => {
 });
 
 // - Post a new message to a thread
-app.post("/api/threads/:threadId/messages", async (req, res) => {
+app.post("/api/threads/:threadId/messages", requireAuth, async (req, res) => {
   try {
     const { threadId } = req.params;
     const { content, userId } = req.body;

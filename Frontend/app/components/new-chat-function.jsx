@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
+import { apiFetch } from "../lib/apiFetch";
+/* import styles from "./new-chat-function.module-kopi.css"; */
 import styles from "./new-chat-function.module.css";
-
-const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
 export default function NewChatModal({ isOpen, onClose, currentUserId }) {
   const [users, setUsers] = useState([]);
@@ -17,7 +17,7 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
   const fetchUsers = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/api/users`);
+      const response = await apiFetch(`/api/users`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch users");
@@ -37,7 +37,7 @@ export default function NewChatModal({ isOpen, onClose, currentUserId }) {
   const handleStartChat = async (otherUser) => {
     try {
       // Create a new thread
-      const response = await fetch(`${API_URL}/api/threads`, {
+      const response = await apiFetch(`/api/threads`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

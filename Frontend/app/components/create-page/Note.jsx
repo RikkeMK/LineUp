@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { apiFetch } from "../../lib/apiFetch";
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function Note() {
@@ -15,10 +16,8 @@ export default function Note() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   useEffect(() => {
-    fetch(`${apiUrl}/api/users`)
+    apiFetch(`/api/users`)
       .then((res) => res.json())
       .then((data) => setPeople(data))
       .catch((err) => console.error("Failed to fetch users", err));
@@ -65,9 +64,10 @@ export default function Note() {
     setIsSubmitting(true);
     setSuccess(false);
     try {
+      
       await new Promise((res) => setTimeout(res, 500));
 
-      const response = await fetch(`${apiUrl}/api/notes`, {
+      const response = await apiFetch(`/api/notes`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

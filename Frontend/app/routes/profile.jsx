@@ -3,7 +3,9 @@ import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
 import AboutMe from "../components/profile/AboutSection/AboutMe";
 import { supabase } from "../supabaseClient";
+import { apiFetch } from "../lib/apiFetch";
 import NotesFeed from "../components/profile/NotesFeed/NotesFeed";
+import { data } from "react-router";
 // Skal muligvis ændres til MyProfile
 
 // Define theme styles as CSS variables for easy application of themes on the profile page
@@ -88,67 +90,77 @@ export default function Profile() {
     async function fetchProfile() {
       try {
         // TEMPORARY: Skip auth and fetch first user from database
-        const { data: userData, error: userError } = await supabase
-          .from("users")
-          .select("*")
-          .limit(1)
-          .single();
+        // const { data: userData, error: userError } = await supabase
+        //   .from("users")
+        //   .select("*")
+        //   .limit(1)
+        //   .single();
 
         // ORIGINAL AUTH CODE - Uncomment when ready to use auth:
-        // // Get current user
-        // const {
-        //   data: { user },
-        // } = await supabase.auth.getUser();
+        // Get current user
 
         // if (!user) {
-        //   console.log("No user logged in");
+        //    console.log("No user logged in");
+        //    setLoading(false);
+        //    return;
+        //  }
+
+        // if (userError) {
+        //   console.error("Error fetching user:", userError);
         //   setLoading(false);
         //   return;
         // }
 
-        if (userError) {
-          console.error("Error fetching user:", userError);
-          setLoading(false);
-          return;
-        }
-
-        setUserId(userData.user_id);
-        setUserType(userData.user_type);
+        // setUserId(userData.user_id);
+        // setUserType(userData.user_type);
 
         // Fetch profile based on user_type
-        let profileData = null;
+        
 
-        if (userData.user_type === "musician") {
-          const { data, error } = await supabase
-            .from("musician")
-            .select("*")
-            .eq("musician_id", userData.user_id)
-            .single();
+        // if (userData.user_type === "musician") {
+        //   const { data, error } = await supabase
+        //     .from("musician")
+        //     .select("*")
+        //     .eq("musician_id", userData.user_id)
+        //     .single();
 
-          if (error) {
-            console.error("Error fetching musician profile:", error);
-          } else if (data) {
-            console.log("Fetched musician data:", data);
-            profileData = data;
-          }
-        } else if (userData.user_type === "not_a_musician") {
-          const { data, error } = await supabase
-            .from("not_a_musician")
-            .select("*")
-            .eq("not_a_musician_id", userData.user_id)
-            .single();
+        //   if (error) {
+        //     console.error("Error fetching musician profile:", error);
+        //   } else if (data) {
+        //     console.log("Fetched musician data:", data);
+        //     profileData = data;
+        //   }
+        // } else if (userData.user_type === "not_a_musician") {
+        //   const { data, error } = await supabase
+        //     .from("not_a_musician")
+        //     .select("*")
+        //     .eq("not_a_musician_id", userData.user_id)
+        //     .single();
 
-          if (error) {
-            console.error("Error fetching not_a_musician profile:", error);
-          } else if (data) {
-            console.log("Fetched not_a_musician data:", data);
-            profileData = data;
-          }
-        }
+        //   if (error) {
+        //     console.error("Error fetching not_a_musician profile:", error);
+        //   } else if (data) {
+        //     console.log("Fetched not_a_musician data:", data);
+        //     profileData = data;
+        //   }
+        // }
+
+
+        // ========== Re-done profile fetching ========== //
+        
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
+      
+        const response = await apiFetch(`/api/users/${user.id}`);
+
+        const profileData = await response.json();
 
         if (profileData) {
-          setProfile(profileData);
-          applyTheme(profileData.theme);
+          setUserId(user.id);
+          setUserType(profileData.user.user_type);
+          setProfile(profileData.profile);
+          applyTheme(profileData.profile.theme);
         }
       } catch (error) {
         console.error("Error:", error);

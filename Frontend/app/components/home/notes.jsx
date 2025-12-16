@@ -12,6 +12,7 @@ import {
 } from "react-icons/fa";
 import { SlActionRedo } from "react-icons/sl";
 import { BsThreeDots } from "react-icons/bs";
+import { apiFetch } from "../../lib/apiFetch";
 import Comments from "./comments";
 import "./notes.css";
 
@@ -29,12 +30,10 @@ export default function Notes() {
     fetchNotes();
   }, []);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   const fetchNotes = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${apiUrl}/api/notes`);
+      const response = await apiFetch(`/api/notes`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch notes");
