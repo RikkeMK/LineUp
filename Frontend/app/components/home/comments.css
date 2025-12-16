@@ -65,15 +65,24 @@
 
 .comment-header {
   display: flex;
-  justify-content: start;
-  align-items: flex-start;
-  margin-bottom: 0.25rem;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
 }
 
 .commenter-name {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
   color: #111827;
+}
+
+.comment-profile-pic {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+  flex-shrink: 0;
 }
 
 .comment-message {
