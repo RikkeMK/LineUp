@@ -2,7 +2,6 @@ import { Link, Outlet, useParams } from "react-router";
 import { useState, useEffect } from "react";
 import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
-import NewChatFunction from "../../components/new-chat-function-kopi.jsx";
 import { apiFetch } from "../../lib/apiFetch";
 import NewChatFunction from "../../components/new-chat-function.jsx";
 
