@@ -7,7 +7,8 @@
    ======================================== */
 .login-container {
   width: 100%;
-  height: 852px;
+  min-height: 852px;
+  height: auto;
   position: relative;
   border-radius: 56px;
   background-color: var(--neutral-white);
@@ -17,11 +18,21 @@
   justify-content: center;
 }
 
+@media (min-width: 1024px) {
+  .login-container {
+    max-width: 100%;
+    margin: 0 auto;
+    border-radius: 24px;
+    min-height: 852px;
+  }
+}
+
 /* ========================================
    FORM WRAPPER
    ======================================== */
 .loginParent {
   width: 100%;
+  max-width: 260px;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -32,6 +43,12 @@
   font-size: var(--body-text);
   color: var(--primary-color-blackberry-harvest);
   font-family: var(--font-family);
+}
+
+@media (min-width: 1024px) {
+  .loginParent {
+    max-width: 450px;
+  }
 }
 
 /* ========================================
@@ -83,6 +100,13 @@
   padding: 10px;
 }
 
+@media (min-width: 1024px) {
+  .enterYourEmailWrapper {
+    width: 450px;
+    padding: 14px;
+  }
+}
+
 .enterYourEmail {
   position: relative;
   letter-spacing: 0.5px;
@@ -131,6 +155,14 @@
   opacity: 0.9;
 }
 
+@media (min-width: 1024px) {
+  .buttonYellow {
+    height: 44px;
+    padding: 8px 32px;
+    font-size: 16px;
+  }
+}
+
 .or {
   align-self: stretch;
   position: relative;
@@ -169,6 +201,13 @@
   background-color: var(--neutral-light-grey);
 }
 
+@media (min-width: 1024px) {
+  .buttonYellow2 {
+    width: 350px;
+    height: 44px;
+  }
+}
+
 /* ========================================
    SIGN UP LINK
    ======================================== */
@@ -180,6 +219,12 @@
   align-items: center;
   cursor: pointer;
   color: var(--neutral-black);
+}
+
+@media (min-width: 1024px) {
+  .dontHaveAnContainer {
+    width: 450px;
+  }
 }
 
 .dontHaveAnContainer2 {
@@ -211,3 +256,49 @@
   background-color: rgba(255, 0, 0, 0.05);
   width: 260px;
 }
+
+
+@media (min-width: 1024px) {
+  .error-general {
+    width: 450px;
+  }
+}
+
+
+/* ========================================
+   Auth / Redirec message
+   ======================================== */
+.success-message {
+  background: #efe;
+  color: #070;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #cfc;
+  font-size: 0.875rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .success-message {
+    width: 450px;
+  }
+}
+
+.info-message {
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: #0066cc;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: rgba(0, 102, 204, 0.1);
+  border: 1px solid rgba(0, 102, 204, 0.2);
+  width: 260px;
+}
+
+@media (min-width: 1024px) {
+  .info-message {
+    width: 450px;
+  }
+}
+

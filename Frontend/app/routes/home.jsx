@@ -1,8 +1,12 @@
+import Stories from "../components/home/stories";
+import CollabPreview from "../components/home/collab-preview";
 import Notes from "../components/home/notes";
 
 export default function Home() {
   return (
-    <div className="container mx-auto">
+    <div>
+      <Stories />
+      <CollabPreview />
       <Notes />
     </div>
   );

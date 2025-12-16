@@ -1,8 +1,8 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import { FaRegHeart } from "react-icons/fa";
 import { BsReply } from "react-icons/bs";
+import { apiFetch } from "../../lib/apiFetch";
+import Replies from "./replies";
 import "./comments.css";
 
 export default function Comments({ noteId }) {
@@ -19,12 +19,9 @@ export default function Comments({ noteId }) {
     }
   }, [noteId]);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   const fetchComments = async () => {
     try {
-      const response = await fetch(`${apiUrl}/api/comments/${noteId}`
-      );
+      const response = await apiFetch(`/api/comments/${noteId}`);
 
       if (!response.ok) {
         throw new Error(`Failed to fetch comments: ${response.status}`);
@@ -94,6 +91,7 @@ export default function Comments({ noteId }) {
                 </div>
                 <BsReply className="reply-icon" />
               </div>
+              <Replies commentId={comment.id} />
             </div>
           ))
         )}
