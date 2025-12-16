@@ -38,13 +38,36 @@ export default function TopNav() {
     <>
       <nav className={styles.topNav}>
         <div className={styles.navContent}>
-          <Link to="/home" className={styles.logo}>
+          <Link
+            to="/home"
+            className={`${styles.logo} ${location.pathname === "/home" ? styles.visible : styles.hiddenMobile}`}
+          >
             <img
               src="/icons/lineup-logo-black.png"
               alt="LineUp"
               className={styles.logoImage}
             />
           </Link>
+
+          {location.pathname !== "/home" && (
+            <button
+              className={styles.backButton}
+              onClick={() => navigate("/home")}
+              type="button"
+              aria-label="Go back"
+            >
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+            </button>
+          )}
 
           {/* Desktop Navigation Items */}
           <div className={styles.desktopNav}>
@@ -124,8 +147,8 @@ export default function TopNav() {
           <div className={styles.navIcons}>
             <button className={styles.iconButton} aria-label="Search">
               <svg
-                width="24"
-                height="24"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -138,8 +161,8 @@ export default function TopNav() {
 
             <button className={styles.iconButton} aria-label="Notifications">
               <svg
-                width="24"
-                height="24"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -156,8 +179,8 @@ export default function TopNav() {
               aria-label="Menu"
             >
               <svg
-                width="24"
-                height="24"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -206,11 +229,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    <image
+                      href="/icons/getPro.svg"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Get Pro lineUp</span>
@@ -234,11 +264,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+                    <image
+                      href="/icons/saved.svg"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Saved</span>
@@ -331,11 +368,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                    <image
+                      href="/icons/reviewStar.svg"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Rate the app</span>
@@ -363,12 +407,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <circle cx="12" cy="12" r="3" />
-                    <path d="M12 1v6m0 6v6m6-12h-6m-6 0H1" />
+                    <image
+                      href="/icons/settings.png"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Settings</span>
@@ -392,13 +442,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <circle cx="12" cy="12" r="10" />
-                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                    <image
+                      href="/icons/help.svg"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Help</span>
@@ -422,13 +477,18 @@ export default function TopNav() {
                     width="24"
                     height="24"
                     viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    focusable="false"
                   >
-                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                    <polyline points="16 17 21 12 16 7" />
-                    <line x1="21" y1="12" x2="9" y2="12" />
+                    <image
+                      href="/icons/log-out.svg"
+                      x="0"
+                      y="0"
+                      width="24"
+                      height="24"
+                      preserveAspectRatio="xMidYMid meet"
+                    />
                   </svg>
                 </div>
                 <span>Log out</span>
