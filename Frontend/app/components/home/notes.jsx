@@ -28,7 +28,13 @@ export default function Notes() {
       }
 
       const data = await response.json();
-      setNotes(data.slice(0, 5));
+      // Sort by created_at descending (newest first)
+      const sortedNotes = data.sort((a, b) => {
+        const dateA = new Date(a.created_at || 0);
+        const dateB = new Date(b.created_at || 0);
+        return dateB - dateA;
+      });
+      setNotes(sortedNotes);
     } catch (err) {
       setError(err.message);
       console.error("Error fetching notes:", err);
@@ -66,10 +72,13 @@ export default function Notes() {
 
   const getAvatarForName = (name) => {
     const avatarMap = {
-      John: "/users/david.png",
-      Maria: "/users/felipe.png",
-      Jonas: "/users/peter.png",
-      Lars: "/users/lina.png",
+      Tasha: "/post-images/woman-singing.png",
+      Marko: "/users/david.png",
+      Jean: "/users/jonas.png",
+      Jonas: "/users/jonas.png",
+      Guy: "/users/victor.png",
+      Victor: "/users/victor.png",
+      Peter: "/users/peter.png",
     };
     return avatarMap[name] || "/users/default-avatar.jpg";
   };
@@ -182,9 +191,9 @@ export default function Notes() {
               </div>
               <div className="note-header">
                 <h3 className="note-title">{note.title}</h3>
-                {note.image && (
+                {note.media && (
                   <img
-                    src={note.image}
+                    src={note.media}
                     alt={note.title}
                     className="note-image"
                   />

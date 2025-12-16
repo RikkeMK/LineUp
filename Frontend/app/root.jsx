@@ -48,16 +48,17 @@ export function Layout({ children }) {
 export default function App() {
   const location = useLocation();
   const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
-  
+
   return (
     <AuthProvider>
       <TopNav />
-      <div style={{ 
-        marginTop: '60px', 
-        marginBottom: isChatThread ? '0' : '80px',
-        height: isChatThread ? 'calc(100vh - 60px)' : 'calc(100vh - 140px)',
-        overflow: 'hidden'
-      }}>
+      <div
+        style={{
+          marginTop: "60px",
+          marginBottom: isChatThread ? "0" : "80px",
+          height: isChatThread ? "calc(100vh - 60px)" : "calc(100vh - 140px)",
+        }}
+      >
         <Outlet />
       </div>
       <BottomNav />
