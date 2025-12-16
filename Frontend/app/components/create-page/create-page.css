@@ -384,9 +384,9 @@ input:checked + .slider:before {
 }
 
 /* === MEDIA QUERIES === */
-@media (min-width: 1200px) {
+@media (min-width: 800px) {
   .create-page-main {
-    margin-inline: 350px;
+    margin-inline: 100px;
     margin-top: 20px;
   }
 
@@ -397,6 +397,16 @@ input:checked + .slider:before {
   }
 }
 
-.form-wrapper {
-  position: relative;
+@media (min-width: 1200px) {
+  .create-page-main {
+    margin-inline: 350px;
+    margin-top: 20px;
+    max-width: 750px;
+  }
+
+  .create-page-nav {
+    gap: 20px;
+    padding-inline: 0;
+    justify-content: flex-start;
+  }
 }
