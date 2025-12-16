@@ -8,4 +8,5 @@ export default [
   route("create", "routes/create-page.jsx"),
   route("login", "routes/login.jsx"),
   route("chats", "routes/chats/chats.jsx"),
+  route("edit-profile", "routes/edit-profile.jsx"),
 ];
