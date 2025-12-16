@@ -685,7 +685,7 @@ app.post("/api/threads", async (req, res) => {
 
     // - Create new thread
     const newThread = await sql`
-      INSERT INTO Threads (user_id1, user_id2, name_user1, name_user2)
+      INSERT INTO Threads (user_id1, user_id2, Name_user1, Name_user2)
       VALUES (${userId1}::uuid, ${userId2}::uuid, ${nameUser1}, ${nameUser2})
       RETURNING *
     `;
@@ -707,11 +707,11 @@ app.get("/api/threads/:userId", async (req, res) => {
         t.id,
         t.user_id1,
         t.user_id2,
-        t.name_user1,
-        t.name_user2,
+        t.Name_user1,
+        t.Name_user2,
         CASE 
-          WHEN t.user_id1 = ${userId}::uuid THEN t.name_user2
-          ELSE t.name_user1
+          WHEN t.user_id1 = ${userId}::uuid THEN t.Name_user2
+          ELSE t.Name_user1
         END as other_user_name,
         CASE 
           WHEN t.user_id1 = ${userId}::uuid THEN t.user_id2
@@ -772,8 +772,8 @@ app.get("/api/threads/:threadId/details", async (req, res) => {
         id,
         user_id1,
         user_id2,
-        name_user1,
-        name_user2
+        Name_user1,
+        Name_user2
       FROM Threads
       WHERE id = ${threadId}::uuid
     `;
