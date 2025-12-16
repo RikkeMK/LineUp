@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Note() {
   const [title, setTitle] = useState("");
@@ -10,6 +11,9 @@ export default function Note() {
   const [showTags, setShowTags] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   const apiUrl = import.meta.env.VITE_API_URL;
 
@@ -58,7 +62,11 @@ export default function Note() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsSubmitting(true);
+    setSuccess(false);
     try {
+      await new Promise((res) => setTimeout(res, 500));
+
       const response = await fetch(`${apiUrl}/api/notes`, {
         method: "POST",
         headers: {
@@ -80,8 +88,13 @@ export default function Note() {
       setSelectedPeople([]);
       setTags([]);
       setMedia(null);
+
+      setSuccess(true);
     } catch (error) {
       console.error("Error creating note:", error);
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSuccess(false), 3000);
     }
   };
 
@@ -136,29 +149,37 @@ export default function Note() {
             </button>
           )}
         </article>
-        {showPeople && (
-          <article className="find-people-container">
-            <input type="text" placeholder="Search people..." />
-            {people.slice(0, 5).map((user) => (
-              <div className="add-people" key={user.id}>
-                <div>
-                  <img
-                    src={user.avatar || "/users/jonas.png"}
-                    alt={user.name}
-                  />
-                  <p>{user.name}</p>
+        <AnimatePresence>
+          {showPeople && (
+            <motion.article
+              className="find-people-container"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <input type="text" placeholder="Search people..." />
+              {people.slice(0, 5).map((user) => (
+                <div className="add-people" key={user.id}>
+                  <div>
+                    <img
+                      src={user.avatar || "/users/jonas.png"}
+                      alt={user.name}
+                    />
+                    <p>{user.name}</p>
+                  </div>
+                  <button
+                    className="hover"
+                    type="button"
+                    onClick={() => addPerson(user)}
+                  >
+                    +
+                  </button>
                 </div>
-                <button
-                  className="hover"
-                  type="button"
-                  onClick={() => addPerson(user)}
-                >
-                  +
-                </button>
-              </div>
-            ))}
-          </article>
-        )}
+              ))}
+            </motion.article>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Tags */}
@@ -190,54 +211,63 @@ export default function Note() {
         </section>
       )}
 
-      {showTags && (
-        <section className="tag-genre-container">
-          <article className="selected-tags-genre-row">
-            {tags.length === 0 && <h3>Tags</h3>}
+      <AnimatePresence>
+        {showTags && (
+          <motion.section
+            className="tag-genre-container"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <article className="selected-tags-genre-row">
+              {tags.length === 0 && <h3>Tags</h3>}
 
-            <div className="selected-tags-genre-left">
-              {tags.map((tag) => (
-                <div>
-                  <span key={tag} className="tag">
-                    #{tag}
-                  </span>
-                  <button
-                    className="close-btn"
-                    type="button"
-                    onClick={() => setTags(tags.filter((item) => item !== tag))}
-                  >
-                    <img src="/icons/close-btn.png" alt="" />
-                  </button>
-                </div>
-              ))}
-            </div>
+              <div className="selected-tags-genre-left">
+                {tags.map((tag) => (
+                  <div>
+                    <span key={tag} className="tag">
+                      #{tag}
+                    </span>
+                    <button
+                      className="close-btn"
+                      type="button"
+                      onClick={() =>
+                        setTags(tags.filter((item) => item !== tag))
+                      }
+                    >
+                      <img src="/icons/close-btn.png" alt="" />
+                    </button>
+                  </div>
+                ))}
+              </div>
 
-            <button
-              className="hover-second"
-              type="button"
-              onClick={() => setShowTags(false)}
-            >
-              {tags.length === 0 ? "Cancel" : "Done"}
-            </button>
-          </article>
-
-          <input type="text" placeholder="Search tags..." />
-
-          <article>
-            {tag_options.map((tag) => (
               <button
-                className="tag"
+                className="hover-second"
                 type="button"
-                key={tag}
-                onClick={() => addTag(tag)}
+                onClick={() => setShowTags(false)}
               >
-                #{tag}
+                {tags.length === 0 ? "Cancel" : "Done"}
               </button>
-            ))}
-          </article>
-        </section>
-      )}
+            </article>
 
+            <input type="text" placeholder="Search tags..." />
+
+            <article>
+              {tag_options.map((tag) => (
+                <button
+                  className="tag"
+                  type="button"
+                  key={tag}
+                  onClick={() => addTag(tag)}
+                >
+                  #{tag}
+                </button>
+              ))}
+            </article>
+          </motion.section>
+        )}
+      </AnimatePresence>
       <input
         className="create-input"
         type="text"
@@ -295,10 +325,15 @@ export default function Note() {
         onChange={(event) => setDescription(event.target.value)}
       />
 
-      <section className="post-button-section">
-        <button className="post-btn" type="submit">
-          Post
+      <section
+        className={`post-button-section ${!isSubmitting && success ? "success-shown" : ""}`}
+      >
+        <button className="post-btn" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? <span className="loader"></span> : "Post"}
         </button>
+        {success && (
+          <span className="success-message">Note posted successfully!</span>
+        )}
       </section>
     </form>
   );
