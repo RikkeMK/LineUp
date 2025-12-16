@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Note() {
   const [title, setTitle] = useState("");
@@ -148,29 +149,37 @@ export default function Note() {
             </button>
           )}
         </article>
-        {showPeople && (
-          <article className="find-people-container">
-            <input type="text" placeholder="Search people..." />
-            {people.slice(0, 5).map((user) => (
-              <div className="add-people" key={user.id}>
-                <div>
-                  <img
-                    src={user.avatar || "/users/jonas.png"}
-                    alt={user.name}
-                  />
-                  <p>{user.name}</p>
+        <AnimatePresence>
+          {showPeople && (
+            <motion.article
+              className="find-people-container"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <input type="text" placeholder="Search people..." />
+              {people.slice(0, 5).map((user) => (
+                <div className="add-people" key={user.id}>
+                  <div>
+                    <img
+                      src={user.avatar || "/users/jonas.png"}
+                      alt={user.name}
+                    />
+                    <p>{user.name}</p>
+                  </div>
+                  <button
+                    className="hover"
+                    type="button"
+                    onClick={() => addPerson(user)}
+                  >
+                    +
+                  </button>
                 </div>
-                <button
-                  className="hover"
-                  type="button"
-                  onClick={() => addPerson(user)}
-                >
-                  +
-                </button>
-              </div>
-            ))}
-          </article>
-        )}
+              ))}
+            </motion.article>
+          )}
+        </AnimatePresence>
       </section>
 
       {/* Tags */}
@@ -202,54 +211,63 @@ export default function Note() {
         </section>
       )}
 
-      {showTags && (
-        <section className="tag-genre-container">
-          <article className="selected-tags-genre-row">
-            {tags.length === 0 && <h3>Tags</h3>}
+      <AnimatePresence>
+        {showTags && (
+          <motion.section
+            className="tag-genre-container"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <article className="selected-tags-genre-row">
+              {tags.length === 0 && <h3>Tags</h3>}
 
-            <div className="selected-tags-genre-left">
-              {tags.map((tag) => (
-                <div>
-                  <span key={tag} className="tag">
-                    #{tag}
-                  </span>
-                  <button
-                    className="close-btn"
-                    type="button"
-                    onClick={() => setTags(tags.filter((item) => item !== tag))}
-                  >
-                    <img src="/icons/close-btn.png" alt="" />
-                  </button>
-                </div>
-              ))}
-            </div>
+              <div className="selected-tags-genre-left">
+                {tags.map((tag) => (
+                  <div>
+                    <span key={tag} className="tag">
+                      #{tag}
+                    </span>
+                    <button
+                      className="close-btn"
+                      type="button"
+                      onClick={() =>
+                        setTags(tags.filter((item) => item !== tag))
+                      }
+                    >
+                      <img src="/icons/close-btn.png" alt="" />
+                    </button>
+                  </div>
+                ))}
+              </div>
 
-            <button
-              className="hover-second"
-              type="button"
-              onClick={() => setShowTags(false)}
-            >
-              {tags.length === 0 ? "Cancel" : "Done"}
-            </button>
-          </article>
-
-          <input type="text" placeholder="Search tags..." />
-
-          <article>
-            {tag_options.map((tag) => (
               <button
-                className="tag"
+                className="hover-second"
                 type="button"
-                key={tag}
-                onClick={() => addTag(tag)}
+                onClick={() => setShowTags(false)}
               >
-                #{tag}
+                {tags.length === 0 ? "Cancel" : "Done"}
               </button>
-            ))}
-          </article>
-        </section>
-      )}
+            </article>
 
+            <input type="text" placeholder="Search tags..." />
+
+            <article>
+              {tag_options.map((tag) => (
+                <button
+                  className="tag"
+                  type="button"
+                  key={tag}
+                  onClick={() => addTag(tag)}
+                >
+                  #{tag}
+                </button>
+              ))}
+            </article>
+          </motion.section>
+        )}
+      </AnimatePresence>
       <input
         className="create-input"
         type="text"
