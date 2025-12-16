@@ -1,9 +1,8 @@
-"use client";
-
 import { useState, useEffect } from "react";
 import { FaRegHeart } from "react-icons/fa";
 import { BsReply } from "react-icons/bs";
 import { apiFetch } from "../../lib/apiFetch";
+import Replies from "./replies";
 import "./comments.css";
 
 export default function Comments({ noteId }) {
@@ -92,6 +91,7 @@ export default function Comments({ noteId }) {
                 </div>
                 <BsReply className="reply-icon" />
               </div>
+              <Replies commentId={comment.id} />
             </div>
           ))
         )}
