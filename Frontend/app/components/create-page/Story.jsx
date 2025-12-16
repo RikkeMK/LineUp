@@ -1,3 +1,3 @@
 export default function Story() {
-  return <div></div>;
+  return <form action=""></form>;
 }

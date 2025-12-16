@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { apiFetch } from "../lib/apiFetch";
 /* import styles from "./new-chat-function.module-kopi.css"; */
+import styles from "./new-chat-function.module.css";
 
 export default function NewChatModal({ isOpen, onClose, currentUserId }) {
   const [users, setUsers] = useState([]);

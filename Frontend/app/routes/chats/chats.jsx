@@ -4,6 +4,10 @@ import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
 import NewChatFunction from "../../components/new-chat-function-kopi.jsx";
 import { apiFetch } from "../../lib/apiFetch";
+import NewChatFunction from "../../components/new-chat-function.jsx";
+
+//again, not sure if we need this, but leaving for now
+import { useAuth } from "../../context/AuthContext";
 
 export function meta() {
   return [
@@ -22,13 +26,15 @@ export default function Chats() {
   const [error, setError] = useState(null);
   const [showNewChatModal, setShowNewChatModal] = useState(false);
   const params = useParams();
+  const { user } = useAuth();
 
-  // TODO: Replace with actual user ID from authentication
-  const currentUserId = "11111111-1111-1111-1111-111111111111"; // Lars
+  const currentUserId = user?.id || "11111111-1111-1111-1111-111111111111"; // Fallback to Lars for testing
 
   useEffect(() => {
-    fetchThreads();
-  }, []);
+    if (currentUserId) {
+      fetchThreads();
+    }
+  }, [currentUserId]);
 
   const fetchThreads = async () => {
     try {

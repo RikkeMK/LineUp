@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { apiFetch } from "../../lib/apiFetch";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function Request() {
   const [title, setTitle] = useState("");
@@ -13,6 +14,9 @@ export default function Request() {
   const [showGenre, setShowGenre] = useState(false);
   const [showPeople, setShowPeople] = useState(false);
   const [selectedPeople, setSelectedPeople] = useState([]);
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [success, setSuccess] = useState(false);
 
   useEffect(() => {
     apiFetch(`/api/users`)
@@ -57,7 +61,11 @@ export default function Request() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsSubmitting(true);
+    setSuccess(false);
     try {
+      
+      await new Promise((res) => setTimeout(res, 500));
       const response = await apiFetch(`/api/request`, {
         method: "POST",
         headers: { "content-Type": "application/json" },
@@ -81,8 +89,13 @@ export default function Request() {
       setMedia(null);
       setLocation("");
       setPaidOpp(null);
+
+      setSuccess(true);
     } catch (error) {
       console.error("Error creating request:", error);
+    } finally {
+      setIsSubmitting(false);
+      setTimeout(() => setSuccess(false), 3000);
     }
   };
 
@@ -136,29 +149,37 @@ export default function Request() {
             </button>
           )}
         </article>
-        {showPeople && (
-          <article className="find-people-container">
-            <input type="text" placeholder="Search people..." />
-            {people.slice(0, 5).map((user) => (
-              <div className="add-people" key={user.id}>
-                <div>
-                  <img
-                    src={user.avatar || "/users/jonas.png"}
-                    alt={user.name}
-                  />
-                  <p>{user.name}</p>
+        <AnimatePresence>
+          {showPeople && (
+            <motion.article
+              className="find-people-container"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <input type="text" placeholder="Search people..." />
+              {people.slice(0, 5).map((user) => (
+                <div className="add-people" key={user.id}>
+                  <div>
+                    <img
+                      src={user.avatar || "/users/jonas.png"}
+                      alt={user.name}
+                    />
+                    <p>{user.name}</p>
+                  </div>
+                  <button
+                    className="hover"
+                    type="button"
+                    onClick={() => addPerson(user)}
+                  >
+                    +
+                  </button>
                 </div>
-                <button
-                  className="hover"
-                  type="button"
-                  onClick={() => addPerson(user)}
-                >
-                  +
-                </button>
-              </div>
-            ))}
-          </article>
-        )}
+              ))}
+            </motion.article>
+          )}
+        </AnimatePresence>
       </section>
       <input
         className="create-input"
@@ -248,55 +269,61 @@ export default function Request() {
           </button>
         </section>
       )}
+      <AnimatePresence>
+        {showGenre && (
+          <motion.section
+            className="tag-genre-container"
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25 }}
+          >
+            <article className="selected-tags-genre-row">
+              {genres.length === 0 && <h3>Genres</h3>}
 
-      {showGenre && (
-        <section className="tag-genre-container">
-          <article className="selected-tags-genre-row">
-            {genres.length === 0 && <h3>Genres</h3>}
+              <div className="selected-tags-genre-left">
+                {genres.map((genre) => (
+                  <div>
+                    <span key={genre} className="tag">
+                      {genre}
+                    </span>
+                    <button
+                      className="close-btn"
+                      type="button"
+                      onClick={() =>
+                        setGenre(genres.filter((item) => item !== genre))
+                      }
+                    >
+                      <img src="/icons/close-btn.png" alt="" />
+                    </button>
+                  </div>
+                ))}
+              </div>
 
-            <div className="selected-tags-genre-left">
-              {genres.map((genre) => (
-                <div>
-                  <span key={genre} className="tag">
-                    {genre}
-                  </span>
-                  <button
-                    className="close-btn"
-                    type="button"
-                    onClick={() =>
-                      setGenre(genres.filter((item) => item !== genre))
-                    }
-                  >
-                    <img src="/icons/close-btn.png" alt="" />
-                  </button>
-                </div>
-              ))}
-            </div>
-
-            <button
-              className="hover-second"
-              type="button"
-              onClick={() => setShowGenre(false)}
-            >
-              {genres.length === 0 ? "Cancel" : "Done"}
-            </button>
-          </article>
-          <input type="text" placeholder="Search genres..." />
-          <article>
-            {genre_options.map((genre) => (
               <button
-                className="tag"
+                className="hover-second"
                 type="button"
-                key={genre}
-                onClick={() => addGenre(genre)}
+                onClick={() => setShowGenre(false)}
               >
-                {genre}
+                {genres.length === 0 ? "Cancel" : "Done"}
               </button>
-            ))}
-          </article>
-        </section>
-      )}
-
+            </article>
+            <input type="text" placeholder="Search genres..." />
+            <article>
+              {genre_options.map((genre) => (
+                <button
+                  className="tag"
+                  type="button"
+                  key={genre}
+                  onClick={() => addGenre(genre)}
+                >
+                  {genre}
+                </button>
+              ))}
+            </article>
+          </motion.section>
+        )}
+      </AnimatePresence>
       <input
         className="create-input"
         type="text"
@@ -315,8 +342,15 @@ export default function Request() {
         </label>
         <label htmlFor="">Paid opportunity</label>
       </section>
-      <section className="post-button-section">
-        <button className="post-btn">Post</button>
+      <section
+        className={`post-button-section ${!isSubmitting && success ? "success-shown" : ""}`}
+      >
+        <button className="post-btn" type="submit" disabled={isSubmitting}>
+          {isSubmitting ? <span className="loader"></span> : "Post"}
+        </button>
+        {success && (
+          <span className="success-message">Request posted successfully!</span>
+        )}
       </section>
     </form>
   );
