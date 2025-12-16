@@ -395,6 +395,10 @@ input:checked + .slider:before {
     padding-inline: 0;
     justify-content: flex-start;
   }
+
+  .selected-user-container {
+    left: 170px;
+  }
 }
 
 @media (min-width: 1200px) {
