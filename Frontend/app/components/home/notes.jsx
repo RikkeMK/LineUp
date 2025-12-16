@@ -115,6 +115,19 @@ export default function Notes() {
       }
       return newLikes;
     });
+
+    setNotes((prev) =>
+      prev.map((note) => {
+        if (note.id === noteId) {
+          const isCurrentlyLiked = likedNotes.has(noteId);
+          return {
+            ...note,
+            likes: isCurrentlyLiked ? note.likes - 1 : note.likes + 1,
+          };
+        }
+        return note;
+      })
+    );
   };
 
   const toggleComments = (noteId) => {
