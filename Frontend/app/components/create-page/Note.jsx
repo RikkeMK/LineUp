@@ -111,7 +111,10 @@ export default function Note() {
 
           {selectedPeople.map((user) => (
             <div className="user selected-user-container" key={user.id}>
-              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <img
+                src={user.profile_picture_url || "/users/jonas.png"}
+                alt={user.name}
+              />
               <p>
                 {/* Temporary hardcoded user */}
                 {freja.name} and {user.name}
@@ -163,7 +166,7 @@ export default function Note() {
                 <div className="add-people" key={user.id}>
                   <div>
                     <img
-                      src={user.avatar || "/users/jonas.png"}
+                      src={user.profile_picture_url || "/users/jonas.png"}
                       alt={user.name}
                     />
                     <p>{user.name}</p>
