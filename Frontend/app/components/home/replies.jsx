@@ -24,7 +24,13 @@ export default function Replies({ commentId }) {
       }
 
       const data = await response.json();
-      setReplies(data);
+
+      const sortedReplies = data.sort((b, a) => {
+        const dateA = new Date(a.created_at || 0);
+        const dateB = new Date(b.created_at || 0);
+        return dateB - dateA;
+      });
+      setReplies(sortedReplies);
     } catch (err) {
       setError(err.message);
       console.error("Error fetching replies:", err);
@@ -53,8 +59,11 @@ export default function Replies({ commentId }) {
             <div className="reply-connector"></div>
             <div className="reply-content">
               <div className="reply-header">
-                {/* Again here, I have a seperate issue regarding inserting this non-existing placeholder data into supabase */}
-                <p className="replier-profile-pic">{reply.profile_picture}</p>
+                <img
+                  src={reply.profile_picture}
+                  alt={reply.name || "User"}
+                  className="replier-profile-pic"
+                ></img>
                 <p className="replier-name">{reply.name || "Unknown"}</p>
               </div>
               <p className="reply-message">{reply.message}</p>
