@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { FaRegHeart } from "react-icons/fa";
+import { FaRegHeart, FaArrowUp } from "react-icons/fa";
 import { BsReply } from "react-icons/bs";
 import { apiFetch } from "../../lib/apiFetch";
 import Replies from "./replies";
@@ -72,11 +72,10 @@ export default function Comments({ noteId }) {
           />
           <button
             type="submit"
-            disabled={!newComment.trim()}
             className="submit-button"
             aria-label="Post comment"
           >
-            Post
+            <FaArrowUp />
           </button>
         </div>
       </form>
