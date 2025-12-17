@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import { supabase } from "../../lib/supabase.js";
+import { supabase } from "../lib/supabase";
 import "./EditProfile.css";
 
 const themes = {
