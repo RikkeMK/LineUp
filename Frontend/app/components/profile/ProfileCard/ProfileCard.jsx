@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
+import { supabase } from "../../../lib/supabase";
 import { useNavigate } from "react-router";
-import { supabase } from "../../../supabaseClient";
 import "./ProfileCard.css";
 
 export default function ProfileCard({ musician, notAMusician, userId }) {

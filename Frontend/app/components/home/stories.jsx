@@ -40,17 +40,27 @@ export default function Stories() {
   ];
 
   return (
-    <div className="storiesContainer">
-      <div className="storiesList">
+    <section className="storiesContainer" aria-label="Stories">
+      <ul className="storiesList">
         {stories.map((story) => (
-          <div key={story.id} className="storyCard">
-            <div className={`storyAvatar ${story.hasStory ? "hasStory" : ""}`}>
-              <img src={story.avatar} alt={story.username} />
-            </div>
-            <p className="storyUsername">{story.username}</p>
-          </div>
+          <li key={story.id}>
+            <button
+              className="storyCard"
+              aria-label={`View ${story.username}'s story`}
+            >
+              <div
+                className={`storyAvatar ${story.hasStory ? "hasStory" : ""}`}
+              >
+                <img
+                  src={story.avatar}
+                  alt={`${story.username}'s profile picture`}
+                />
+              </div>
+              <span className="storyUsername">{story.username}</span>
+            </button>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }

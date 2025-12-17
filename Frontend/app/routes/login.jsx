@@ -1,6 +1,5 @@
 import { useCallback } from "react";
 import { Form, useActionData, useNavigate, redirect, useSearchParams, } from "react-router";
-import "./login.css";
 import { supabase } from "../lib/supabase";
 import { apiFetch } from "../lib/apiFetch";
 
@@ -14,9 +13,7 @@ export function meta() {
 /**
  * Handles the login form submission.
  * Validates email and password, authenticates with Supabase,
- * and fetches user profile information from the backend API.
- * Should redirect to the home page on success.
- * Returns user info on success or error messages on failure.
+ * Should redirect to redirect parameter or home.
  */
 export async function clientAction({ request }) {
   const formData = await request.formData();
@@ -48,23 +45,12 @@ export async function clientAction({ request }) {
     if (error) {
       throw new Error(error.message);
     }
-
-
-    // Successful login - fetch user information from backend
-    // const userId = data.user.id;
-    // const userInfoResponse = await apiFetch(`/api/users/${userId}`);
     
-    // if (!userInfoResponse.ok) {
-    //   throw new Error("Failed to fetch user information");
-    // }
+    // redirect to intended page after login if redirect param exists else to home
+    const url = new URL(request.url);
+    const redirectTo = url.searchParams.get("redirect") || "/home";
     
-    // const userInfo = await userInfoResponse.json();
-
-    //TODO:
-    //do something with userInfo so rest of app gets it
-
-    // Redirect to home page after successful login
-    return redirect("/home");
+    return redirect(redirectTo);
   } catch (error) {
     return {
       errors: { general: `Login failed: ${error.message}` },

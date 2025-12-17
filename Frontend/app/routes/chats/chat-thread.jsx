@@ -2,10 +2,16 @@ import { Link, useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import styles from "./chat-thread.module.css";
 import { apiFetch } from "../../lib/apiFetch";
+import { requireAuth } from "../../lib/authLoader";
 // dont think we need this useAuth, but leaving for now
 import { useAuth } from "../../context/AuthContext";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+export async function clientLoader() {
+  await requireAuth();
+  return null;
+}
 
 export function meta({ params }) {
   return [

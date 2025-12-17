@@ -1,12 +1,19 @@
 import { useEffect, useState } from "react";
+import { useLoaderData } from "react-router";
 import ProfileCard from "../components/profile/ProfileCard/ProfileCard";
 import "../components/profile/profile.css";
 import AboutMe from "../components/profile/AboutSection/AboutMe";
-import { supabase } from "../supabaseClient";
+import { supabase } from "../lib/supabase";
 import { apiFetch } from "../lib/apiFetch";
 import NotesFeed from "../components/profile/NotesFeed/NotesFeed";
-import { data } from "react-router";
+import { requireAuth } from "../lib/authLoader";
 // Skal muligvis ændres til MyProfile
+
+// Protect this route - runs before component renders
+export async function clientLoader() {
+  const user = await requireAuth();
+  return { user }; 
+}
 
 // Define theme styles as CSS variables for easy application of themes on the profile page
 const themes = {
@@ -77,6 +84,8 @@ export default function Profile() {
   const [activeTab, setActiveTab] = useState("about"); // "about" or "notes"
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 768);
 
+  const { user } = useLoaderData();
+
   useEffect(() => {
     const handleResize = () => {
       setIsDesktop(window.innerWidth >= 768);
@@ -115,7 +124,6 @@ export default function Profile() {
         // setUserType(userData.user_type);
 
         // Fetch profile based on user_type
-        
 
         // if (userData.user_type === "musician") {
         //   const { data, error } = await supabase
@@ -145,12 +153,9 @@ export default function Profile() {
         //   }
         // }
 
-
         // ========== Re-done profile fetching ========== //
         
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
+        
       
         const response = await apiFetch(`/api/users/${user.id}`);
 

@@ -9,6 +9,8 @@ import {
 } from "react-router";
 
 import "./app.css";
+import "./routes/login.css";
+import "./routes/register.css";
 import "./components/create-page/create-page.css";
 import TopNav from "./components/top-nav/top-nav";
 import BottomNav from "./components/bottom-nav/bottom-nav";
@@ -47,22 +49,24 @@ export function Layout({ children }) {
 
 export default function App() {
   const location = useLocation();
-  const isIndexPage = location.pathname === "/";
+  const isOnboardingPage = ["/", "/login", "/register"].includes(
+    location.pathname
+  );
   const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
-  
+
   return (
     <AuthProvider>
-      {!isIndexPage && <TopNav />}
+      {!isOnboardingPage && <TopNav />}
       <div
         style={{
-          paddingTop: isIndexPage ? "0" : "60px",
-          paddingBottom: isIndexPage ? "0" : isChatThread ? "0" : "80px",
+          paddingTop: isOnboardingPage ? "0" : "60px",
+          paddingBottom: isOnboardingPage ? "0" : isChatThread ? "0" : "80px",
           height: isChatThread ? "calc(100vh - 60px)" : undefined,
         }}
       >
         <Outlet />
       </div>
-      {!isIndexPage && <BottomNav />}
+      {!isOnboardingPage && <BottomNav />}
     </AuthProvider>
   );
 }

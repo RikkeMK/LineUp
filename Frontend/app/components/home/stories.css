@@ -50,3 +50,10 @@
   word-break: break-word;
   font-family: var(--font-family);
 }
+
+@media (min-width: 1024px) {
+  .storiesContainer {
+    display: flex;
+    justify-content: center;
+  }
+}
