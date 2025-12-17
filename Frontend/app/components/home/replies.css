@@ -18,7 +18,7 @@
 
 .reply-connector {
   width: 2px;
-  background-color: #d1d5db;
+  background-color: var(--neutral-melting-glacier);
   flex-shrink: 0;
   margin-left: 0.5rem;
 }
@@ -39,26 +39,23 @@
 .replier-name {
   font-size: 0.875rem;
   font-weight: 500;
-  color: #111827;
+  color: var(--neutral-black);
+  font-family: var(--font-family);
 }
 
 .replier-profile-pic {
   width: 1.5rem;
-  height: auto;
+  height: 1.5rem;
   border-radius: 50%;
   object-fit: cover;
   flex-shrink: 0;
 }
 
-.reply-date {
-  font-size: 0.75rem;
-  color: #6b7280;
-}
-
 .reply-message {
   font-size: 0.875rem;
-  color: #374151;
+  color: var(--neutral-grey);
   margin-bottom: 0.25rem;
+  font-family: var(--font-family);
 }
 
 .likes-and-reply {
@@ -67,21 +64,24 @@
   gap: 0.7rem;
   justify-self: end;
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--neutral-grey);
 }
 
 .empty-state {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--neutral-grey);
   font-style: italic;
+  font-family: var(--font-family);
 }
 
 .loading-message {
   font-size: 0.75rem;
-  color: #6b7280;
+  color: var(--neutral-grey);
+  font-family: var(--font-family);
 }
 
 .error-message {
   font-size: 0.75rem;
-  color: #ef4444;
+  color: var(--accent-error);
+  font-family: var(--font-family);
 }
