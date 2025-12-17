@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { FaRegHeart } from "react-icons/fa";
 import { BsReply } from "react-icons/bs";
+import { apiFetch } from "../../lib/apiFetch";
 import "./replies.css";
 
 export default function Replies({ commentId }) {
@@ -16,9 +17,7 @@ export default function Replies({ commentId }) {
 
   const fetchReplies = async () => {
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/replies/${commentId}`
-      );
+      const response = await apiFetch(`/api/replies/${commentId}`);
 
       if (!response.ok) {
         throw new Error(`Failed to fetch replies: ${response.status}`);

@@ -1,8 +1,10 @@
 import { useState, useEffect } from "react";
 import { supabase } from "../../../lib/supabase";
+import { useNavigate } from "react-router";
 import "./ProfileCard.css";
 
 export default function ProfileCard({ musician, notAMusician, userId }) {
+  const navigate = useNavigate();
   const [isDesktop, setIsDesktop] = useState(false);
   const [optionsOpen, setOptionsOpen] = useState(false);
   const [notesCount, setNotesCount] = useState(0);
@@ -118,7 +120,12 @@ export default function ProfileCard({ musician, notAMusician, userId }) {
           </div>
         </div>
         <div className="profileCardButtons">
-          <button className="profileCardButton">Edit profile</button>
+          <button
+            className="profileCardButton"
+            onClick={() => navigate("/edit-profile")}
+          >
+            Edit profile
+          </button>
           <button className="profileCardButton">Share profile</button>
         </div>
       </div>
@@ -169,7 +176,12 @@ export default function ProfileCard({ musician, notAMusician, userId }) {
             </div>
           </div>
           <div className="profileCardButtons">
-            <button className="profileCardButton">Edit profile</button>
+            <button
+              className="profileCardButton"
+              onClick={() => navigate("/edit-profile")}
+            >
+              Edit profile
+            </button>
             <button className="profileCardButton">Share profile</button>
           </div>
         </div>
