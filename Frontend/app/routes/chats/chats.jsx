@@ -4,9 +4,15 @@ import styles from "./chats.module.css";
 import layoutStyles from "./chats.layout.module.css";
 import { apiFetch } from "../../lib/apiFetch";
 import NewChatFunction from "../../components/new-chat-function.jsx";
+import { requireAuth } from "../../lib/authLoader";
 
 //again, not sure if we need this, but leaving for now
 import { useAuth } from "../../context/AuthContext";
+
+export async function clientLoader() {
+  await requireAuth();
+  return null;
+}
 
 export function meta() {
   return [
