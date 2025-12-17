@@ -10,13 +10,11 @@
 }
 
 .navContent {
-  max-width: 1200px;
-  margin: 0 auto;
   height: 100%;
+  padding: 18px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px;
 }
 
 .logo {
@@ -26,8 +24,8 @@
 }
 
 .logoImage {
-  height: 32px;
-  width: auto;
+  height: 23.51px;
+  width: 73.23px;
 }
 
 /* Desktop Navigation */
@@ -40,6 +38,21 @@
 @media (min-width: 768px) {
   .desktopNav {
     display: flex;
+  }
+
+  .logoImage {
+    height: auto;
+    width: 120px;
+  }
+
+  .iconButton {
+    width: 40px;
+    height: 40px;
+  }
+
+  .navIcons svg {
+    width: 30px;
+    height: 30px;
   }
 }
 
@@ -64,8 +77,8 @@
 }
 
 .navLink.active {
-  color: var(--primary-color-crocus-yellow);
-  background-color: rgba(255, 207, 112, 0.1);
+  color: var(--primary-color-blackberry-harvest);
+  background-color: var(--primary-color-crocus-yellow);
 }
 
 /* Dropdown */
@@ -136,7 +149,6 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -207,7 +219,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 24px;
+  padding: 16px 18px;
   border-bottom: 1px solid var(--neutral-light-grey);
 }
 
@@ -222,7 +234,6 @@
   background: none;
   border: none;
   cursor: pointer;
-  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -246,7 +257,7 @@
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 16px 24px;
+  padding: 16px 18px;
   border: none;
   background: none;
   cursor: pointer;
@@ -279,4 +290,43 @@
 .chevron {
   flex-shrink: 0;
   color: var(--neutral-grey);
+}
+
+.backButton {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neutral-black);
+  padding: 0;
+}
+
+.logo {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+}
+
+.hiddenMobile {
+  display: none;
+}
+
+.visible {
+  display: flex;
+}
+
+@media (min-width: 768px) {
+  .backButton {
+    display: none;
+  }
+
+  .logo {
+    display: flex;
+  }
+
+  .hiddenMobile {
+    display: flex;
+  }
 }

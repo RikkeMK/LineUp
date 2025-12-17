@@ -1,7 +1,18 @@
 import { useState, useEffect } from "react";
-import { FaHeart, FaRegHeart, FaRegComment } from "react-icons/fa";
+import {
+  FaHeart,
+  FaRegHeart,
+  FaRegComment,
+  FaRegBookmark,
+  FaBookmark,
+  FaRegShareSquare,
+  FaRegEye,
+  FaEyeSlash,
+  FaExclamationCircle,
+} from "react-icons/fa";
 import { SlActionRedo } from "react-icons/sl";
 import { BsThreeDots } from "react-icons/bs";
+import { apiFetch } from "../../lib/apiFetch";
 import Comments from "./comments";
 import "./notes.css";
 
@@ -11,24 +22,31 @@ export default function Notes() {
   const [error, setError] = useState(null);
   const [likedNotes, setLikedNotes] = useState(new Set());
   const [openComments, setOpenComments] = useState(new Set());
+  const [openOptions, setOpenOptions] = useState(new Set());
+  const [savedNotes, setSavedNotes] = useState(new Set());
+  const [hiddenUsers, setHiddenUsers] = useState(new Set());
 
   useEffect(() => {
     fetchNotes();
   }, []);
 
-  const apiUrl = import.meta.env.VITE_API_URL;
-
   const fetchNotes = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${apiUrl}/api/notes`);
+      const response = await apiFetch(`/api/notes`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch notes");
       }
 
       const data = await response.json();
-      setNotes(data.slice(0, 5));
+      // Sort by created_at descending (newest first)
+      const sortedNotes = data.sort((a, b) => {
+        const dateA = new Date(a.created_at || 0);
+        const dateB = new Date(b.created_at || 0);
+        return dateB - dateA;
+      });
+      setNotes(sortedNotes);
     } catch (err) {
       setError(err.message);
       console.error("Error fetching notes:", err);
@@ -66,10 +84,13 @@ export default function Notes() {
 
   const getAvatarForName = (name) => {
     const avatarMap = {
-      John: "/users/david.png",
-      Maria: "/users/felipe.png",
-      Jonas: "/users/peter.png",
-      Lars: "/users/lina.png",
+      Tasha: "/post-images/woman-singing.png",
+      Marko: "/users/david.png",
+      Jean: "/users/jonas.png",
+      Jonas: "/users/jonas.png",
+      Guy: "/users/victor.png",
+      Victor: "/users/victor.png",
+      Peter: "/users/peter.png",
     };
     return avatarMap[name] || "/users/default-avatar.jpg";
   };
@@ -102,6 +123,19 @@ export default function Notes() {
       }
       return newLikes;
     });
+
+    setNotes((prev) =>
+      prev.map((note) => {
+        if (note.id === noteId) {
+          const isCurrentlyLiked = likedNotes.has(noteId);
+          return {
+            ...note,
+            likes: isCurrentlyLiked ? note.likes - 1 : note.likes + 1,
+          };
+        }
+        return note;
+      })
+    );
   };
 
   const toggleComments = (noteId) => {
@@ -113,6 +147,42 @@ export default function Notes() {
         newOpenComments.add(noteId);
       }
       return newOpenComments;
+    });
+  };
+
+  const toggleOptions = (noteId) => {
+    setOpenOptions((prev) => {
+      const newOpenOptions = new Set(prev);
+      if (newOpenOptions.has(noteId)) {
+        newOpenOptions.delete(noteId);
+      } else {
+        newOpenOptions.add(noteId);
+      }
+      return newOpenOptions;
+    });
+  };
+
+  const toggleSave = (noteId) => {
+    setSavedNotes((prev) => {
+      const newSavedNotes = new Set(prev);
+      if (newSavedNotes.has(noteId)) {
+        newSavedNotes.delete(noteId);
+      } else {
+        newSavedNotes.add(noteId);
+      }
+      return newSavedNotes;
+    });
+  };
+
+  const toggleHideUser = (noteId) => {
+    setHiddenUsers((prev) => {
+      const newHiddenUsers = new Set(prev);
+      if (newHiddenUsers.has(noteId)) {
+        newHiddenUsers.delete(noteId);
+      } else {
+        newHiddenUsers.add(noteId);
+      }
+      return newHiddenUsers;
     });
   };
 
@@ -146,6 +216,9 @@ export default function Notes() {
         const authorNames = getAuthorNames(note.people);
         const tags = getTags(note.tags);
         const isCommentsOpen = openComments.has(note.id);
+        const isOptionsOpen = openOptions.has(note.id);
+        const isNoteSaved = savedNotes.has(note.id);
+        const isUserHidden = hiddenUsers.has(note.id);
 
         return (
           <div key={note.id} className="note-card">
@@ -176,15 +249,64 @@ export default function Notes() {
                     </div>
                   )}
                 </div>
-                <button className="options-button">
-                  <BsThreeDots />
-                </button>
+                <div className="options-container">
+                  <button
+                    className="options-button"
+                    onClick={() => toggleOptions(note.id)}
+                  >
+                    <BsThreeDots />
+                  </button>
+                  {isOptionsOpen && (
+                    <div className="options-dropdown">
+                      <button
+                        className="option-item"
+                        onClick={() => toggleSave(note.id)}
+                      >
+                        {isNoteSaved ? (
+                          <>
+                            <FaBookmark className="option-icon" />
+                            Remove from saved
+                          </>
+                        ) : (
+                          <>
+                            <FaRegBookmark className="option-icon" />
+                            Save note
+                          </>
+                        )}
+                      </button>
+                      <button className="option-item">
+                        <FaRegShareSquare className="option-icon" />
+                        Share note
+                      </button>
+                      <button
+                        className="option-item"
+                        onClick={() => toggleHideUser(note.id)}
+                      >
+                        {isUserHidden ? (
+                          <>
+                            <FaEyeSlash className="option-icon" />
+                            Show notes from this user
+                          </>
+                        ) : (
+                          <>
+                            <FaRegEye className="option-icon" />
+                            Hide notes from this user
+                          </>
+                        )}
+                      </button>
+                      <button className="option-item">
+                        <FaExclamationCircle className="option-icon" />
+                        Report note
+                      </button>
+                    </div>
+                  )}
+                </div>
               </div>
               <div className="note-header">
                 <h3 className="note-title">{note.title}</h3>
-                {note.image && (
+                {note.media && (
                   <img
-                    src={note.image}
+                    src={note.media}
                     alt={note.title}
                     className="note-image"
                   />

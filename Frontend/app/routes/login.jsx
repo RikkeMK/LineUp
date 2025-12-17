@@ -1,7 +1,8 @@
 import { useCallback } from "react";
-import { Form, useActionData, useNavigate, redirect } from "react-router";
+import { Form, useActionData, useNavigate, redirect, useSearchParams, } from "react-router";
 import "./login.css";
 import { supabase } from "../lib/supabase";
+import { apiFetch } from "../lib/apiFetch";
 
 export function meta() {
   return [
@@ -50,23 +51,20 @@ export async function clientAction({ request }) {
 
 
     // Successful login - fetch user information from backend
-    const apiUrl = import.meta.env.VITE_API_URL;
-
-
-    const userId = data.user.id;
-    const userInfoResponse = await fetch(`${apiUrl}/api/users/${userId}`);
+    // const userId = data.user.id;
+    // const userInfoResponse = await apiFetch(`/api/users/${userId}`);
     
-    if (!userInfoResponse.ok) {
-      throw new Error("Failed to fetch user information");
-    }
+    // if (!userInfoResponse.ok) {
+    //   throw new Error("Failed to fetch user information");
+    // }
     
-    const userInfo = await userInfoResponse.json();
+    // const userInfo = await userInfoResponse.json();
 
     //TODO:
     //do something with userInfo so rest of app gets it
 
     // Redirect to home page after successful login
-    return redirect("/");
+    return redirect("/home");
   } catch (error) {
     return {
       errors: { general: `Login failed: ${error.message}` },
@@ -79,6 +77,11 @@ export default function Login() {
   const navigate = useNavigate();
   const errors = actionData?.errors || {};
 
+  // Check URL parameters
+  const [searchParams] = useSearchParams();
+  const justRegistered = searchParams.get("registered") === "true";
+  const wasRedirected = searchParams.has("redirect");
+
   const onDontHaveAnClick = useCallback(() => {
     navigate("/register");
   }, [navigate]);
@@ -87,6 +90,18 @@ export default function Login() {
     <div className="login-container">
       <Form method="post" className="loginParent">
         <b className="login">Login</b>
+
+        {justRegistered && (
+          <div className="success-message">
+            Account created successfully! Please log in.
+          </div>
+        )}
+
+        {wasRedirected && (
+          <div className="info-message">
+            Your session has expired. Please log in again.
+          </div>
+        )}
 
         {errors.general && <p className="error-general">{errors.general}</p>}
 

@@ -18,6 +18,12 @@ export default function BottomNav() {
     return location.pathname === path;
   };
 
+  // Hide bottom nav on chat thread pages
+  const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
+  if (isChatThread) {
+    return null;
+  }
+
   return (
     <>
       <nav
@@ -33,12 +39,18 @@ export default function BottomNav() {
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
           >
-            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-            <polyline points="9 22 9 12 15 12 15 22" />
+            <image
+              href="/icons/home.png"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </svg>
           <span>Home</span>
         </Link>
@@ -48,14 +60,29 @@ export default function BottomNav() {
           className={`${styles.navItem} ${styles.communityButton} ${showCommunityMenu ? styles.active : ""}`}
           onClick={toggleCommunityMenu}
         >
-          <img
-            src="/icons/invite-friends.png"
-            alt="Community"
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
             className={styles.navIcon}
-          />
+          >
+            <image
+              href="/icons/community.svg"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              preserveAspectRatio="xMidYMid meet"
+            />
+          </svg>
           <span>Community</span>
           {/* genbrug af notifikations badge, muligvis kan der være et plus her for at brugeren kan se at der er flere menu punkter gemt bag? */}
-          <span className={styles.badge}>+</span>
+          <span className={styles.badge}>
+            <img src="/icons/plus.svg" alt="" />
+          </span>
         </button>
 
         {/* Create - Opsæt link til Create her */}
@@ -69,12 +96,18 @@ export default function BottomNav() {
               width="24"
               height="24"
               viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+              focusable="false"
             >
-              <line x1="12" y1="5" x2="12" y2="19" />
-              <line x1="5" y1="12" x2="19" y2="12" />
+              <image
+                href="/icons/create.png"
+                x="0"
+                y="0"
+                width="24"
+                height="24"
+                preserveAspectRatio="xMidYMid meet"
+              />
             </svg>
           </div>
           <span>Create</span>
@@ -90,11 +123,18 @@ export default function BottomNav() {
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
           >
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <image
+              href="/icons/chats.svg"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </svg>
           <span>Chats</span>
           {/* Notification badge hardcoded for nu*/}
@@ -111,12 +151,18 @@ export default function BottomNav() {
             width="24"
             height="24"
             viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+            focusable="false"
           >
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
+            <image
+              href="/icons/profile.png"
+              x="0"
+              y="0"
+              width="24"
+              height="24"
+              preserveAspectRatio="xMidYMid meet"
+            />
           </svg>
           <span>Profile</span>
         </Link>
@@ -135,15 +181,21 @@ export default function BottomNav() {
             >
               <div className={styles.popupIcon}>
                 <svg
-                  width="32"
-                  height="32"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
+                  width="24"
+                  height="24"
+                  viewBox="0 0 32 32"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  focusable="false"
                 >
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M12 1v6m0 6v6" />
+                  <image
+                    href="/icons/services.png"
+                    x="0"
+                    y="0"
+                    width="32"
+                    height="32"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 </svg>
               </div>
               <span>Services</span>
@@ -157,15 +209,21 @@ export default function BottomNav() {
             >
               <div className={styles.popupIcon}>
                 <svg
-                  width="32"
-                  height="32"
+                  width="24"
+                  height="24"
                   viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  focusable="false"
                 >
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                  <path d="M8 10h.01M12 10h.01M16 10h.01" />
+                  <image
+                    href="/icons/collabs.svg"
+                    x="0"
+                    y="0"
+                    width="24"
+                    height="24"
+                    preserveAspectRatio="xMidYMid meet"
+                  />
                 </svg>
               </div>
               <span>Collabs</span>

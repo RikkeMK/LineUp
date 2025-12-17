@@ -5,12 +5,14 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
 } from "react-router";
 
 import "./app.css";
 import "./components/create-page/create-page.css";
 import TopNav from "./components/top-nav/top-nav";
 import BottomNav from "./components/bottom-nav/bottom-nav";
+import { AuthProvider } from "./context/AuthContext";
 
 export const links = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -44,14 +46,24 @@ export function Layout({ children }) {
 }
 
 export default function App() {
+  const location = useLocation();
+  const isIndexPage = location.pathname === "/";
+  const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
+  
   return (
-    <>
-      <TopNav />
-      <div style={{ paddingTop: '60px', paddingBottom: '80px' }}>
+    <AuthProvider>
+      {!isIndexPage && <TopNav />}
+      <div
+        style={{
+          paddingTop: isIndexPage ? "0" : "60px",
+          paddingBottom: isIndexPage ? "0" : isChatThread ? "0" : "80px",
+          height: isChatThread ? "calc(100vh - 60px)" : undefined,
+        }}
+      >
         <Outlet />
       </div>
-      <BottomNav />
-    </>
+      {!isIndexPage && <BottomNav />}
+    </AuthProvider>
   );
 }
 

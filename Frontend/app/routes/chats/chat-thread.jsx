@@ -1,6 +1,9 @@
 import { Link, useParams } from "react-router";
 import { useState, useRef, useEffect } from "react";
 import styles from "./chat-thread.module.css";
+import { apiFetch } from "../../lib/apiFetch";
+// dont think we need this useAuth, but leaving for now
+import { useAuth } from "../../context/AuthContext";
 
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
 
@@ -23,20 +26,20 @@ export default function ChatThread() {
   const messagesEndRef = useRef(null);
   const menuRef = useRef(null);
   const attachMenuRef = useRef(null);
+  const { user } = useAuth();
 
-  // Replace with actual user ID from authentication, det her er Lars
-  const currentUserId = "11111111-1111-1111-1111-111111111111"; 
+  const currentUserId = user?.id || "11111111-1111-1111-1111-111111111111"; // Fallback to Lars for testing
 
   useEffect(() => {
-    if (threadId) {
+    if (threadId && currentUserId) {
       fetchThreadDetails();
       fetchMessages();
     }
-  }, [threadId]);
+  }, [threadId, currentUserId]);
 
   const fetchThreadDetails = async () => {
     try {
-      const response = await fetch(`${API_URL}/api/threads/${threadId}/details`);
+      const response = await apiFetch(`/api/threads/${threadId}/details`);
       
       if (!response.ok) {
         throw new Error("Failed to fetch thread details");
@@ -53,7 +56,7 @@ export default function ChatThread() {
   const fetchMessages = async () => {
     try {
       setLoading(true);
-      const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`);
+      const response = await apiFetch(`/api/threads/${threadId}/messages`);
       
       if (!response.ok) {
         throw new Error("Failed to fetch messages");
@@ -108,7 +111,7 @@ export default function ChatThread() {
     e.preventDefault();
     if (message.trim()) {
       try {
-        const response = await fetch(`${API_URL}/api/threads/${threadId}/messages`, {
+        const response = await apiFetch(`/api/threads/${threadId}/messages`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
