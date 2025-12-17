@@ -79,9 +79,12 @@ export default function Comments({ noteId }) {
         ) : (
           comments.map((comment) => (
             <div key={comment.id} className="comment-card">
-              {/* For the header, we need to either implement commentor's profile picture and name in the "comments" table in supabase, or else i'm going to have to figure out some kind of way to hardcode it, even though we map everything else */}
               <div className="comment-header">
-                <p className="comment-profile-pic">{comment.profile_picture}</p>
+                <img
+                  src={comment.profile_picture}
+                  alt={comment.name || "User"}
+                  className="comment-profile-pic"
+                />
                 <p className="commenter-name">{comment.name || "Unknown"}</p>
               </div>
               <p className="comment-message">{comment.message}</p>

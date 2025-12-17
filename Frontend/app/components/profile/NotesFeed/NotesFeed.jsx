@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { supabase } from "../../../supabaseClient";
+import { supabase } from "../../../lib/supabase";
 import "./NotesFeed.css";
 
 export default function NotesFeed({ userId }) {

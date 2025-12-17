@@ -7,6 +7,7 @@ export default [
   route("register", "routes/register.jsx"),
   route("create", "routes/create-page.jsx"),
   route("login", "routes/login.jsx"),
+  route("edit-profile", "routes/edit-profile.jsx"),
   layout("routes/chats/chats.layout.jsx", [
     route("chats", "routes/chats/chats.jsx", [
       route(":threadId", "routes/chats/chat-thread.jsx"),
