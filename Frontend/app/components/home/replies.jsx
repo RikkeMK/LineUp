@@ -52,32 +52,45 @@ export default function Replies({ commentId }) {
   }
 
   return (
-    <div className="replies-container">
-      <div className="replies-list">
+    <section className="replies-container" aria-label="Replies">
+      <ul className="replies-list">
         {replies.map((reply) => (
-          <div key={reply.id} className="reply-card">
-            <div className="reply-connector"></div>
-            <div className="reply-content">
-              <div className="reply-header">
-                <img
-                  src={reply.profile_picture}
-                  alt={reply.name || "User"}
-                  className="replier-profile-pic"
-                ></img>
-                <p className="replier-name">{reply.name || "Unknown"}</p>
+          <li key={reply.id} className="reply-item">
+            <article className="reply-card">
+              <div className="reply-connector" aria-hidden="true"></div>
+              <div className="reply-content">
+                <header className="reply-header">
+                  <img
+                    src={reply.profile_picture}
+                    alt={`${reply.name || "User"}'s profile picture`}
+                    className="replier-profile-pic"
+                  />
+                  <span className="replier-name">
+                    {reply.name || "Unknown"}
+                  </span>
+                </header>
+                <p className="reply-message">{reply.message}</p>
+                <footer className="likes-and-reply">
+                  <button
+                    className="comment-likes"
+                    aria-label={`${reply.likes} likes`}
+                  >
+                    <FaRegHeart aria-hidden="true" />
+                    <span>{reply.likes}</span>
+                  </button>
+                  <button
+                    className="reply-button"
+                    aria-label="Reply to this comment"
+                  >
+                    <BsReply className="reply-icon" aria-hidden="true" />
+                  </button>
+                </footer>
+                <Replies commentId={reply.id} />
               </div>
-              <p className="reply-message">{reply.message}</p>
-              <div className="likes-and-reply">
-                <div className="comment-likes">
-                  <FaRegHeart /> {reply.likes}
-                </div>
-                <BsReply className="reply-icon" />
-              </div>
-              <Replies commentId={reply.id} />
-            </div>
-          </div>
+            </article>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </section>
   );
 }
