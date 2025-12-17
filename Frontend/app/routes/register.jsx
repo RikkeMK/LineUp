@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Form, useActionData, redirect, Link } from "react-router";
-import "./register.css";
 import { supabase } from "../lib/supabase";
 import { apiFetch } from "../lib/apiFetch";
 

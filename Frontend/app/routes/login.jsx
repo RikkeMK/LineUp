@@ -1,6 +1,5 @@
 import { useCallback } from "react";
 import { Form, useActionData, useNavigate, redirect, useSearchParams, } from "react-router";
-import "./login.css";
 import { supabase } from "../lib/supabase";
 import { apiFetch } from "../lib/apiFetch";
 
