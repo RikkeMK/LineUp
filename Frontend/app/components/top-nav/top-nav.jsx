@@ -74,7 +74,7 @@ export default function TopNav() {
           <div className={styles.desktopNav}>
             {/* Home - Opsæt link til Home her */}
             <Link
-              to="/"
+              to="/home"
               className={`${styles.navLink} ${isActive("/") ? styles.active : ""}`}
             >
               Home
