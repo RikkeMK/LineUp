@@ -9,8 +9,9 @@
 }
 
 .form-input-group {
+  position: relative;
   display: flex;
-  gap: 0.5rem;
+  align-items: center;
 }
 
 .comment-input {
@@ -28,20 +29,23 @@
 }
 
 .submit-button {
-  padding: 0.5rem 1rem;
+  position: absolute;
+  right: 0.25rem;
+  padding: 0.5rem;
   background-color: var(--primary-color-crocus-yellow);
   color: var(--neutral-black);
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 25%;
   cursor: pointer;
   font-size: 0.875rem;
   font-weight: 500;
   font-family: var(--font-family);
-}
-
-.submit-button:disabled {
-  background-color: #d1d5db;
-  cursor: not-allowed;
+  transition: opacity 0.2s;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .comments-list {
