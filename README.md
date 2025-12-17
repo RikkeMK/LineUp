@@ -212,6 +212,14 @@ https://github.com/eaaa-dob-wu-e25a/sem-proj-jumron-web/issues/45
 
 ### ER-Diagram
 
+Supabase (current)
+<img width="1427" height="1254" alt="image" src="https://github.com/user-attachments/assets/69d119f3-df2e-4a6a-82da-af11a14eaf71" />
+
+Figma (first iteration) vi brugte figma så vi alle kunne bruge det samme dokument
+<img width="1824" height="1143" alt="image" src="https://github.com/user-attachments/assets/251154c8-971f-45ef-a6c7-36821b8f458f" />
+
+
+
 
 ### Overvejelser
 
