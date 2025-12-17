@@ -649,6 +649,7 @@ app.get("/api/users", requireAuth, async (req, res) => {
         m.musician_id as id,
         CONCAT(m.first_name, ' ', m.last_name) as name,
         m.location,
+        m.profile_picture_url,
         'musician' as user_type
       FROM musician m
     `;
