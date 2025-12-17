@@ -170,6 +170,10 @@
     height: 46px;
   }
 
+  .profileCardUserInfo {
+    max-width: 40vw;
+  }
+
   .profileCardUserHeader {
     padding-bottom: 40px;
   }

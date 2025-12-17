@@ -47,21 +47,22 @@ export function Layout({ children }) {
 
 export default function App() {
   const location = useLocation();
+  const isIndexPage = location.pathname === "/";
   const isChatThread = location.pathname.match(/^\/chats\/[^\/]+$/);
-
+  
   return (
     <AuthProvider>
-      <TopNav />
+      {!isIndexPage && <TopNav />}
       <div
         style={{
-          marginTop: "60px",
-          marginBottom: isChatThread ? "0" : "80px",
-          height: isChatThread ? "calc(100vh - 60px)" : "calc(100vh - 140px)",
+          paddingTop: isIndexPage ? "0" : "60px",
+          paddingBottom: isIndexPage ? "0" : isChatThread ? "0" : "80px",
+          height: isChatThread ? "calc(100vh - 60px)" : undefined,
         }}
       >
         <Outlet />
       </div>
-      <BottomNav />
+      {!isIndexPage && <BottomNav />}
     </AuthProvider>
   );
 }

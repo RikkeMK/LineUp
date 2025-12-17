@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { apiFetch } from "../../lib/apiFetch";
 import "./collab-preview.css";
 
 export default function CollabPreview() {
@@ -13,7 +14,7 @@ export default function CollabPreview() {
   const fetchRequests = async () => {
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:3000/api/requests");
+      const response = await apiFetch(`/api/requests`);
 
       if (!response.ok) {
         throw new Error("Failed to fetch requests");
