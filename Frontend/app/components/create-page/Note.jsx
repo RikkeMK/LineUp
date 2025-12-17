@@ -19,7 +19,12 @@ export default function Note() {
   useEffect(() => {
     apiFetch(`/api/users`)
       .then((res) => res.json())
-      .then((data) => setPeople(data))
+      .then((data) => {
+        const filteredMusicians = data
+          .filter((user) => user.user_type === "musician")
+          .filter((user) => !user.name.toLowerCase().includes("lars"));
+        setPeople(filteredMusicians);
+      })
       .catch((err) => console.error("Failed to fetch users", err));
   }, []);
 
@@ -42,10 +47,9 @@ export default function Note() {
   };
 
   // Temporary hardcoded user - easier for testing purposes. Replace with real auth user later.
-  const freja = {
-    id: "freja-id",
-    name: "Freja",
-    location: "Randers",
+  const currentUser = {
+    id: "lars-id",
+    name: 'Lars "The Man" Hansen',
     user_type: "musician",
   };
 
@@ -64,7 +68,6 @@ export default function Note() {
     setIsSubmitting(true);
     setSuccess(false);
     try {
-      
       await new Promise((res) => setTimeout(res, 500));
 
       const response = await apiFetch(`/api/notes`, {
@@ -73,7 +76,7 @@ export default function Note() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          people: [freja, ...selectedPeople],
+          people: [currentUser, ...selectedPeople],
           title,
           description,
           media,
@@ -104,17 +107,20 @@ export default function Note() {
       <section className={`${showPeople ? "activated" : ""}`}>
         <article className="user-container">
           <div className="user">
-            <img src="/users/freja.png" alt="" />
+            <img src="https://thispersondoesnotexist.com/" alt="" />
             {/* Temporary hardcoded user */}
-            {selectedPeople.length === 0 && <p>{freja.name}</p>}
+            {selectedPeople.length === 0 && <p>{currentUser.name}</p>}
           </div>
 
           {selectedPeople.map((user) => (
             <div className="user selected-user-container" key={user.id}>
-              <img src={user.avatar || "/users/jonas.png"} alt={user.name} />
+              <img
+                src={user.profile_picture_url || "/users/jonas.png"}
+                alt={user.name}
+              />
               <p>
                 {/* Temporary hardcoded user */}
-                {freja.name} and {user.name}
+                {currentUser.name} and {user.name}
               </p>
             </div>
           ))}
@@ -163,7 +169,7 @@ export default function Note() {
                 <div className="add-people" key={user.id}>
                   <div>
                     <img
-                      src={user.avatar || "/users/jonas.png"}
+                      src={user.profile_picture_url || "/users/jonas.png"}
                       alt={user.name}
                     />
                     <p>{user.name}</p>

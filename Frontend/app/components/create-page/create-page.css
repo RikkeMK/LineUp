@@ -413,4 +413,8 @@ input:checked + .slider:before {
     padding-inline: 0;
     justify-content: flex-start;
   }
+
+  .selected-user-container {
+    left: 420px;
+  }
 }
