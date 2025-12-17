@@ -1,9 +1,11 @@
+CREATE TYPE user_type AS ENUM('musician','not_a_musician');
+
 create table users(
   user_id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-  user_type ENUM('musician','not_a_musician')
-)
+  user_type user_type DEFAULT 'musician'
+);
 
-create type theme as ENUM ('black','grey','blue','purple','taupe','red','brown')
+CREATE TYPE theme AS ENUM ('black','grey','blue','purple','taupe','red','brown');
 
 create table not_a_musician (
 not_a_musician_id uuid PRIMARY KEY references Users(user_id),
@@ -17,5 +19,5 @@ not_a_musician_id uuid PRIMARY KEY references Users(user_id),
   wants text[],
   genres text[],
   theme theme DEFAULT 'blue'
-  
+
 );
