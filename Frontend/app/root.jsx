@@ -9,6 +9,8 @@ import {
 } from "react-router";
 
 import "./app.css";
+import "./routes/login.css";
+import "./routes/register.css";
 import "./components/create-page/create-page.css";
 import TopNav from "./components/top-nav/top-nav";
 import BottomNav from "./components/bottom-nav/bottom-nav";
