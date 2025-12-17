@@ -51,54 +51,75 @@ export default function Comments({ noteId }) {
   }
 
   return (
-    <div className="comment-section">
-      <form onSubmit={handleSubmit} className="comment-form">
+    <section className="comment-section" aria-label="Comments">
+      <form
+        onSubmit={handleSubmit}
+        className="comment-form"
+        aria-label="Add a comment"
+      >
         <div className="form-input-group">
+          <label htmlFor={`comment-input-${noteId}`} className="sr-only">
+            Leave a comment
+          </label>
           <input
+            id={`comment-input-${noteId}`}
             type="text"
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Leave a comment"
             className="comment-input"
+            aria-describedby={`comment-hint-${noteId}`}
           />
           <button
             type="submit"
             disabled={!newComment.trim()}
             className="submit-button"
+            aria-label="Post comment"
           >
             Post
           </button>
         </div>
       </form>
 
-      <div className="comments-list">
-        {comments.length === 0 ? (
-          <p className="empty-state">
-            No comments yet. Be the first to comment!
-          </p>
-        ) : (
-          comments.map((comment) => (
-            <div key={comment.id} className="comment-card">
-              <div className="comment-header">
-                <img
-                  src={comment.profile_picture}
-                  alt={comment.name || "User"}
-                  className="comment-profile-pic"
-                />
-                <p className="commenter-name">{comment.name || "Unknown"}</p>
-              </div>
-              <p className="comment-message">{comment.message}</p>
-              <div className="comment-likes-and-reply">
-                <div className="comment-likes">
-                  <FaRegHeart /> {comment.likes}
-                </div>
-                <BsReply className="reply-icon" />
-              </div>
-              <Replies commentId={comment.id} />
-            </div>
-          ))
-        )}
-      </div>
-    </div>
+      {comments.length === 0 ? (
+        <p className="empty-state">No comments yet. Be the first to comment!</p>
+      ) : (
+        <ul className="comments-list">
+          {comments.map((comment) => (
+            <li key={comment.id}>
+              <article className="comment-card">
+                <header className="comment-header">
+                  <img
+                    src={comment.profile_picture}
+                    alt={`${comment.name || "User"}'s profile picture`}
+                    className="comment-profile-pic"
+                  />
+                  <span className="commenter-name">
+                    {comment.name || "Unknown"}
+                  </span>
+                </header>
+                <p className="comment-message">{comment.message}</p>
+                <footer className="comment-likes-and-reply">
+                  <button
+                    className="comment-likes"
+                    aria-label={`${comment.likes} likes`}
+                  >
+                    <FaRegHeart aria-hidden="true" />
+                    <span>{comment.likes}</span>
+                  </button>
+                  <button
+                    className="reply-button"
+                    aria-label="Reply to comment"
+                  >
+                    <BsReply className="reply-icon" aria-hidden="true" />
+                  </button>
+                </footer>
+                <Replies commentId={comment.id} />
+              </article>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }

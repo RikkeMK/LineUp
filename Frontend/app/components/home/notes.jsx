@@ -40,7 +40,6 @@ export default function Notes() {
       }
 
       const data = await response.json();
-      // Sort by created_at descending (newest first)
       const sortedNotes = data.sort((a, b) => {
         const dateA = new Date(a.created_at || 0);
         const dateB = new Date(b.created_at || 0);
@@ -211,7 +210,7 @@ export default function Notes() {
   }
 
   return (
-    <div className="notes-container">
+    <main className="notes-container">
       {notes.map((note) => {
         const authorNames = getAuthorNames(note.people);
         const tags = getTags(note.tags);
@@ -221,16 +220,20 @@ export default function Notes() {
         const isUserHidden = hiddenUsers.has(note.id);
 
         return (
-          <div key={note.id} className="note-card">
+          <article key={note.id} className="note-card">
             <div className="note-content">
-              <div className="note-author">
+              <header className="note-author">
                 <div className="author-info">
-                  <div className="author-avatars">
+                  <div
+                    className="author-avatars"
+                    role="img"
+                    aria-label={`${getAuthorName(note.people)}'s profile picture${authorNames.length > 1 ? "s" : ""}`}
+                  >
                     {authorNames.map((name, index) => (
                       <img
                         key={index}
                         src={getAvatarForName(name)}
-                        alt={name}
+                        alt={`${name}'s avatar`}
                         className="author-avatar"
                         style={{ zIndex: authorNames.length - index }}
                       />
@@ -240,112 +243,166 @@ export default function Notes() {
                     {getAuthorName(note.people)}
                   </span>
                   {tags.length > 0 && (
-                    <div className="tags-container">
+                    <ul className="tags-container" aria-label="Tags">
                       {tags.map((tag, index) => (
-                        <span key={index} className="tag-bubble">
+                        <li key={index} className="tag-bubble">
                           #{tag}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   )}
                 </div>
-                <div className="options-container">
+                <nav className="options-container">
                   <button
                     className="options-button"
                     onClick={() => toggleOptions(note.id)}
+                    aria-label="More options"
+                    aria-expanded={isOptionsOpen}
+                    aria-controls={`options-menu-${note.id}`}
                   >
-                    <BsThreeDots />
+                    <BsThreeDots aria-hidden="true" />
                   </button>
                   {isOptionsOpen && (
-                    <div className="options-dropdown">
-                      <button
-                        className="option-item"
-                        onClick={() => toggleSave(note.id)}
-                      >
-                        {isNoteSaved ? (
-                          <>
-                            <FaBookmark className="option-icon" />
-                            Remove from saved
-                          </>
-                        ) : (
-                          <>
-                            <FaRegBookmark className="option-icon" />
-                            Save note
-                          </>
-                        )}
-                      </button>
-                      <button className="option-item">
-                        <FaRegShareSquare className="option-icon" />
-                        Share note
-                      </button>
-                      <button
-                        className="option-item"
-                        onClick={() => toggleHideUser(note.id)}
-                      >
-                        {isUserHidden ? (
-                          <>
-                            <FaEyeSlash className="option-icon" />
-                            Show notes from this user
-                          </>
-                        ) : (
-                          <>
-                            <FaRegEye className="option-icon" />
-                            Hide notes from this user
-                          </>
-                        )}
-                      </button>
-                      <button className="option-item">
-                        <FaExclamationCircle className="option-icon" />
-                        Report note
-                      </button>
-                    </div>
+                    <menu
+                      id={`options-menu-${note.id}`}
+                      className="options-dropdown"
+                    >
+                      <li>
+                        <button
+                          className="option-item"
+                          onClick={() => toggleSave(note.id)}
+                          aria-label={
+                            isNoteSaved ? "Remove from saved" : "Save note"
+                          }
+                        >
+                          {isNoteSaved ? (
+                            <>
+                              <FaBookmark
+                                className="option-icon"
+                                aria-hidden="true"
+                              />
+                              Remove from saved
+                            </>
+                          ) : (
+                            <>
+                              <FaRegBookmark
+                                className="option-icon"
+                                aria-hidden="true"
+                              />
+                              Save note
+                            </>
+                          )}
+                        </button>
+                      </li>
+                      <li>
+                        <button className="option-item" aria-label="Share note">
+                          <FaRegShareSquare
+                            className="option-icon"
+                            aria-hidden="true"
+                          />
+                          Share note
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          className="option-item"
+                          onClick={() => toggleHideUser(note.id)}
+                          aria-label={
+                            isUserHidden
+                              ? "Show notes from this user"
+                              : "Hide notes from this user"
+                          }
+                        >
+                          {isUserHidden ? (
+                            <>
+                              <FaEyeSlash
+                                className="option-icon"
+                                aria-hidden="true"
+                              />
+                              Show notes from this user
+                            </>
+                          ) : (
+                            <>
+                              <FaRegEye
+                                className="option-icon"
+                                aria-hidden="true"
+                              />
+                              Hide notes from this user
+                            </>
+                          )}
+                        </button>
+                      </li>
+                      <li>
+                        <button
+                          className="option-item"
+                          aria-label="Report note"
+                        >
+                          <FaExclamationCircle
+                            className="option-icon"
+                            aria-hidden="true"
+                          />
+                          Report note
+                        </button>
+                      </li>
+                    </menu>
                   )}
-                </div>
-              </div>
-              <div className="note-header">
-                <h3 className="note-title">{note.title}</h3>
+                </nav>
+              </header>
+
+              <div className="note-body">
+                <h2 className="note-title">{note.title}</h2>
                 {note.media && (
-                  <img
-                    src={note.media}
-                    alt={note.title}
-                    className="note-image"
-                  />
+                  <figure>
+                    <img
+                      src={note.media}
+                      alt={`Image for ${note.title}`}
+                      className="note-image"
+                    />
+                  </figure>
                 )}
+                <p className="note-description">{note.description}</p>
               </div>
 
-              <div className="note-description">
-                <p>{note.description}</p>
-              </div>
-              <div className="note-actions">
+              <footer className="note-actions" aria-label="Post actions">
                 <button
                   className="action-button"
                   onClick={() => toggleLike(note.id)}
+                  aria-label={`${likedNotes.has(note.id) ? "Unlike" : "Like"} (${note.likes || 0} likes)`}
+                  aria-pressed={likedNotes.has(note.id)}
                 >
                   {likedNotes.has(note.id) ? (
-                    <FaHeart className="action-icon liked" />
+                    <FaHeart className="action-icon liked" aria-hidden="true" />
                   ) : (
-                    <FaRegHeart className="action-icon" />
+                    <FaRegHeart className="action-icon" aria-hidden="true" />
                   )}
-                  <span className="action-count">{note.likes || 0}</span>
+                  <span className="action-count" aria-hidden="true">
+                    {note.likes || 0}
+                  </span>
                 </button>
                 <button
                   className="action-button"
                   onClick={() => toggleComments(note.id)}
+                  aria-label="Toggle comments"
+                  aria-expanded={isCommentsOpen}
+                  aria-controls={`comments-${note.id}`}
                 >
                   <FaRegComment
                     className={`action-icon ${isCommentsOpen ? "active" : ""}`}
+                    aria-hidden="true"
                   />
                 </button>
-                <button className="action-button">
-                  <SlActionRedo className="action-icon" />
+                <button className="action-button" aria-label="Share">
+                  <SlActionRedo className="action-icon" aria-hidden="true" />
                 </button>
-              </div>
+              </footer>
             </div>
 
-            {isCommentsOpen && <Comments noteId={note.id} />}
-          </div>
+            {isCommentsOpen && (
+              <Comments noteId={note.id} id={`comments-${note.id}`} />
+            )}
+          </article>
         );
       })}
-    </div>
+    </main>
   );
 }

@@ -82,64 +82,87 @@ export default function CollabPreview() {
   }
 
   return (
-    <div className="collab-section">
-      <div className="collab-header">
-        <h2 className="collab-title">Collaboration Requests</h2>
-      </div>
+    <section className="collab-section" aria-labelledby="collab-heading">
+      <header className="collab-header">
+        <h2 id="collab-heading" className="collab-title">
+          Collaboration Requests
+        </h2>
+      </header>
 
       <div className="collab-scroll-container">
-        <div className="collab-requests-list">
+        <ul className="collab-requests-list">
           {requests.map((request) => {
             const creatorNames = getCreatorNames(request);
             return (
-              <div key={request.id} className="collab-card">
-                <div className="collab-card-header">
-                  <div className="collab-avatars">
-                    {creatorNames.map((name, index) => (
-                      <img
-                        key={index}
-                        src={getAvatarForName(name)}
-                        alt={name}
-                        className="collab-user-avatar"
-                        style={{ zIndex: creatorNames.length - index }}
-                      />
-                    ))}
-                  </div>
-                  <span className="collab-user-info">
-                    {creatorNames.join(" & ")} looking for a #
-                    {request.instrument}
-                  </span>
-                </div>
-
-                <div className="collab-card-divider"></div>
-
-                <div className="collab-card-content">
-                  <h3 className="collab-card-title">{request.title}</h3>
-                  <p className="collab-card-description">
-                    {request.description}
-                  </p>
-
-                  <div className="collab-card-footer">
-                    <div className="collab-card-left">
-                      <button className="collab-read-more">Read more</button>
+              <li key={request.id}>
+                <article className="collab-card">
+                  <header className="collab-card-header">
+                    <div
+                      className="collab-avatars"
+                      role="img"
+                      aria-label={`${creatorNames.join(" and ")}'s profile pictures`}
+                    >
+                      {creatorNames.map((name, index) => (
+                        <img
+                          key={index}
+                          src={getAvatarForName(name)}
+                          alt={`${name}'s avatar`}
+                          className="collab-user-avatar"
+                          style={{ zIndex: creatorNames.length - index }}
+                        />
+                      ))}
                     </div>
-                    <div className="collab-card-right">
-                      <span className="collab-location">
-                        {request.location}
-                      </span>
-                      <span className="dash">-</span>
-                      <span className="collab-time-posted">
-                        {getTimeAgo(request.created_at)}
-                      </span>
-                    </div>
+                    <p className="collab-user-info">
+                      {creatorNames.join(" & ")} looking for a #
+                      {request.instrument}
+                    </p>
+                  </header>
+
+                  <div className="collab-card-divider" aria-hidden="true" />
+
+                  <div className="collab-card-content">
+                    <h3 className="collab-card-title">{request.title}</h3>
+                    <p className="collab-card-description">
+                      {request.description}
+                    </p>
+
+                    <footer className="collab-card-footer">
+                      <div className="collab-card-left">
+                        <button
+                          className="collab-read-more"
+                          aria-label={`Read more about ${request.title}`}
+                        >
+                          Read more
+                        </button>
+                      </div>
+                      <div className="collab-card-right">
+                        <span className="collab-location">
+                          {request.location}
+                        </span>
+                        <span className="dash" aria-hidden="true">
+                          -
+                        </span>
+                        <time
+                          className="collab-time-posted"
+                          dateTime={request.created_at}
+                        >
+                          {getTimeAgo(request.created_at)}
+                        </time>
+                      </div>
+                    </footer>
                   </div>
-                </div>
-              </div>
+                </article>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </div>
-      <button className="more-collabs-button">See more collabs</button>
-    </div>
+      <button
+        className="more-collabs-button"
+        aria-label="View all collaboration requests"
+      >
+        See more collabs
+      </button>
+    </section>
   );
 }
