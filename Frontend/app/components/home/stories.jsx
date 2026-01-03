@@ -48,9 +48,7 @@ export default function Stories() {
               className="storyCard"
               aria-label={`View ${story.username}'s story`}
             >
-              <div
-                className={`storyAvatar ${story.hasStory ? "hasStory" : ""}`}
-              >
+              <div className="storyAvatar">
                 <img
                   src={story.avatar}
                   alt={`${story.username}'s profile picture`}
