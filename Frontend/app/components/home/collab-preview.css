@@ -7,29 +7,13 @@
 .collab-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   padding: 0 1rem;
   margin-bottom: 1rem;
 }
 
 .collab-title {
   font-size: var(--body-text);
-  font-weight: 400;
   color: var(--neutral-grey);
-  margin: 0;
-}
-
-.more-collabs-button {
-  background-color: var(--primary-color-crocus-yellow);
-  color: var(--neutral-black);
-  border: none;
-  padding: 0.5rem 1rem;
-  margin-bottom: 1rem;
-  margin-left: 1rem;
-  border-radius: calc(var(--cornerradius-m-cornerradius) * 1px);
-  cursor: pointer;
-  font-weight: 400;
-  font-family: var(--font-family);
 }
 
 .collab-scroll-container {
@@ -41,16 +25,14 @@
 .collab-requests-list {
   display: flex;
   gap: 1rem;
-  min-width: min-content;
 }
 
 .collab-card {
-  flex: 0 0 calc(100vw - 2rem);
+  flex-shrink: 0;
   max-width: 350px;
   background-color: var(--neutral-white);
   border: 1px solid var(--neutral-melting-glacier);
-  border-radius: calc(var(--cornerradius-m-cornerradius) * 1px);
-  overflow: hidden;
+  border-radius: 8px;
 }
 
 .collab-card-header {
@@ -65,7 +47,7 @@
   align-items: center;
 }
 
-.collab-avatars .collab-user-avatar:not(:first-child) {
+.collab-user-avatar:not(:first-child) {
   margin-left: -12px;
 }
 
@@ -88,31 +70,23 @@
   font-size: var(--h3);
   font-weight: 600;
   color: var(--neutral-black);
-  margin: 0 0 0.5rem 0;
-  font-family: var(--font-family);
+  margin-bottom: 0.5rem;
 }
 
 .collab-card-description {
   font-size: var(--body-text);
   color: var(--neutral-grey);
-  margin: 0 0 1rem 0;
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  font-family: var(--font-family);
+  margin-bottom: 1rem;
 }
 
 .collab-card-footer {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
   gap: 1rem;
 }
 
 .collab-card-left {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
   font-size: 0.8rem;
 }
 
@@ -125,7 +99,6 @@
 .collab-location {
   color: var(--neutral-grey);
   font-size: 0.75rem;
-  font-family: var(--font-family);
 }
 
 .dash {
@@ -137,16 +110,11 @@
 .collab-time-posted {
   color: var(--neutral-grey);
   font-size: 0.75rem;
-  font-family: var(--font-family);
 }
 
 .collab-read-more {
-  background: none;
-  border: none;
   cursor: pointer;
   font-weight: 500;
-  transition: color 0.2s;
-  white-space: nowrap;
 }
 
 .collab-loading,
@@ -166,14 +134,21 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  object-fit: cover;
-  flex-shrink: 0;
+}
+
+.more-collabs-button {
+  background-color: var(--primary-color-crocus-yellow);
+  color: var(--neutral-black);
+  padding: 0.5rem 1rem;
+  margin-bottom: 1rem;
+  margin-left: 1rem;
+  border-radius: 20px;
+  cursor: pointer;
 }
 
 @media (min-width: 1024px) {
   .collab-card {
-    flex: 0 0 calc(33.333% - 0.75rem);
-    max-width: none;
+    flex: 1 0 0;
   }
 }
 

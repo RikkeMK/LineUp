@@ -13,7 +13,6 @@ export default function CollabPreview() {
 
   const fetchRequests = async () => {
     try {
-      setLoading(true);
       const response = await apiFetch(`/api/requests`);
 
       if (!response.ok) {
