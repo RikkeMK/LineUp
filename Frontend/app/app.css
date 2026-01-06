@@ -7,10 +7,6 @@
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 }
 
-body {
-  background-color: #f7f6f6;
-}
-
 /* Globale variabler */
 
 :root {
@@ -47,4 +43,9 @@ body {
 
   --cornerradius-m-cornerradius: 25;
   --cornerradius-l-cornerradius: 45;
+}
+
+body {
+  background-color: #f7f6f6;
+  font-family: var(--font-family);
 }
