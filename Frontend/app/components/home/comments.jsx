@@ -68,7 +68,6 @@ export default function Comments({ noteId }) {
             onChange={(e) => setNewComment(e.target.value)}
             placeholder="Leave a comment"
             className="comment-input"
-            aria-describedby={`comment-hint-${noteId}`}
           />
           <button
             type="submit"
