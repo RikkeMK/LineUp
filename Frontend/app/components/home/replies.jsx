@@ -25,10 +25,10 @@ export default function Replies({ commentId }) {
 
       const data = await response.json();
 
-      const sortedReplies = data.sort((b, a) => {
+      const sortedReplies = data.sort((a, b) => {
         const dateA = new Date(a.created_at || 0);
         const dateB = new Date(b.created_at || 0);
-        return dateB - dateA;
+        return dateA - dateB;
       });
       setReplies(sortedReplies);
     } catch (err) {
@@ -45,10 +45,6 @@ export default function Replies({ commentId }) {
 
   if (error) {
     return <div className="error-message">Error: {error}</div>;
-  }
-
-  if (replies.length === 0) {
-    return null;
   }
 
   return (
@@ -85,7 +81,6 @@ export default function Replies({ commentId }) {
                     <BsReply className="reply-icon" aria-hidden="true" />
                   </button>
                 </footer>
-                <Replies commentId={reply.id} />
               </div>
             </article>
           </li>
