@@ -94,11 +94,6 @@ export default function Notes() {
     return avatarMap[name] || "/users/default-avatar.jpg";
   };
 
-  const getAuthorName = (people) => {
-    const names = getAuthorNames(people);
-    return names.length > 0 ? names.join(", ") : "Unknown";
-  };
-
   const getTags = (tags) => {
     if (!tags) return [];
     if (Array.isArray(tags)) return tags;
@@ -112,16 +107,18 @@ export default function Notes() {
     return [];
   };
 
+  const toggleSet = (set, id) => {
+    const newSet = new Set(set);
+    if (newSet.has(id)) {
+      newSet.delete(id);
+    } else {
+      newSet.add(id);
+    }
+    return newSet;
+  };
+
   const toggleLike = (noteId) => {
-    setLikedNotes((prev) => {
-      const newLikes = new Set(prev);
-      if (newLikes.has(noteId)) {
-        newLikes.delete(noteId);
-      } else {
-        newLikes.add(noteId);
-      }
-      return newLikes;
-    });
+    setLikedNotes((prev) => toggleSet(prev, noteId));
 
     setNotes((prev) =>
       prev.map((note) => {
@@ -138,51 +135,19 @@ export default function Notes() {
   };
 
   const toggleComments = (noteId) => {
-    setOpenComments((prev) => {
-      const newOpenComments = new Set(prev);
-      if (newOpenComments.has(noteId)) {
-        newOpenComments.delete(noteId);
-      } else {
-        newOpenComments.add(noteId);
-      }
-      return newOpenComments;
-    });
+    setOpenComments((prev) => toggleSet(prev, noteId));
   };
 
   const toggleOptions = (noteId) => {
-    setOpenOptions((prev) => {
-      const newOpenOptions = new Set(prev);
-      if (newOpenOptions.has(noteId)) {
-        newOpenOptions.delete(noteId);
-      } else {
-        newOpenOptions.add(noteId);
-      }
-      return newOpenOptions;
-    });
+    setOpenOptions((prev) => toggleSet(prev, noteId));
   };
 
   const toggleSave = (noteId) => {
-    setSavedNotes((prev) => {
-      const newSavedNotes = new Set(prev);
-      if (newSavedNotes.has(noteId)) {
-        newSavedNotes.delete(noteId);
-      } else {
-        newSavedNotes.add(noteId);
-      }
-      return newSavedNotes;
-    });
+    setSavedNotes((prev) => toggleSet(prev, noteId));
   };
 
   const toggleHideUser = (noteId) => {
-    setHiddenUsers((prev) => {
-      const newHiddenUsers = new Set(prev);
-      if (newHiddenUsers.has(noteId)) {
-        newHiddenUsers.delete(noteId);
-      } else {
-        newHiddenUsers.add(noteId);
-      }
-      return newHiddenUsers;
-    });
+    setHiddenUsers((prev) => toggleSet(prev, noteId));
   };
 
   if (loading) {
@@ -213,6 +178,7 @@ export default function Notes() {
     <main className="notes-container">
       {notes.map((note) => {
         const authorNames = getAuthorNames(note.people);
+        const authorNameString = authorNames.join(", ") || "Unknown";
         const tags = getTags(note.tags);
         const isCommentsOpen = openComments.has(note.id);
         const isOptionsOpen = openOptions.has(note.id);
@@ -227,7 +193,7 @@ export default function Notes() {
                   <div
                     className="author-avatars"
                     role="img"
-                    aria-label={`${getAuthorName(note.people)}'s profile picture${authorNames.length > 1 ? "s" : ""}`}
+                    aria-label={`${authorNameString}'s profile picture${authorNames.length > 1 ? "s" : ""}`}
                   >
                     {authorNames.map((name, index) => (
                       <img
@@ -239,9 +205,7 @@ export default function Notes() {
                       />
                     ))}
                   </div>
-                  <span className="author-name">
-                    {getAuthorName(note.people)}
-                  </span>
+                  <span className="author-name">{authorNameString}</span>
                   {tags.length > 0 && (
                     <ul className="tags-container" aria-label="Tags">
                       {tags.map((tag, index) => (
