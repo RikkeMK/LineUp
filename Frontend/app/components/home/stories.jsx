@@ -1,5 +1,6 @@
 import "./stories.css";
 
+/* Here I hard code an array of data, consisting of a unique id, a username, and a picture as an avatar */
 export default function Stories() {
   const stories = [
     {
@@ -41,9 +42,13 @@ export default function Stories() {
 
   return (
     <section className="storiesContainer" aria-label="Stories">
+      {/* I make the list of stories a `ul` for semantic purposes, since it's technically a list, just not visually */}
       <ul className="storiesList">
+        {/* I then map each of the elements of the array */}
         {stories.map((story) => (
+          /* Then i bind the id of the element to the key of the `li`, so react can see which items have changed, for state management purposes. This is not relevant since i have hardcoded data, but it would be relevant if i'm working with a dynamic database */
           <li key={story.id}>
+            {/* I then wrap the image of the avatar and the username inside a button element, also for semantic purposes */}
             <button
               className="storyCard"
               aria-label={`View ${story.username}'s story`}

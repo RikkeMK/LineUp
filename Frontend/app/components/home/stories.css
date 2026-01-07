@@ -7,6 +7,7 @@
 .storiesList {
   display: flex;
   gap: 1rem;
+  /* Putting the value here to `auto` essentially tells the browser: "Only show a scrollable interface if the content overflows horizontally (on the x axis)". This is so it can dynamically change based on the given view width of the device the client is viewing the content on */
   overflow-x: auto;
   padding: 0.5rem 0.5rem;
 }
