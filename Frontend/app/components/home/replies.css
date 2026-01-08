@@ -21,6 +21,7 @@
 }
 
 .reply-content {
+  /* This is to make sure that the content scales correctly when the size of the windows "grows" (becomes larger in size) */
   flex-grow: 1;
   padding: 0.5rem 0.75rem;
 }

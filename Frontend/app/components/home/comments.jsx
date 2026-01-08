@@ -136,10 +136,7 @@ export default function Comments({ noteId }) {
                     alt={`${comment.name || "User"}'s profile picture`}
                     className="comment-profile-pic"
                   />
-                  {/* Here i just use "Unknown" as a fallback for the commentor not having a name (Should never happen because of login being required, so i guess i can just delete that) */}
-                  <span className="commenter-name">
-                    {comment.name || "Unknown"}
-                  </span>
+                  <span className="commenter-name">{comment.name}</span>
                 </header>
                 <p className="comment-message">{comment.message}</p>
                 <footer className="comment-likes-and-reply">
