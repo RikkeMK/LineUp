@@ -28,6 +28,7 @@
 }
 
 .collab-card {
+  /* This tells the client to not shrink this element, if the flexbox gets too small */
   flex-shrink: 0;
   max-width: 350px;
   background-color: var(--neutral-white);
@@ -47,12 +48,14 @@
   align-items: center;
 }
 
+/* This is to enable functionality for the second avatar picture to overlap with the first one. Minus margin essentially moves the element out of it's "box", to make sure it fits "under" the first picture. And since the second picture naturally comes after the first picture, i don't need to enable any `z-axis` functionality */
 .collab-user-avatar:not(:first-child) {
   margin-left: -12px;
 }
 
 .collab-user-info {
   font-size: 0.9rem;
+  padding-left: 0.5rem;
   color: var(--neutral-grey);
   font-weight: 500;
 }
@@ -143,12 +146,6 @@
   margin-left: 1rem;
   border-radius: 20px;
   cursor: pointer;
-}
-
-@media (min-width: 1024px) {
-  .collab-card {
-    flex: 1 0 0;
-  }
 }
 
 @media (min-width: 1024px) {
