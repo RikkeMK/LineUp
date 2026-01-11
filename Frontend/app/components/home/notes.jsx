@@ -18,7 +18,7 @@ import "./notes.css";
 
 /* I start by defining my function, no parameters, since this is the main thing all of the parameters depend on (comments, replies) */
 export default function Notes() {
-  /* The first `useState` is for the notes themselves, starting with an ampty array */
+  /* The first `useState` is for the notes themselves, starting with an empty array */
   const [notes, setNotes] = useState([]);
 
   /* The second `useState` is for the loading state, starting with true */
@@ -27,7 +27,7 @@ export default function Notes() {
   /* The third `useState´ is for the errors, starting as null, expecting no errors */
   const [error, setError] = useState(null);
 
-  /* The fourth `useState` is for the visual of liking a note, starting as `new Set`, which is just a way of ordering data with some built in functionality to handle said data. The likes are not going to be connected to the supabase, but is going to be a hard coded solution to give the illusion of liking/removing a like from something */
+  /* The fourth `useState` is for the visual of liking a note, starting as `new Set`, which is a way of storing unique sets of data with built-in methods like `.has()`, `.add()`, and `.delete()`. The likes are not going to be connected to the supabase, but is going to be a hard coded solution to give the illusion of liking/removing a like from something */
   const [likedNotes, setLikedNotes] = useState(new Set());
 
   /* The fifth `useState` is for the action of opening the comments section, also starting with a `new Set` (of data) */
@@ -71,7 +71,7 @@ export default function Notes() {
         const dateA = new Date(a.created_at || 0);
         const dateB = new Date(b.created_at || 0);
 
-        /* And then i subtract the second date from the first, thereby making the order of the content ascending, showing the newest post first */
+        /* And then i subtract the first date from the second, thereby making the order of the content descending, showing the newest post first */
         return dateB - dateA;
       });
 
@@ -80,7 +80,7 @@ export default function Notes() {
 
       /* Then i catch any errors with try/catch built in error handling */
     } catch (err) {
-      /* Then i set the `error` state to the catched error, with a message (that `message` is also built into the try/catch method) */
+      /* Then i set the `error` state to the catched error, with a message (that `message` is from the `Error` property which was thrown earlier) */
       setError(err.message);
 
       /* And i also include a `console.error` for developer debugging */
@@ -94,7 +94,7 @@ export default function Notes() {
 
   /* The i have an arrow function, where i pass a parameter, so i can easily call back to this in my html later */
   const getAuthorNames = (people) => {
-    /* If there is no data in the `people` cell of the supabase data, this function exists early */
+    /* If there is no data in the `people` cell of the supabase data, this function exits early */
     if (!people) return [];
 
     /* Then if the `people` cell data is an array, and the length of said array is over 0, i return the data of that cell */
@@ -120,14 +120,16 @@ export default function Notes() {
         return people.people;
       }
 
-      /* Then i use `Object.keys`, to return all the keys of the object `people`, which is the descriptive text before the array begins (either "Friends", or "People"), which i set to 0 (the first element), thus naming it `firstKey` */
+      /* Then i use `Object.keys`, to return an array of the object's names, so i can store the first name (array element 0), and store it in a variable */
       const firstKey = Object.keys(people)[0];
 
-      /* Then if the first key of the array of the object is present, and if the array is an array with the `people` column and `firstKey` present, AND if the length of that variable is over 0... */
+      /* Then if... */
       if (
+        /* ...`firstKey` exists, and... */
         firstKey &&
-        /* By the way, does this check not feel a bit redundant when `firstKey` relies on it being an array? */
+        /* ...if the value of `people[firstKey]` is an array (which is not guaranteed from a JSON object), and... */
         Array.isArray(people[firstKey]) &&
+        /* ...the length of that array is not empty... */
         people[firstKey].length > 0
       ) {
         /* ...i return the data of that first object */
@@ -154,7 +156,7 @@ export default function Notes() {
       /* ...i do the same as earlier, storing the value of the `tags` data cells, essentially extracting the data */
       const values = Object.values(tags);
 
-      /* If the length of that `values` array is longer than 0, and if it is an array with the first value of the array existing... (again redundant check?)  */
+      /* If the length of that `values` array is longer than 0, and if the first object of that array is also an array...  */
       if (values.length > 0 && Array.isArray(values[0])) {
         /* ...i return that value */
         return values[0];
@@ -169,7 +171,7 @@ export default function Notes() {
 
   /* Then i have a toggle arrow function, where i pass 2 parameters, `set` for easy access on the html, and `id` to make this function clearer to read and understand */
   const toggleSet = (set, id) => {
-    /* I store the `set` toggle in `new Set`, which gives me some built in functionality to manipulate the state of `set` */
+    /* Then i create a new set instance from the existing set provided by the `useState`, which creates a copy to manipulate, so i don't modify the original */
     const newSet = new Set(set);
 
     /* If that variable has an id */
@@ -189,26 +191,26 @@ export default function Notes() {
 
   /* This is the functionality for toggling likes on and off, essentially mimicking liking a post/removing a like. I pass the `noteId` from the database so it knows which note to toggle on/off for */
   const toggleLike = (noteId) => {
-    /* I start by setting the `likesNotes` state to `prev`, which indicated the previous state of the note, before any changes */
+    /* I start by calling `setLikedNotes` with a function, where `prev` represents the previous state of `likedNotes` that is built-in with React */
     setLikedNotes((prev) => toggleSet(prev, noteId));
 
     /* This is my function for displaying the illusion that the user has liked a note */
 
-    /* Again i set the `notes` state with a function, passing the previous state of the note as a parameter, to extract the id */
+    /* I call `setNotes` with a function, where React again provides the previous state of the note as `prev`, which i then pass as a parameter */
     setNotes((prev) =>
-      /* Then i map through the previous state of the note, passing a parameter, so that each item in the array is temporarily called `note`, so i can extract data from it easier */
+      /* Then i map through the previous state of the note, where each item is provided by `map` as the `note` parameter */
       prev.map((note) => {
-        /* Then if the id of the note (from the `li`), matches the id from the note in supabase...  */
+        /* Then if the id of the note (from the `article`), matches the id from the note in supabase...  */
         if (note.id === noteId) {
-          /* ...i use the `likedNotes` stae from earlier, and store it in a variable, if it has a corresponsing note id */
+          /* ...i use the `likedNotes` state from earlier, and check if it contains this note's ID, and store the (boolean) result in a variable */
           const isCurrentlyLiked = likedNotes.has(noteId);
 
           /* Then i return... */
           return {
-            /* ...a spread operator, which enables me to manipulate the data of the `note` object, without needing to manipulate database data in supabase */
+            /* ...a spread operator, which copies all properties from the original `note` object into a new object, allowing me to override specific properties without manipulating the raw data of the original */
             ...note,
 
-            /* And therefore i can set the `likedNotes` state to the previous variable to make sure the `likedNotes` state is true (has a corresponding note id), where if it does i minus 1, and if doesn't, i plus 1 */
+            /* I also set the `likes` property of the object, where if the note was already liked (previous variable), i decrease the count by 1, and if it wasn't liked, i increase it by 1 */
             likes: isCurrentlyLiked ? note.likes - 1 : note.likes + 1,
           };
         }
@@ -237,9 +239,9 @@ export default function Notes() {
     setHiddenUsers((prev) => toggleSet(prev, noteId));
   };
 
-  /* Then if the loading state is true true... */
+  /* Then if the loading state is true... */
   if (loading) {
-    /* ...i return an error message */
+    /* ...i return a loading message */
     return (
       <div className="notes-loading">
         <p>Loading notes...</p>
@@ -269,7 +271,7 @@ export default function Notes() {
 
   return (
     <main className="notes-container">
-      {/* I start by mapping all of the data in my `notes` supabase table, and send `note` as a parameter, to better extract the data from said table */}
+      {/* I start by mapping all of the data from my `notes` state (which was fetched from Supabase), where `map` provides each note as a parameter */}
       {notes.map((note) => {
         /* Then i define some variables */
 
@@ -308,10 +310,10 @@ export default function Notes() {
                     /* It takes the name of the people, and then puts some generic all-appliccable text, and then checks if the length of the names array is longer than 1, and if it is, add an `s`, and if not, leave blank, essentially handling both scenarios */
                     aria-label={`${authorNameString}'s profile picture${authorNames.length > 1 ? "s" : ""}`}
                   >
-                    {/* Here i'm mapping `authorNames` for two reasons. The first is so that i can get an `img` for each name present in the array, and the other is so i can get the names of the authors to put as an alt text for the image */}
+                    {/* Here i'm mapping over `authorNames` because, as i mentioned earlier, a note can have multiple authors, and i want to display one avatar image for each author with their name in the alt text */}
                     {authorNames.map((name, index) => (
                       <img
-                        /* But why do i need a key in here when i already have on in the `article`? */
+                        /* And since i'm creating a new map, i'm also going to need a new key for each item */
                         key={index}
                         src={getAvatarForName(name)}
                         alt={`${name}'s avatar`}
@@ -328,7 +330,7 @@ export default function Notes() {
                     <ul className="tags-container" aria-label="Tags">
                       {/* Mapping over all of the tags */}
                       {tags.map((tag, index) => (
-                        /* Again why do i need a key for this one? Is it because the data cells have different structures? */
+                        /* Same thing here - new map = new key */
                         <li key={index} className="tag-bubble">
                           #{tag}
                         </li>
