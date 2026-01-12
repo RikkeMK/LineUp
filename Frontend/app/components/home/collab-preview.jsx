@@ -30,25 +30,33 @@ export default function CollabPreview() {
     }
   };
 
-  const getAvatarForName = (name) => {
-    const avatarMap = {
-      Peter: "/users/peter.png",
-      Maria: "/users/maria.png",
-      Jonas: "/users/jonas.png",
-      Lars: "/users/lars.png",
-      John: "/users/john.png",
-      Felipe: "/users/felipe.png",
-      Mesia: "/users/michalina.png",
-    };
-    return avatarMap[name] || "/users/default-avatar.jpg";
-  };
-
   const getCreatorNames = (request) => {
     if (request.people && Array.isArray(request.people)) {
       return request.people;
     }
     if (request.name) {
       return [request.name];
+    }
+    return [];
+  };
+
+  const getCreatorPictures = (request) => {
+    if (request.media) {
+      if (Array.isArray(request.media)) {
+        return request.media;
+      }
+
+      try {
+        const parsed = JSON.parse(request.media);
+
+        if (Array.isArray(parsed)) {
+          return parsed;
+        } else {
+          return [request.media];
+        }
+      } catch (e) {
+        return [request.media];
+      }
     }
     return [];
   };
@@ -94,13 +102,12 @@ export default function CollabPreview() {
               <li key={request.id} className="collab-card">
                 <header className="collab-card-header">
                   <div className="collab-avatars">
-                    {creatorNames.map((name, index) => (
+                    {getCreatorPictures(request).map((picture, index) => (
                       <img
                         key={index}
-                        src={getAvatarForName(name)}
-                        alt={name}
+                        src={picture}
+                        alt={getCreatorNames(request)[index]}
                         className="collab-user-avatar"
-                        style={{ zIndex: creatorNames.length - index }}
                       />
                     ))}
                   </div>
