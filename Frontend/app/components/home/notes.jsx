@@ -26,6 +26,7 @@ export default function Notes() {
   const [savedNotes, setSavedNotes] = useState(new Set());
   const [hiddenUsers, setHiddenUsers] = useState(new Set());
 
+  /* ======================= 1 ======================= */
   useEffect(() => {
     fetchNotes();
   }, []);
@@ -54,6 +55,7 @@ export default function Notes() {
     }
   };
 
+  /* ======================= 2 ======================= */
   const getAuthorNames = (people) => {
     if (!people) return [];
 
@@ -81,19 +83,6 @@ export default function Notes() {
     return [];
   };
 
-  const getAvatarForName = (name) => {
-    const avatarMap = {
-      Tasha: "/post-images/woman-singing.png",
-      Marko: "/users/david.png",
-      Jean: "/users/jonas.png",
-      Jonas: "/users/jonas.png",
-      Guy: "/users/victor.png",
-      Victor: "/users/victor.png",
-      Peter: "/users/peter.png",
-    };
-    return avatarMap[name] || "/users/default-avatar.jpg";
-  };
-
   const getTags = (tags) => {
     if (!tags) return [];
     if (Array.isArray(tags)) return tags;
@@ -107,6 +96,21 @@ export default function Notes() {
     return [];
   };
 
+  /* ======================= 3 ======================= */
+  const getAvatarForName = (name) => {
+    const avatarMap = {
+      Tasha: "/post-images/woman-singing.png",
+      Marko: "/users/david.png",
+      Jean: "/users/jonas.png",
+      Jonas: "/users/jonas.png",
+      Guy: "/users/victor.png",
+      Victor: "/users/victor.png",
+      Peter: "/users/peter.png",
+    };
+    return avatarMap[name] || "/users/default-avatar.jpg";
+  };
+
+  /* ======================= 4 ======================= */
   const toggleSet = (set, id) => {
     const newSet = new Set(set);
     if (newSet.has(id)) {
@@ -177,6 +181,7 @@ export default function Notes() {
   return (
     <main className="notes-container">
       {notes.map((note) => {
+        /* ======================= 2 ======================= */
         const authorNames = getAuthorNames(note.people);
         const authorNameString = authorNames.join(", ") || "Unknown";
         const tags = getTags(note.tags);
@@ -195,9 +200,11 @@ export default function Notes() {
                     role="img"
                     aria-label={`${authorNameString}'s profile picture${authorNames.length > 1 ? "s" : ""}`}
                   >
+                    {/* ======================= 2 ======================= */}
                     {authorNames.map((name, index) => (
                       <img
                         key={index}
+                        /* ======================= 3 ======================= */
                         src={getAvatarForName(name)}
                         alt={`${name}'s avatar`}
                         className="author-avatar"
@@ -232,6 +239,7 @@ export default function Notes() {
                       className="options-dropdown"
                     >
                       <li>
+                        {/* ======================= 4 ======================= */}
                         <button
                           className="option-item"
                           onClick={() => toggleSave(note.id)}
@@ -268,6 +276,7 @@ export default function Notes() {
                         </button>
                       </li>
                       <li>
+                        {/* ======================= 4 ======================= */}
                         <button
                           className="option-item"
                           onClick={() => toggleHideUser(note.id)}
@@ -328,6 +337,7 @@ export default function Notes() {
               </div>
 
               <footer className="note-actions" aria-label="Post actions">
+                {/* ======================= 4 ======================= */}
                 <button
                   className="action-button"
                   onClick={() => toggleLike(note.id)}
@@ -343,6 +353,8 @@ export default function Notes() {
                     {note.likes || 0}
                   </span>
                 </button>
+
+                {/* ======================= 4 ======================= */}
                 <button
                   className="action-button"
                   onClick={() => toggleComments(note.id)}

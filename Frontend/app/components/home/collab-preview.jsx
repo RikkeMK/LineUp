@@ -40,6 +40,7 @@ export default function CollabPreview() {
     return [];
   };
 
+  /* ======================= 1 ======================= */
   const getCreatorPictures = (request) => {
     if (request.media) {
       if (Array.isArray(request.media)) {
