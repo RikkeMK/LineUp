@@ -88,6 +88,7 @@ export default function Comments({ noteId }) {
               <article className="comment-card">
                 <header className="comment-header">
                   <img
+                    /* ======================= 1 ======================= */
                     src={comment.profile_picture}
                     alt={`${comment.name || "User"}'s profile picture`}
                     className="comment-profile-pic"
