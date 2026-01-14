@@ -789,6 +789,11 @@ export default function Register() {
               );
             })}
           </div>
+          {errors.general && (
+            <div className="error-message error-general">
+              <p className="form-error">{errors.general}</p>
+            </div>
+          )}
           <div className="buttonYellowParent">
             <button type="submit" className="button button--primary">
               Continue
