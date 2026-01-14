@@ -103,6 +103,7 @@ export default function CollabPreview() {
               <li key={request.id} className="collab-card">
                 <header className="collab-card-header">
                   <div className="collab-avatars">
+                    {/* ======================= 1 ======================= */}
                     {getCreatorPictures(request).map((picture, index) => (
                       <img
                         key={index}

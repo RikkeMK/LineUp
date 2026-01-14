@@ -107,7 +107,7 @@ export default function Notes() {
       Victor: "/users/victor.png",
       Peter: "/users/peter.png",
     };
-    return avatarMap[name] || "/users/default-avatar.jpg";
+    return avatarMap[name];
   };
 
   /* ======================= 4 ======================= */
@@ -125,16 +125,14 @@ export default function Notes() {
     setLikedNotes((prev) => toggleSet(prev, noteId));
 
     setNotes((prev) =>
-      prev.map((note) => {
-        if (note.id === noteId) {
-          const isCurrentlyLiked = likedNotes.has(noteId);
-          return {
-            ...note,
-            likes: isCurrentlyLiked ? note.likes - 1 : note.likes + 1,
-          };
-        }
-        return note;
-      })
+      prev.map((note) =>
+        note.id === noteId
+          ? {
+              ...note,
+              likes: likedNotes.has(noteId) ? note.likes - 1 : note.likes + 1,
+            }
+          : note
+      )
     );
   };
 
@@ -180,6 +178,7 @@ export default function Notes() {
 
   return (
     <main className="notes-container">
+      {/* ======================= 1 ======================= */}
       {notes.map((note) => {
         /* ======================= 2 ======================= */
         const authorNames = getAuthorNames(note.people);
@@ -239,7 +238,6 @@ export default function Notes() {
                       className="options-dropdown"
                     >
                       <li>
-                        {/* ======================= 4 ======================= */}
                         <button
                           className="option-item"
                           onClick={() => toggleSave(note.id)}
@@ -276,7 +274,6 @@ export default function Notes() {
                         </button>
                       </li>
                       <li>
-                        {/* ======================= 4 ======================= */}
                         <button
                           className="option-item"
                           onClick={() => toggleHideUser(note.id)}
