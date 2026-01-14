@@ -25,6 +25,7 @@
 .note-image {
   border-radius: 1rem;
   margin-bottom: 0.5rem;
+  width: 100%;
 }
 
 .note-description {

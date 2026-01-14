@@ -146,13 +146,7 @@
 }
 
 @media (min-width: 1024px) {
-  .collab-card {
-    flex: 1 0 0;
-  }
-}
-
-@media (min-width: 1024px) {
   .collab-section {
-    max-width: 75%;
+    max-width: 50%;
   }
 }
